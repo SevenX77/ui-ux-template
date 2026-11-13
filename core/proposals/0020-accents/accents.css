@@ -27,13 +27,13 @@
 [data-variant=accent][data-scheme=aurora][data-accent=blue] [data-badge="3"]{--b:#c591e4;--bt:#0b0b0d;--bs:#c591e4}
 [data-variant=accent][data-scheme=aurora][data-accent=blue] [data-badge="4"]{--b:#7cb0e6;--bt:#0b0b0d;--bs:#7cb0e6}
 [data-variant=accent][data-scheme=aurora][data-accent=blue] [data-badge="5"]{--b:#33d0e8;--bt:#0b0b0d;--bs:#33d0e8}
-[data-variant=accent][data-scheme=prism][data-accent=purple]{--signal:#8757c1;--on-signal:#fff;--signal-ink:#8757c1;--mark:#e7ddf3;--sel:#eae8f0;--vol:radial-gradient(70% 90% at 12% 92%,#60308f 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#cfe2fb 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#b5bde4 0,transparent 75%),#9886c2;--p-swatch:linear-gradient(135deg,#8a5fca,#e07875,#dbb75d);--p-strip:linear-gradient(90deg,#8a5fca,#e07875,#dbb75d)}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="0"]{--b:#9469d5;--bt:#14151a;--bs:#8a5fca}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="1"]{--b:#ac69a8;--bt:#14151a;--bs:#ac69a8}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="2"]{--b:#cf7386;--bt:#14151a;--bs:#cf7386}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="3"]{--b:#df8570;--bt:#14151a;--bs:#df8570}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="4"]{--b:#dd9e67;--bt:#14151a;--bs:#dd9e67}
-[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="5"]{--b:#dbb75d;--bt:#14151a;--bs:#dbb75d}
+[data-variant=accent][data-scheme=prism][data-accent=purple]{--signal:#8757c1;--on-signal:#fff;--signal-ink:#8757c1;--mark:#e7ddf3;--sel:#eae8f0;--vol:radial-gradient(70% 90% at 12% 92%,#60308f 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#cfe2fb 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#b5bde4 0,transparent 75%),#9886c2;--p-swatch:linear-gradient(135deg,#905cc6,#00acd3,#66c08c);--p-strip:linear-gradient(90deg,#905cc6,#00acd3,#66c08c)}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="0"]{--b:#9a66d1;--bt:#14151a;--bs:#905cc6}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="1"]{--b:#577dcc;--bt:#14151a;--bs:#567ccb}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="2"]{--b:#1d9cd0;--bt:#14151a;--bs:#1d9cd0}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="3"]{--b:#14b0c5;--bt:#14151a;--bs:#14b0c5}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="4"]{--b:#3db8a8;--bt:#14151a;--bs:#3db8a8}
+[data-variant=accent][data-scheme=prism][data-accent=purple] [data-badge="5"]{--b:#66c08c;--bt:#14151a;--bs:#66c08c}
 [data-variant=accent][data-scheme=aurora][data-accent=purple]{--signal:#aa4ffe;--on-signal:#0b0b0d;--signal-ink:#ac53ff;--mark:#301d43;--sel:#2c2930;--vol:radial-gradient(60% 90% at 8% 100%,#9b3cec 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff8099 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#82c0ff 0,transparent 70%),#17141b;--p-swatch:linear-gradient(135deg,#9b3cec,#ff8099,#82c0ff);--p-strip:linear-gradient(90deg,#9b3cec,#ff8099,#82c0ff)}
 [data-variant=accent][data-scheme=aurora][data-accent=purple] [data-badge="0"]{--b:#a447f6;--bt:#0b0b0d;--bs:#9b3cec}
 [data-variant=accent][data-scheme=aurora][data-accent=purple] [data-badge="1"]{--b:#c357cb;--bt:#0b0b0d;--bs:#c357cb}
@@ -41,34 +41,34 @@
 [data-variant=accent][data-scheme=aurora][data-accent=purple] [data-badge="3"]{--b:#e68dad;--bt:#0b0b0d;--bs:#e68dad}
 [data-variant=accent][data-scheme=aurora][data-accent=purple] [data-badge="4"]{--b:#b4a6d6;--bt:#0b0b0d;--bs:#b4a6d6}
 [data-variant=accent][data-scheme=aurora][data-accent=purple] [data-badge="5"]{--b:#82c0ff;--bt:#0b0b0d;--bs:#82c0ff}
-[data-variant=accent][data-scheme=prism][data-accent=orange]{--signal:#cf6840;--on-signal:#14151a;--signal-ink:#b8532b;--mark:#f5e1d9;--sel:#f0e7e4;--vol:radial-gradient(70% 90% at 12% 92%,#832f00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#f7d6e2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#e1b1b4 0,transparent 75%),#d27459;--p-swatch:linear-gradient(135deg,#c64f25,#c3df7b,#35c2b6);--p-strip:linear-gradient(90deg,#c64f25,#c3df7b,#35c2b6)}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="0"]{--b:#d25a31;--bt:#14151a;--bs:#c64f25}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="1"]{display:none}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="2"]{display:none}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="3"]{display:none}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="4"]{--b:#6ece9e;--bt:#14151a;--bs:#6ece9e}
-[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="5"]{--b:#35c2b6;--bt:#14151a;--bs:#35c2b6}
-[data-variant=accent][data-scheme=aurora][data-accent=orange]{--signal:#fc7100;--on-signal:#0b0b0d;--signal-ink:#fc7100;--mark:#2b1c12;--sel:#302926;--vol:radial-gradient(60% 90% at 8% 100%,#e66700 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#dae446 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#fa98c1 0,transparent 70%),#1b1411;--p-swatch:linear-gradient(135deg,#e66700,#dae446,#fa98c1);--p-strip:linear-gradient(90deg,#e66700,#dae446,#fa98c1)}
+[data-variant=accent][data-scheme=prism][data-accent=orange]{--signal:#cf6840;--on-signal:#14151a;--signal-ink:#b8532b;--mark:#f5e1d9;--sel:#f0e7e4;--vol:radial-gradient(70% 90% at 12% 92%,#ae440a 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#f7d6e2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#e1b1b4 0,transparent 75%),#d27459;--p-swatch:linear-gradient(135deg,#c45215,#bf7fcc,#77adf3);--p-strip:linear-gradient(90deg,#c45215,#bf7fcc,#77adf3)}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="0"]{--b:#cf5c23;--bt:#14151a;--bs:#c45215}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="1"]{--b:#c2645e;--bt:#14151a;--bs:#c2645e}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="2"]{--b:#c076a7;--bt:#14151a;--bs:#c076a7}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="3"]{--b:#b188d4;--bt:#14151a;--bs:#b188d4}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="4"]{--b:#949be3;--bt:#14151a;--bs:#949be3}
+[data-variant=accent][data-scheme=prism][data-accent=orange] [data-badge="5"]{--b:#77adf3;--bt:#14151a;--bs:#77adf3}
+[data-variant=accent][data-scheme=aurora][data-accent=orange]{--signal:#fc7100;--on-signal:#0b0b0d;--signal-ink:#fc7100;--mark:#2b1c12;--sel:#302926;--vol:radial-gradient(60% 90% at 8% 100%,#e66700 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ab9fff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#fa98c1 0,transparent 70%),#1b1411;--p-swatch:linear-gradient(135deg,#e66700,#ff7ab7,#b7afff);--p-strip:linear-gradient(90deg,#e66700,#ff7ab7,#b7afff)}
 [data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="0"]{--b:#e66700;--bt:#0b0b0d;--bs:#e66700}
-[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="1"]{--b:#e1991c;--bt:#0b0b0d;--bs:#e1991c}
-[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="2"]{--b:#dccb38;--bt:#0b0b0d;--bs:#dccb38}
-[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="3"]{--b:#e0d55f;--bt:#0b0b0d;--bs:#e0d55f}
-[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="4"]{--b:#edb690;--bt:#0b0b0d;--bs:#edb690}
-[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="5"]{--b:#fa98c1;--bt:#0b0b0d;--bs:#fa98c1}
-[data-variant=accent][data-scheme=prism][data-accent=green]{--signal:#639233;--on-signal:#14151a;--signal-ink:#507d1a;--mark:#e0e9d6;--sel:#e7ebe3;--vol:radial-gradient(70% 90% at 12% 92%,#315b00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#ecdfc3 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#c7c379 0,transparent 75%),#829d5b;--p-swatch:linear-gradient(135deg,#5b8b00,#00aec7,#98a3f3);--p-strip:linear-gradient(90deg,#5b8b00,#00aec7,#98a3f3)}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="0"]{--b:#5c8c02;--bt:#14151a;--bs:#5b8b00}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="1"]{--b:#379950;--bt:#14151a;--bs:#379950}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="2"]{--b:#12a79f;--bt:#14151a;--bs:#12a79f}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="3"]{--b:#1eacd0;--bt:#14151a;--bs:#1eacd0}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="4"]{--b:#5ba7e1;--bt:#14151a;--bs:#5ba7e1}
-[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="5"]{--b:#98a3f3;--bt:#14151a;--bs:#98a3f3}
-[data-variant=accent][data-scheme=aurora][data-accent=green]{--signal:#64a300;--on-signal:#0b0b0d;--signal-ink:#64a300;--mark:#222e10;--sel:#292c26;--vol:radial-gradient(60% 90% at 8% 100%,#558b00 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#00c7ca 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#e8b054 0,transparent 70%),#141710;--p-swatch:linear-gradient(135deg,#558b00,#00c7ca,#e8b054);--p-strip:linear-gradient(90deg,#558b00,#00c7ca,#e8b054)}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="0"]{--b:#558b00;--bt:#0b0b0d;--bs:#558b00}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="1"]{--b:#33a351;--bt:#0b0b0d;--bs:#33a351}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="2"]{--b:#11bba2;--bt:#0b0b0d;--bs:#11bba2}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="3"]{--b:#2ec2b2;--bt:#0b0b0d;--bs:#2ec2b2}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="4"]{--b:#8bb983;--bt:#0b0b0d;--bs:#8bb983}
-[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="5"]{--b:#e8b054;--bt:#0b0b0d;--bs:#e8b054}
+[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="1"]{--b:#f06f49;--bt:#0b0b0d;--bs:#f06f49}
+[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="2"]{--b:#fa7692;--bt:#0b0b0d;--bs:#fa7692}
+[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="3"]{--b:#f185c5;--bt:#0b0b0d;--bs:#f185c5}
+[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="4"]{--b:#d49ae2;--bt:#0b0b0d;--bs:#d49ae2}
+[data-variant=accent][data-scheme=aurora][data-accent=orange] [data-badge="5"]{--b:#b7afff;--bt:#0b0b0d;--bs:#b7afff}
+[data-variant=accent][data-scheme=prism][data-accent=green]{--signal:#399652;--on-signal:#14151a;--signal-ink:#20813f;--mark:#d7eadc;--sel:#e5ebe5;--vol:radial-gradient(70% 90% at 12% 92%,#005f22 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c3e9e9 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#9acbbd 0,transparent 75%),#64a278;--p-swatch:linear-gradient(135deg,#1b923b,#22a9dc,#b09bec);--p-strip:linear-gradient(90deg,#1b923b,#22a9dc,#b09bec)}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="0"]{--b:#1b923b;--bt:#14151a;--bs:#1b923b}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="1"]{--b:#1e9b7b;--bt:#14151a;--bs:#1e9b7b}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="2"]{--b:#21a4bc;--bt:#14151a;--bs:#21a4bc}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="3"]{--b:#3ea6df;--bt:#14151a;--bs:#3ea6df}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="4"]{--b:#77a1e6;--bt:#14151a;--bs:#77a1e6}
+[data-variant=accent][data-scheme=prism][data-accent=green] [data-badge="5"]{--b:#b09bec;--bt:#14151a;--bs:#b09bec}
+[data-variant=accent][data-scheme=aurora][data-accent=green]{--signal:#00c65a;--on-signal:#0b0b0d;--signal-ink:#00c65a;--mark:#0e3522;--sel:#272d27;--vol:radial-gradient(60% 90% at 8% 100%,#009240 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#00c3e2 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#9fb8ff 0,transparent 70%),#121812;--p-swatch:linear-gradient(135deg,#009240,#00c3e2,#9fb8ff);--p-strip:linear-gradient(90deg,#009240,#00c3e2,#9fb8ff)}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="0"]{--b:#009240;--bt:#0b0b0d;--bs:#009240}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="1"]{--b:#00a681;--bt:#0b0b0d;--bs:#00a681}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="2"]{--b:#00b9c2;--bt:#0b0b0d;--bs:#00b9c2}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="3"]{--b:#20c1e8;--bt:#0b0b0d;--bs:#20c1e8}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="4"]{--b:#5fbcf3;--bt:#0b0b0d;--bs:#5fbcf3}
+[data-variant=accent][data-scheme=aurora][data-accent=green] [data-badge="5"]{--b:#9fb8ff;--bt:#0b0b0d;--bs:#9fb8ff}
 [data-variant=accent][data-scheme=prism][data-accent=teal]{--signal:#009488;--on-signal:#14151a;--signal-ink:#007f75;--mark:#cceae7;--sel:#e2ece9;--vol:radial-gradient(70% 90% at 12% 92%,#005b54 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#d4e7ce 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a2cbb2 0,transparent 75%),#4aa494;--p-swatch:linear-gradient(135deg,#008e7f,#7498ec,#d48fcd);--p-strip:linear-gradient(90deg,#008e7f,#7498ec,#d48fcd)}
 [data-variant=accent][data-scheme=prism][data-accent=teal] [data-badge="0"]{--b:#028f80;--bt:#14151a;--bs:#008e7f}
 [data-variant=accent][data-scheme=prism][data-accent=teal] [data-badge="1"]{--b:#2e92ab;--bt:#14151a;--bs:#2e92ab}
@@ -76,10 +76,10 @@
 [data-variant=accent][data-scheme=prism][data-accent=teal] [data-badge="3"]{--b:#8796e6;--bt:#14151a;--bs:#8796e6}
 [data-variant=accent][data-scheme=prism][data-accent=teal] [data-badge="4"]{--b:#ae93d9;--bt:#14151a;--bs:#ae93d9}
 [data-variant=accent][data-scheme=prism][data-accent=teal] [data-badge="5"]{--b:#d48fcd;--bt:#14151a;--bs:#d48fcd}
-[data-variant=accent][data-scheme=aurora][data-accent=teal]{--signal:#00b9a6;--on-signal:#0b0b0d;--signal-ink:#00b9a6;--mark:#0e3331;--sel:#242d2b;--vol:radial-gradient(60% 90% at 8% 100%,#008d7e 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#61b5ff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#a3ca6f 0,transparent 70%),#0f1816;--p-swatch:linear-gradient(135deg,#008d7e,#61b5ff,#a3ca6f);--p-strip:linear-gradient(90deg,#008d7e,#61b5ff,#a3ca6f)}
+[data-variant=accent][data-scheme=aurora][data-accent=teal]{--signal:#00b9a6;--on-signal:#0b0b0d;--signal-ink:#00b9a6;--mark:#0e3331;--sel:#242d2b;--vol:radial-gradient(60% 90% at 8% 100%,#008d7e 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#61b5ff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#c9a7ff 0,transparent 70%),#0f1816;--p-swatch:linear-gradient(135deg,#008d7e,#61b5ff,#c9a7ff);--p-strip:linear-gradient(90deg,#008d7e,#61b5ff,#c9a7ff)}
 [data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="0"]{--b:#008d7e;--bt:#0b0b0d;--bs:#008d7e}
 [data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="1"]{--b:#279db2;--bt:#0b0b0d;--bs:#279db2}
 [data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="2"]{--b:#4eade5;--bt:#0b0b0d;--bs:#4eade5}
-[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="3"]{--b:#6eb9e2;--bt:#0b0b0d;--bs:#6eb9e2}
-[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="4"]{--b:#89c2a9;--bt:#0b0b0d;--bs:#89c2a9}
-[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="5"]{--b:#a3ca6f;--bt:#0b0b0d;--bs:#a3ca6f}
+[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="3"]{--b:#76b2ff;--bt:#0b0b0d;--bs:#76b2ff}
+[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="4"]{--b:#9fadff;--bt:#0b0b0d;--bs:#9fadff}
+[data-variant=accent][data-scheme=aurora][data-accent=teal] [data-badge="5"]{--b:#c9a7ff;--bt:#0b0b0d;--bs:#c9a7ff}

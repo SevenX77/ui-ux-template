@@ -1,5 +1,5 @@
 {
- "round": 5,
+ "round": 6,
  "default": "original",
  "band": {
   "prism": [
@@ -10,6 +10,10 @@
    0.127,
    0.247
   ]
+ },
+ "oliveAllowed": {
+  "prism": [],
+  "aurora": []
  },
  "reproduction": {
   "prism": {
@@ -30,7 +34,7 @@
   "aurora": 3.25
  },
  "minDeltaE": {
-  "prism": 0.084,
+  "prism": 0.078,
   "aurora": 0.086
  },
  "options": [
@@ -113,6 +117,71 @@
      ],
      "sel": "#e6e9f1",
      "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        1.44,
+        -46.76,
+        -26.01,
+        -4.62
+       ],
+       "hues": [
+        276,
+        228,
+        249,
+        270
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        -2.21,
+        80.63,
+        145.69
+       ],
+       "hues": [
+        272,
+        355,
+        60
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 2.04,
      "volInkOk": true
     },
@@ -124,7 +193,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#6276e0",
       "shift": 0.024,
       "text": "ink",
@@ -140,7 +209,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#8d72c1",
       "shift": 0.0,
       "text": "ink",
@@ -156,7 +225,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#c075aa",
       "shift": 0.0,
       "text": "ink",
@@ -172,7 +241,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#da7e91",
       "shift": 0.0,
       "text": "ink",
@@ -188,7 +257,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#dd8b76",
       "shift": 0.0,
       "text": "ink",
@@ -204,7 +273,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#e0985a",
       "shift": 0.0,
       "text": "ink",
@@ -281,6 +350,71 @@
      ],
      "sel": "#2a2a31",
      "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2,
+        -2.51
+       ],
+       "hues": [
+        288,
+        353,
+        233,
+        285
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2
+       ],
+       "hues": [
+        288,
+        353,
+        233
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 3.25,
      "volInkOk": true
     },
@@ -292,7 +426,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#7f5aff",
       "shift": 0.022,
       "text": "on-c",
@@ -308,7 +442,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#af5fe3",
       "shift": 0.0,
       "text": "on-c",
@@ -324,7 +458,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#e471c6",
       "shift": 0.0,
       "text": "on-c",
@@ -340,7 +474,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#de8ac6",
       "shift": 0.0,
       "text": "on-c",
@@ -356,7 +490,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#9ca9e3",
       "shift": 0.0,
       "text": "on-c",
@@ -372,7 +506,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#5ac8ff",
       "shift": 0.0,
       "text": "on-c",
@@ -452,6 +586,71 @@
      ],
      "sel": "#e5e9f1",
      "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        1.44,
+        -46.76,
+        -26.01,
+        -4.62
+       ],
+       "hues": [
+        266,
+        219,
+        238,
+        260
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        -2.21,
+        80.63,
+        145.69
+       ],
+       "hues": [
+        262,
+        345,
+        51
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 2.04,
      "volInkOk": true
     },
@@ -463,7 +662,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#497cdf",
       "shift": 0.021,
       "text": "ink",
@@ -479,7 +678,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#7d76c7",
       "shift": 0.0,
       "text": "ink",
@@ -495,7 +694,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#b677b6",
       "shift": 0.0,
       "text": "ink",
@@ -511,7 +710,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#d77e9e",
       "shift": 0.0,
       "text": "ink",
@@ -527,7 +726,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#de8981",
       "shift": 0.0,
       "text": "ink",
@@ -543,7 +742,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#e59464",
       "shift": 0.0,
       "text": "ink",
@@ -624,6 +823,71 @@
        ]
       }
      ],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2,
+        -2.51
+       ],
+       "hues": [
+        264,
+        330,
+        211,
+        258
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2
+       ],
+       "hues": [
+        264,
+        330,
+        211
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 3.2,
      "volInkOk": true
     },
@@ -635,7 +899,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#467cff",
       "shift": 0.0,
       "text": "on-c",
@@ -651,7 +915,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#887ef4",
       "shift": 0.0,
       "text": "on-c",
@@ -667,7 +931,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#c980e9",
       "shift": 0.0,
       "text": "on-c",
@@ -683,7 +947,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#c591e4",
       "shift": 0.0,
       "text": "on-c",
@@ -699,7 +963,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#7cb0e6",
       "shift": 0.0,
       "text": "on-c",
@@ -715,7 +979,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#33d0e8",
       "shift": 0.0,
       "text": "on-c",
@@ -787,121 +1051,202 @@
     },
     "gradients": {
      "vol": "radial-gradient(70% 90% at 12% 92%,#60308f 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#cfe2fb 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#b5bde4 0,transparent 75%),#9886c2",
-     "swatch": "linear-gradient(135deg,#8a5fca,#e07875,#dbb75d)",
+     "swatch": "linear-gradient(135deg,#905cc6,#00acd3,#66c08c)",
      "stops": [
-      "#8a5fca",
-      "#e07875",
-      "#dbb75d"
+      "#905cc6",
+      "#00acd3",
+      "#66c08c"
      ],
      "sel": "#eae8f0",
-     "repairs": [
-      {
-       "where": "swatch stop 3",
-       "colour": "#dbb75d",
-       "repairs": [
-        "lightness"
+     "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        1.44,
+        -46.76,
+        -26.01,
+        -4.62
+       ],
+       "hues": [
+        304,
+        255,
+        276,
+        298
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "all mirrored",
+       "moved": [
+        "swatch stop 1",
+        "swatch stop 2",
+        "swatch stop 3"
+       ],
+       "dh": [
+        2.21,
+        -80.63,
+        -145.69
+       ],
+       "hues": [
+        304,
+        222,
+        157
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 3"
+          ],
+          "path": 6,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "swatch stop 1",
+          "swatch stop 2",
+          "swatch stop 3"
+         ],
+         "dh": [
+          2.21,
+          -80.63,
+          -145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
        ]
       }
-     ],
+     },
      "volInk": 2.07,
      "volInkOk": true
     },
     "badges": [
      {
       "t": 0.0,
-      "sample": "#8a5fca",
+      "sample": "#905cc6",
       "label": {
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
-      "fill": "#9469d5",
+      "sampleMuddy": null,
+      "fill": "#9a66d1",
       "shift": 0.032,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 4.55,
+      "contrast": 4.51,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.2,
-      "sample": "#ac69a8",
+      "sample": "#567ccb",
       "label": {
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
-      "fill": "#ac69a8",
-      "shift": 0.0,
+      "sampleMuddy": null,
+      "fill": "#577dcc",
+      "shift": 0.002,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 4.64,
+      "contrast": 4.52,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.4,
-      "sample": "#cf7386",
+      "sample": "#1d9cd0",
       "label": {
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
-      "fill": "#cf7386",
+      "sampleMuddy": null,
+      "fill": "#1d9cd0",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 5.6,
-      "nearBad": true,
+      "contrast": 5.83,
+      "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.6,
-      "sample": "#df8570",
+      "sample": "#14b0c5",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
-      "fill": "#df8570",
+      "sampleMuddy": null,
+      "fill": "#14b0c5",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 6.71,
-      "nearBad": true,
+      "contrast": 6.98,
+      "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#dd9e67",
+      "sample": "#3db8a8",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#dd9e67",
+      "sampleMuddy": null,
+      "fill": "#3db8a8",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 7.95,
+      "contrast": 7.48,
       "nearBad": false,
-      "nearGood": false
+      "nearGood": true
      },
      {
       "t": 1.0,
-      "sample": "#dbb75d",
+      "sample": "#66c08c",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#dbb75d",
+      "sampleMuddy": null,
+      "fill": "#66c08c",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 9.5,
+      "contrast": 8.23,
       "nearBad": false,
-      "nearGood": false
+      "nearGood": true
      }
     ]
    },
@@ -960,6 +1305,71 @@
      ],
      "sel": "#2c2930",
      "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2,
+        -2.51
+       ],
+       "hues": [
+        304,
+        9,
+        250,
+        305
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        0.0,
+        65.31,
+        -54.2
+       ],
+       "hues": [
+        304,
+        9,
+        250
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 3.29,
      "volInkOk": true
     },
@@ -971,7 +1381,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#a447f6",
       "shift": 0.028,
       "text": "on-c",
@@ -987,7 +1397,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#c357cb",
       "shift": 0.0,
       "text": "on-c",
@@ -1003,7 +1413,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#eb72aa",
       "shift": 0.0,
       "text": "on-c",
@@ -1019,7 +1429,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#e68dad",
       "shift": 0.0,
       "text": "on-c",
@@ -1035,7 +1445,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#b4a6d6",
       "shift": 0.0,
       "text": "on-c",
@@ -1051,7 +1461,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#82c0ff",
       "shift": 0.0,
       "text": "on-c",
@@ -1122,108 +1532,218 @@
      "kind": "shadcn"
     },
     "gradients": {
-     "vol": "radial-gradient(70% 90% at 12% 92%,#832f00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#f7d6e2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#e1b1b4 0,transparent 75%),#d27459",
-     "swatch": "linear-gradient(135deg,#c64f25,#c3df7b,#35c2b6)",
+     "vol": "radial-gradient(70% 90% at 12% 92%,#ae440a 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#f7d6e2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#e1b1b4 0,transparent 75%),#d27459",
+     "swatch": "linear-gradient(135deg,#c45215,#bf7fcc,#77adf3)",
      "stops": [
-      "#c64f25",
-      "#c3df7b",
-      "#35c2b6"
+      "#c45215",
+      "#bf7fcc",
+      "#77adf3"
      ],
      "sel": "#f0e7e4",
      "repairs": [
+      {
+       "where": "vol layer 1",
+       "colour": "#ae440a",
+       "repairs": [
+        "lightness"
+       ]
+      },
       {
        "where": "vol base",
        "colour": "#d27459",
        "repairs": [
         "chroma"
        ]
-      },
-      {
-       "where": "swatch stop 2",
-       "colour": "#c3df7b",
-       "repairs": [
-        "lightness"
-       ]
       }
      ],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        1.44,
+        -46.76,
+        -26.01,
+        -4.62
+       ],
+       "hues": [
+        43,
+        354,
+        14,
+        37
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "all mirrored",
+       "moved": [
+        "swatch stop 1",
+        "swatch stop 2",
+        "swatch stop 3"
+       ],
+       "dh": [
+        2.21,
+        -80.63,
+        -145.69
+       ],
+       "hues": [
+        43,
+        321,
+        255
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 2"
+          ],
+          "path": 21,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "swatch stop 1",
+          "swatch stop 2",
+          "swatch stop 3"
+         ],
+         "dh": [
+          2.21,
+          -80.63,
+          -145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 2.11,
      "volInkOk": true
     },
     "badges": [
      {
       "t": 0.0,
-      "sample": "#c64f25",
+      "sample": "#c45215",
       "label": {
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
-      "fill": "#d25a31",
-      "shift": 0.034,
+      "sampleMuddy": null,
+      "fill": "#cf5c23",
+      "shift": 0.031,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 4.56,
-      "nearBad": true,
+      "contrast": 4.52,
+      "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.2,
-      "sample": "#c58947",
+      "sample": "#c2645e",
       "label": {
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": true
+      "sampleMuddy": null,
+      "fill": "#c2645e",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.58,
+      "nearBad": true,
+      "nearGood": false
      },
      {
       "t": 0.4,
-      "sample": "#c4c26a",
+      "sample": "#c076a7",
       "label": {
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": true
+      "sampleMuddy": null,
+      "fill": "#c076a7",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.55,
+      "nearBad": false,
+      "nearGood": false
      },
      {
       "t": 0.6,
-      "sample": "#a7d987",
+      "sample": "#b188d4",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": true
+      "sampleMuddy": null,
+      "fill": "#b188d4",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.37,
+      "nearBad": false,
+      "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#6ece9e",
+      "sample": "#949be3",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#6ece9e",
+      "sampleMuddy": null,
+      "fill": "#949be3",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 9.54,
+      "contrast": 6.99,
       "nearBad": false,
-      "nearGood": true
+      "nearGood": false
      },
      {
       "t": 1.0,
-      "sample": "#35c2b6",
+      "sample": "#77adf3",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#35c2b6",
+      "sampleMuddy": null,
+      "fill": "#77adf3",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 8.28,
+      "contrast": 7.86,
       "nearBad": false,
-      "nearGood": true
+      "nearGood": false
      }
     ]
    },
@@ -1273,12 +1793,12 @@
      "kind": "shadcn"
     },
     "gradients": {
-     "vol": "radial-gradient(60% 90% at 8% 100%,#e66700 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#dae446 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#fa98c1 0,transparent 70%),#1b1411",
-     "swatch": "linear-gradient(135deg,#e66700,#dae446,#fa98c1)",
+     "vol": "radial-gradient(60% 90% at 8% 100%,#e66700 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ab9fff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#fa98c1 0,transparent 70%),#1b1411",
+     "swatch": "linear-gradient(135deg,#e66700,#ff7ab7,#b7afff)",
      "stops": [
       "#e66700",
-      "#dae446",
-      "#fa98c1"
+      "#ff7ab7",
+      "#b7afff"
      ],
      "sel": "#302926",
      "repairs": [
@@ -1290,27 +1810,161 @@
        ]
       },
       {
-       "where": "vol layer 2",
-       "colour": "#dae446",
-       "repairs": [
-        "lightness"
-       ]
-      },
-      {
        "where": "swatch stop 1",
        "colour": "#e66700",
        "repairs": [
         "lightness"
        ]
-      },
-      {
-       "where": "swatch stop 2",
-       "colour": "#dae446",
-       "repairs": [
-        "lightness"
-       ]
       }
      ],
+     "path": {
+      "vol": {
+       "order": "offending folded",
+       "moved": [
+        "vol layer 2"
+       ],
+       "dh": [
+        0.0,
+        -119.51,
+        -54.2,
+        -2.51
+       ],
+       "hues": [
+        48,
+        288,
+        354,
+        44
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 2"
+          ],
+          "path": 0,
+          "pixels": 682
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "vol layer 1",
+          "vol layer 2",
+          "vol layer 3",
+          "vol base"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2,
+          2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 3"
+          ],
+          "path": 0,
+          "pixels": 1302
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "vol layer 2"
+         ],
+         "dh": [
+          0.0,
+          -119.51,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "offending folded",
+       "moved": [
+        "swatch stop 2"
+       ],
+       "dh": [
+        0.0,
+        -54.2,
+        -119.51
+       ],
+       "hues": [
+        48,
+        353,
+        288
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 2"
+          ],
+          "path": 29,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "swatch stop 1",
+          "swatch stop 2",
+          "swatch stop 3"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 3"
+          ],
+          "path": 8,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "swatch stop 2"
+         ],
+         "dh": [
+          0.0,
+          -54.2,
+          -119.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 3.46,
      "volInkOk": true
     },
@@ -1322,7 +1976,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#e66700",
       "shift": 0.0,
       "text": "on-c",
@@ -1333,82 +1987,82 @@
      },
      {
       "t": 0.2,
-      "sample": "#e1991c",
+      "sample": "#f06f49",
       "label": {
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
-      "fill": "#e1991c",
+      "sampleMuddy": null,
+      "fill": "#f06f49",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 8.22,
+      "contrast": 6.63,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.4,
-      "sample": "#dccb38",
+      "sample": "#fa7692",
       "label": {
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
-      "fill": "#dccb38",
+      "sampleMuddy": null,
+      "fill": "#fa7692",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 11.84,
-      "nearBad": false,
+      "contrast": 7.56,
+      "nearBad": true,
       "nearGood": false
      },
      {
       "t": 0.6,
-      "sample": "#e0d55f",
+      "sample": "#f185c5",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
-      "fill": "#e0d55f",
+      "sampleMuddy": null,
+      "fill": "#f185c5",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 12.97,
-      "nearBad": false,
+      "contrast": 8.34,
+      "nearBad": true,
       "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#edb690",
+      "sample": "#d49ae2",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#edb690",
+      "sampleMuddy": null,
+      "fill": "#d49ae2",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 10.95,
+      "contrast": 8.91,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 1.0,
-      "sample": "#fa98c1",
+      "sample": "#b7afff",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#fa98c1",
+      "sampleMuddy": null,
+      "fill": "#b7afff",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 9.67,
-      "nearBad": true,
+      "contrast": 9.92,
+      "nearBad": false,
       "nearGood": false
      }
     ]
@@ -1429,28 +2083,28 @@
    "default": false,
    "prism": {
     "tokens": {
-     "signal": "#639233",
+     "signal": "#399652",
      "on-signal": "#14151a",
-     "signal-ink": "#507d1a",
-     "mark": "#e0e9d6",
-     "sel": "#e7ebe3"
+     "signal-ink": "#20813f",
+     "mark": "#d7eadc",
+     "sel": "#e5ebe5"
     },
     "text": "ink",
     "lch": [
-     0.606,
+     0.601,
      0.135,
-     132
+     149
     ],
     "ink": {
-     "value": "#507d1a",
-     "shift": -0.068
+     "value": "#20813f",
+     "shift": -0.067
     },
     "markMix": 0.2,
     "contrast": {
-     "on": 4.94,
-     "fill": 3.01,
-     "ink": 4.53,
-     "mark": 14.58
+     "on": 4.91,
+     "fill": 3.03,
+     "ink": 4.55,
+     "mark": 14.49
     },
     "pass": {
      "on": true,
@@ -1459,141 +2113,219 @@
      "mark": true
     },
     "nearBad": false,
-    "nearGood": false,
+    "nearGood": true,
     "from": {
-     "step": "lime-600",
+     "step": "green-600",
      "shadcn": [
-      0.648,
-      0.2,
-      131.7
+      0.627,
+      0.194,
+      149.2
      ],
-     "styledC": 0.1363,
-     "start": "#6f9f40",
-     "shift": -0.041,
+     "styledC": 0.1346,
+     "start": "#429e59",
+     "shift": -0.025,
      "kind": "shadcn"
     },
     "gradients": {
-     "vol": "radial-gradient(70% 90% at 12% 92%,#315b00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#ecdfc3 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#c7c379 0,transparent 75%),#829d5b",
-     "swatch": "linear-gradient(135deg,#5b8b00,#00aec7,#98a3f3)",
+     "vol": "radial-gradient(70% 90% at 12% 92%,#005f22 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c3e9e9 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#9acbbd 0,transparent 75%),#64a278",
+     "swatch": "linear-gradient(135deg,#1b923b,#22a9dc,#b09bec)",
      "stops": [
-      "#5b8b00",
-      "#00aec7",
-      "#98a3f3"
+      "#1b923b",
+      "#22a9dc",
+      "#b09bec"
      ],
-     "sel": "#e7ebe3",
-     "repairs": [
-      {
-       "where": "vol layer 3",
-       "colour": "#c7c379",
-       "repairs": [
-        "chroma"
+     "sel": "#e5ebe5",
+     "repairs": [],
+     "path": {
+      "vol": {
+       "order": "all mirrored",
+       "moved": [
+        "vol layer 1",
+        "vol layer 2",
+        "vol layer 3",
+        "vol base"
+       ],
+       "dh": [
+        -1.44,
+        46.76,
+        26.01,
+        4.62
+       ],
+       "hues": [
+        148,
+        196,
+        175,
+        154
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 2",
+           "vol layer 3"
+          ],
+          "path": 0,
+          "pixels": 772
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "vol layer 1",
+          "vol layer 2",
+          "vol layer 3",
+          "vol base"
+         ],
+         "dh": [
+          -1.44,
+          46.76,
+          26.01,
+          4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
        ]
       },
-      {
-       "where": "vol base",
-       "colour": "#829d5b",
-       "repairs": [
-        "chroma"
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        -2.21,
+        80.63,
+        145.69
+       ],
+       "hues": [
+        147,
+        230,
+        295
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
        ]
       }
-     ],
-     "volInk": 2.02,
+     },
+     "volInk": 2.0,
      "volInkOk": true
     },
     "badges": [
      {
       "t": 0.0,
-      "sample": "#5b8b00",
+      "sample": "#1b923b",
       "label": {
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
-      "fill": "#5c8c02",
-      "shift": 0.002,
+      "sampleMuddy": null,
+      "fill": "#1b923b",
+      "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 4.52,
+      "contrast": 4.53,
       "nearBad": false,
-      "nearGood": false
+      "nearGood": true
      },
      {
       "t": 0.2,
-      "sample": "#379950",
+      "sample": "#1e9b7b",
       "label": {
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
-      "fill": "#379950",
+      "sampleMuddy": null,
+      "fill": "#1e9b7b",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 5.07,
+      "contrast": 5.23,
       "nearBad": false,
       "nearGood": true
      },
      {
       "t": 0.4,
-      "sample": "#12a79f",
+      "sample": "#21a4bc",
       "label": {
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
-      "fill": "#12a79f",
+      "sampleMuddy": null,
+      "fill": "#21a4bc",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 6.12,
+      "contrast": 6.16,
       "nearBad": false,
-      "nearGood": true
+      "nearGood": false
      },
      {
       "t": 0.6,
-      "sample": "#1eacd0",
+      "sample": "#3ea6df",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
-      "fill": "#1eacd0",
+      "sampleMuddy": null,
+      "fill": "#3ea6df",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 6.83,
+      "contrast": 6.71,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#5ba7e1",
+      "sample": "#77a1e6",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#5ba7e1",
+      "sampleMuddy": null,
+      "fill": "#77a1e6",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 7.0,
+      "contrast": 6.97,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 1.0,
-      "sample": "#98a3f3",
+      "sample": "#b09bec",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#98a3f3",
+      "sampleMuddy": null,
+      "fill": "#b09bec",
       "shift": 0.0,
       "text": "ink",
       "on": "#14151a",
-      "contrast": 7.7,
+      "contrast": 7.59,
       "nearBad": false,
       "nearGood": false
      }
@@ -1601,28 +2333,28 @@
    },
    "aurora": {
     "tokens": {
-     "signal": "#64a300",
+     "signal": "#00c65a",
      "on-signal": "#0b0b0d",
-     "signal-ink": "#64a300",
-     "mark": "#222e10",
-     "sel": "#292c26"
+     "signal-ink": "#00c65a",
+     "mark": "#0e3522",
+     "sel": "#272d27"
     },
     "text": "on-c",
     "lch": [
-     0.647,
-     0.179,
-     132
+     0.722,
+     0.2,
+     150
     ],
     "ink": {
-     "value": "#64a300",
+     "value": "#00c65a",
      "shift": 0.0
     },
     "markMix": 0.2,
     "contrast": {
-     "on": 6.35,
-     "fill": 5.11,
-     "ink": 5.66,
-     "mark": 12.92
+     "on": 8.64,
+     "fill": 6.96,
+     "ink": 7.7,
+     "mark": 12.22
     },
     "pass": {
      "on": true,
@@ -1631,126 +2363,274 @@
      "mark": true
     },
     "nearBad": false,
-    "nearGood": false,
+    "nearGood": true,
     "from": {
-     "step": "lime-600",
+     "step": "green-500",
      "shadcn": [
-      0.648,
-      0.2,
-      131.7
+      0.723,
+      0.219,
+      149.6
      ],
-     "styledC": 0.1845,
-     "start": "#64a300",
+     "styledC": 0.2027,
+     "start": "#00c65a",
      "shift": 0.0,
      "kind": "shadcn"
     },
     "gradients": {
-     "vol": "radial-gradient(60% 90% at 8% 100%,#558b00 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#00c7ca 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#e8b054 0,transparent 70%),#141710",
-     "swatch": "linear-gradient(135deg,#558b00,#00c7ca,#e8b054)",
+     "vol": "radial-gradient(60% 90% at 8% 100%,#009240 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#00c3e2 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#9fb8ff 0,transparent 70%),#121812",
+     "swatch": "linear-gradient(135deg,#009240,#00c3e2,#9fb8ff)",
      "stops": [
-      "#558b00",
-      "#00c7ca",
-      "#e8b054"
+      "#009240",
+      "#00c3e2",
+      "#9fb8ff"
      ],
-     "sel": "#292c26",
+     "sel": "#272d27",
      "repairs": [],
-     "volInk": 3.34,
+     "path": {
+      "vol": {
+       "order": "offending folded",
+       "moved": [
+        "vol layer 3"
+       ],
+       "dh": [
+        0.0,
+        65.31,
+        119.51,
+        -2.51
+       ],
+       "hues": [
+        150,
+        215,
+        269,
+        145
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 3"
+          ],
+          "path": 0,
+          "pixels": 1317
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "vol layer 1",
+          "vol layer 2",
+          "vol layer 3",
+          "vol base"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2,
+          2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 2"
+          ],
+          "path": 0,
+          "pixels": 681
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "vol layer 3"
+         ],
+         "dh": [
+          0.0,
+          65.31,
+          119.51,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "offending folded",
+       "moved": [
+        "swatch stop 3"
+       ],
+       "dh": [
+        0.0,
+        65.31,
+        119.51
+       ],
+       "hues": [
+        150,
+        215,
+        269
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 3"
+          ],
+          "path": 7,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "swatch stop 1",
+          "swatch stop 2",
+          "swatch stop 3"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 2"
+          ],
+          "path": 22,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "swatch stop 3"
+         ],
+         "dh": [
+          0.0,
+          65.31,
+          119.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
+     "volInk": 3.32,
      "volInkOk": true
     },
     "badges": [
      {
       "t": 0.0,
-      "sample": "#558b00",
+      "sample": "#009240",
       "label": {
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
-      "fill": "#558b00",
+      "sampleMuddy": null,
+      "fill": "#009240",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 4.76,
+      "contrast": 4.86,
       "nearBad": false,
-      "nearGood": false
+      "nearGood": true
      },
      {
       "t": 0.2,
-      "sample": "#33a351",
+      "sample": "#00a681",
       "label": {
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
-      "fill": "#33a351",
+      "sampleMuddy": null,
+      "fill": "#00a681",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 6.09,
+      "contrast": 6.34,
       "nearBad": false,
       "nearGood": true
      },
      {
       "t": 0.4,
-      "sample": "#11bba2",
+      "sample": "#00b9c2",
       "label": {
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
-      "fill": "#11bba2",
+      "sampleMuddy": null,
+      "fill": "#00b9c2",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 8.1,
+      "contrast": 8.16,
       "nearBad": false,
-      "nearGood": true
+      "nearGood": false
      },
      {
       "t": 0.6,
-      "sample": "#2ec2b2",
+      "sample": "#20c1e8",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
-      "fill": "#2ec2b2",
+      "sampleMuddy": null,
+      "fill": "#20c1e8",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 8.87,
+      "contrast": 9.23,
       "nearBad": false,
-      "nearGood": true
+      "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#8bb983",
+      "sample": "#5fbcf3",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#8bb983",
+      "sampleMuddy": null,
+      "fill": "#5fbcf3",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 8.77,
+      "contrast": 9.34,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 1.0,
-      "sample": "#e8b054",
+      "sample": "#9fb8ff",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#e8b054",
+      "sampleMuddy": null,
+      "fill": "#9fb8ff",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 10.08,
+      "contrast": 10.09,
       "nearBad": false,
       "nearGood": false
      }
@@ -1825,6 +2705,71 @@
      ],
      "sel": "#e2ece9",
      "repairs": [],
+     "path": {
+      "vol": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        1.44,
+        -46.76,
+        -26.01,
+        -4.62
+       ],
+       "hues": [
+        186,
+        138,
+        158,
+        180
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          1.44,
+          -46.76,
+          -26.01,
+          -4.62
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "as written",
+       "moved": [],
+       "dh": [
+        -2.21,
+        80.63,
+        145.69
+       ],
+       "hues": [
+        182,
+        266,
+        330
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          -2.21,
+          80.63,
+          145.69
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
      "volInk": 1.99,
      "volInkOk": true
     },
@@ -1836,7 +2781,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#028f80",
       "shift": 0.002,
       "text": "ink",
@@ -1852,7 +2797,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#2e92ab",
       "shift": 0.0,
       "text": "ink",
@@ -1868,7 +2813,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#5d96d6",
       "shift": 0.0,
       "text": "ink",
@@ -1884,7 +2829,7 @@
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#8796e6",
       "shift": 0.0,
       "text": "ink",
@@ -1900,7 +2845,7 @@
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#ae93d9",
       "shift": 0.0,
       "text": "ink",
@@ -1916,7 +2861,7 @@
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#d48fcd",
       "shift": 0.0,
       "text": "ink",
@@ -1973,16 +2918,164 @@
      "kind": "shadcn"
     },
     "gradients": {
-     "vol": "radial-gradient(60% 90% at 8% 100%,#008d7e 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#61b5ff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#a3ca6f 0,transparent 70%),#0f1816",
-     "swatch": "linear-gradient(135deg,#008d7e,#61b5ff,#a3ca6f)",
+     "vol": "radial-gradient(60% 90% at 8% 100%,#008d7e 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#61b5ff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#c9a7ff 0,transparent 70%),#0f1816",
+     "swatch": "linear-gradient(135deg,#008d7e,#61b5ff,#c9a7ff)",
      "stops": [
       "#008d7e",
       "#61b5ff",
-      "#a3ca6f"
+      "#c9a7ff"
      ],
      "sel": "#242d2b",
      "repairs": [],
-     "volInk": 3.18,
+     "path": {
+      "vol": {
+       "order": "offending folded",
+       "moved": [
+        "vol layer 3"
+       ],
+       "dh": [
+        0.0,
+        65.31,
+        119.51,
+        -2.51
+       ],
+       "hues": [
+        182,
+        247,
+        301,
+        180
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2,
+          -2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 3"
+          ],
+          "path": 0,
+          "pixels": 899
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "vol layer 1",
+          "vol layer 2",
+          "vol layer 3",
+          "vol base"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2,
+          2.51
+         ],
+         "offences": {
+          "colours": [
+           "vol layer 2"
+          ],
+          "path": 0,
+          "pixels": 683
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "vol layer 3"
+         ],
+         "dh": [
+          0.0,
+          65.31,
+          119.51,
+          -2.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      },
+      "swatch": {
+       "order": "offending folded",
+       "moved": [
+        "swatch stop 3"
+       ],
+       "dh": [
+        0.0,
+        65.31,
+        119.51
+       ],
+       "hues": [
+        182,
+        247,
+        301
+       ],
+       "tried": [
+        {
+         "order": "as written",
+         "moved": [],
+         "dh": [
+          0.0,
+          65.31,
+          -54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 3"
+          ],
+          "path": 3,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "all mirrored",
+         "moved": [
+          "swatch stop 1",
+          "swatch stop 2",
+          "swatch stop 3"
+         ],
+         "dh": [
+          -0.0,
+          -65.31,
+          54.2
+         ],
+         "offences": {
+          "colours": [
+           "swatch stop 2"
+          ],
+          "path": 17,
+          "pixels": 0
+         }
+        },
+        {
+         "order": "offending folded",
+         "moved": [
+          "swatch stop 3"
+         ],
+         "dh": [
+          0.0,
+          65.31,
+          119.51
+         ],
+         "offences": {
+          "colours": [],
+          "path": 0,
+          "pixels": 0
+         }
+        }
+       ]
+      }
+     },
+     "volInk": 3.42,
      "volInkOk": true
     },
     "badges": [
@@ -1993,7 +3086,7 @@
        "zh": "剧情",
        "en": "Story"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#008d7e",
       "shift": 0.0,
       "text": "on-c",
@@ -2009,7 +3102,7 @@
        "zh": "角色",
        "en": "Cast"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#279db2",
       "shift": 0.0,
       "text": "on-c",
@@ -2025,7 +3118,7 @@
        "zh": "场景",
        "en": "Scene"
       },
-      "dropped": false,
+      "sampleMuddy": null,
       "fill": "#4eade5",
       "shift": 0.0,
       "text": "on-c",
@@ -2036,49 +3129,49 @@
      },
      {
       "t": 0.6,
-      "sample": "#6eb9e2",
+      "sample": "#76b2ff",
       "label": {
        "zh": "配乐",
        "en": "Music"
       },
-      "dropped": false,
-      "fill": "#6eb9e2",
+      "sampleMuddy": null,
+      "fill": "#76b2ff",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 9.08,
+      "contrast": 8.97,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 0.8,
-      "sample": "#89c2a9",
+      "sample": "#9fadff",
       "label": {
        "zh": "字幕",
        "en": "Subtitles"
       },
-      "dropped": false,
-      "fill": "#89c2a9",
+      "sampleMuddy": null,
+      "fill": "#9fadff",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 9.69,
+      "contrast": 9.27,
       "nearBad": false,
       "nearGood": false
      },
      {
       "t": 1.0,
-      "sample": "#a3ca6f",
+      "sample": "#c9a7ff",
       "label": {
        "zh": "特效",
        "en": "Effects"
       },
-      "dropped": false,
-      "fill": "#a3ca6f",
+      "sampleMuddy": null,
+      "fill": "#c9a7ff",
       "shift": 0.0,
       "text": "on-c",
       "on": "#0b0b0d",
-      "contrast": 10.52,
+      "contrast": 9.79,
       "nearBad": false,
       "nearGood": false
      }
@@ -2518,7 +3611,7 @@
       "styledC": 0.1304,
       "start": "#ce7e38"
      },
-     "detail": "no lightness change of #ce7e38 within 0.45 passes the contrast, cobalt and brown checks"
+     "detail": "no lightness change of #ce7e38 within 0.45 passes the contrast, cobalt and muddy checks"
     }
    ]
   },
@@ -2537,27 +3630,27 @@
    "default": false,
    "aurora": {
     "tokens": {
-     "signal": "#eab300",
+     "signal": "#fff5e0",
      "on-signal": "#0b0b0d",
-     "signal-ink": "#eab300",
-     "mark": "#272112"
+     "signal-ink": "#fff5e0",
+     "mark": "#413f3d"
     },
     "text": "on-c",
     "lch": [
-     0.795,
-     0.163,
+     0.972,
+     0.03,
      86
     ],
     "ink": {
-     "value": "#eab300",
+     "value": "#fff5e0",
      "shift": 0.0
     },
-    "markMix": 0.1,
+    "markMix": 0.2,
     "contrast": {
-     "on": 10.25,
-     "fill": 8.25,
-     "ink": 9.14,
-     "mark": 14.44
+     "on": 18.16,
+     "fill": 14.62,
+     "ink": 16.18,
+     "mark": 9.46
     },
     "pass": {
      "on": true,
@@ -2576,7 +3669,7 @@
      ],
      "styledC": 0.1691,
      "start": "#eab300",
-     "shift": 0.0,
+     "shift": 0.178,
      "kind": "shadcn"
     }
    },
@@ -2594,7 +3687,7 @@
       "styledC": 0.136,
       "start": "#eecb5b"
      },
-     "detail": "no lightness change of #eecb5b within 0.45 passes the contrast, cobalt and brown checks"
+     "detail": "no lightness change of #eecb5b within 0.45 passes the contrast, cobalt and muddy checks"
     }
    ]
   }

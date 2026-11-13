@@ -1,4 +1,4 @@
-# Derives the accent values of proposal 0020 (docs/decisions/0020-prism-aurora-accent-colours.md), round 5,
+# Derives the accent values of proposal 0020 (docs/decisions/0020-prism-aurora-accent-colours.md), round 6,
 # from variants.json, reference.json (shadcn/ui and Tailwind values) and core/tokens/themes.json.
 # Proposal only: core/build.py and the template builds do not read this folder.
 #   python3 -I core/proposals/0020-accents/build.py          write accents.css, values.json, values.md
@@ -176,13 +176,14 @@ def volume_card(theme):
 
 
 
-def card_pixels(layers, base, region):
-    """The composited colours of a Volume card inside region (x0, x1, y0, y1, as fractions), at the card size."""
+def card_pixels(layers, base, region, step=1):
+    """The composited colours of a Volume card inside region (x0, x1, y0, y1, as fractions), at the card size,
+    every step pixels."""
     w, h = SPEC["volume"]["size"]
     cols = [rgb(l[4]) for l in layers] + [rgb(base)]
     out = []
-    for y in range(h):
-        for x in range(w):
+    for y in range(0, h, step):
+        for x in range(0, w, step):
             if not (region[0] <= (x + 0.5) / w <= region[1] and region[2] <= (y + 0.5) / h <= region[3]):
                 continue
             weights = [0.0] * len(layers) + [1.0]
@@ -238,21 +239,56 @@ def is_cobalt(tid, hx):
     return tid in rule["themes"] and rule["hue"][0] <= h <= rule["hue"][1] and L < rule["maxL"] and C >= rule["minChroma"]
 
 
-def brown_kind(hx):
-    """'dark' or 'dull' when the colour is brown by the rule in variants.json, else None."""
-    rule = SPEC["brown"]
+def theme_colours(tid, names):
+    """The theme's own colours under the names given: a token, 'swatch' (its stops) or 'vol' (its pools and base)."""
+    theme, out = THEMES[tid], []
+    for n in names:
+        if n == "swatch":
+            out += swatch_stops(theme)
+        elif n == "vol":
+            layers, base = volume_layers(theme)
+            out += [l[4] for l in layers] + [base]
+        else:
+            out.append(theme["tokens"][n])
+    return out
+
+
+_ALLOW = {}
+
+
+def olive_allowed(tid):
+    """The theme's own light, saturated colours that the olive rule lets a yellow-green match (G2)."""
+    if tid not in _ALLOW:
+        a = SPEC["brown"]["olive"]["allow"]
+        _ALLOW[tid] = [c for c in theme_colours(tid, a["from"])
+                       if oklch(c)[0] >= a["minL"] and oklch(c)[1] >= a["minRel"] * cmax(oklch(c)[0], oklch(c)[2])]
+    return _ALLOW[tid]
+
+
+def dark_cusp(h):
+    """The cusp factor of the dark-brown band that holds hue h, or None."""
+    return next((b["cusp"] for b in SPEC["brown"]["dark"] if b["hue"][0] <= h <= b["hue"][1]), None)
+
+
+def muddy_kind(tid, hx):
+    """'olive', 'dark' or 'dull' when the colour is muddy by the rule in variants.json (brown), else None."""
+    rule, ol = SPEC["brown"], SPEC["brown"]["olive"]
     L, C, h = oklch(hx)
+    if ol["hue"][0] <= h <= ol["hue"][1] and C >= ol["minChroma"]:
+        if not any(delta_e(hx, a) <= ol["allow"]["maxDeltaE"] for a in olive_allowed(tid)):
+            return "olive"
     if C < rule["minChroma"]:
         return None
-    if rule["darkHue"][0] <= h <= rule["darkHue"][1] and L < rule["darkBelowL"] and L < rule["cusp"] * cusp_l(h):
+    k = dark_cusp(h)
+    if k is not None and L < rule["darkBelowL"] and L < k * cusp_l(h):
         return "dark"
     if rule["dullHue"][0] <= h <= rule["dullHue"][1] and L < rule["relBelowL"] and C < rule["relChroma"] * cmax(L, h):
         return "dull"
     return None
 
 
-def is_brown(hx):
-    return brown_kind(hx) is not None
+def is_muddy(tid, hx):
+    return muddy_kind(tid, hx) is not None
 
 
 def near(theme, token, hx):
@@ -267,15 +303,15 @@ def delta_e(a, b):
 
 def text_ok(tid, tc, threshold, with_fill):
     theme = THEMES[tid]
-    return lambda x: (contrast(x, tc) >= threshold and not is_cobalt(tid, x) and not is_brown(x)
+    return lambda x: (contrast(x, tc) >= threshold and not is_cobalt(tid, x) and not is_muddy(tid, x)
                       and (not with_fill or fill_ratio(x, theme) >= SPEC["thresholds"]["fill"]))
 
 
 def mark_of(tid, fill):
-    """The accent mixed into the app surface; a brown mix is thinned until it carries too little chroma to read as a hue."""
+    """The accent mixed into the app surface; a muddy mix is thinned until it carries too little chroma to read as a hue."""
     app, t = THEMES[tid]["tokens"]["app"], SPEC["adjust"]["markMix"]
     x = mix(fill, app, t)
-    while is_brown(x) and t > 0:
+    while is_muddy(tid, x) and t > 0:
         t = round(t - 0.01, 2)
         x = mix(fill, app, t)
     return x, t
@@ -284,7 +320,7 @@ def mark_of(tid, fill):
 def finish(tid, fill, text_name, text):
     """The tokens and measurements of an accent once its fill and text are fixed."""
     theme, th = THEMES[tid], SPEC["thresholds"]
-    ink, ink_shift = nearest(fill, lambda x: ink_ratio(x, theme) >= th["ink"] and not is_cobalt(tid, x) and not is_brown(x))
+    ink, ink_shift = nearest(fill, lambda x: ink_ratio(x, theme) >= th["ink"] and not is_cobalt(tid, x) and not is_muddy(tid, x))
     mark, mark_mix = mark_of(tid, fill)
     ratios = {"on": contrast(fill, text), "fill": fill_ratio(fill, theme), "ink": ink_ratio(ink, theme),
               "mark": contrast(mark, theme["tokens"]["ink"])}
@@ -325,23 +361,22 @@ def tailwind(step):
     return float(L) / 100, float(C), float(h)
 
 
-def shadcn(tid, family):
+def shadcn(tid, o):
+    """The Tailwind step of an option's primary in the theme's mode: the option's own (primary), else shadcn's."""
     mode = SPEC["style"]["mode"][tid]
-    step = REF["shadcn"]["themes"][family][mode]["primary"]
+    step = o.get("primary", {}).get(mode) or REF["shadcn"]["themes"][o["shadcn"]][mode]["primary"]
     return step, tailwind(step)
 
 
 def band(tid):
-    theme, names = THEMES[tid], SPEC["style"]["band"]
-    colours = [c for n in names for c in (swatch_stops(theme) if n == "swatch" else [theme["tokens"][n]])]
-    cs = [oklch(c)[1] for c in colours]
+    cs = [oklch(c)[1] for c in theme_colours(tid, SPEC["style"]["band"])]
     return min(cs), max(cs)
 
 
-def styled(tid, family):
-    """shadcn's primary for this colour theme, with its chroma placed in the theme's chroma band."""
-    step, (L, C, h) = shadcn(tid, family)
-    cs = [shadcn(tid, o["shadcn"])[1][1] for o in SPEC["options"]]
+def styled(tid, o):
+    """The option's primary, with its chroma placed in the theme's chroma band."""
+    step, (L, C, h) = shadcn(tid, o)
+    cs = [shadcn(tid, x)[1][1] for x in SPEC["options"]]
     lo, hi = band(tid)
     target = lo + (C - min(cs)) / (max(cs) - min(cs)) * (hi - lo)
     return step, (L, C, h), round(target, 4), from_oklch(L, target, h)
@@ -359,7 +394,7 @@ def fit(tid, start):
 
 
 def option(tid, o):
-    step, ref, target, start = styled(tid, o["shadcn"])
+    step, ref, target, start = styled(tid, o)
     best = fit(tid, start)
     info = {"step": step, "shadcn": [round(ref[0], 3), round(ref[1], 3), round(ref[2], 1)], "styledC": target, "start": start}
     if best is None:
@@ -374,20 +409,19 @@ def option(tid, o):
 # ---------- R2 and R3: the gradients generated from the accent ----------
 def repair(tid, L, C, h):
     """The colour at (L, C, h), gamut-mapped, then lifted out of the brown region (chroma first, then lightness)
-    and out of cobalt-on-black (lightness). Returns the colour and the repairs made."""
+    and out of cobalt-on-black (lightness). Returns the colour and the repairs made. An olive colour has no repair
+    (it is olive at any lightness); the path rule keeps the hue out of the olive band instead."""
     rule, done = SPEC["brown"], []
     x = from_oklch(L, C, h)
-    if brown_kind(x) == "dull":
+    if muddy_kind(tid, x) == "dull":
         C = rule["relChroma"] * cmax(L, h) + 0.002
         x = from_oklch(L, C, h)
         done.append("chroma")
-    if brown_kind(x) == "dark":
-        L = rule["cusp"] * cusp_l(h) + 0.006
+    if muddy_kind(tid, x) == "dark":
+        L = dark_cusp(h) * cusp_l(h) + 0.006
         C = max(C, rule["relChroma"] * cmax(L, h) + 0.002)
         x = from_oklch(L, C, h)
         done.append("lightness")
-    if is_brown(x):
-        raise SystemExit("repair left %s brown on %s" % (x, tid))
     if is_cobalt(tid, x):
         x = from_oklch(SPEC["cobalt"]["maxL"] + 0.001, C, h)
         done.append("cobalt")
@@ -398,53 +432,118 @@ def pos(v):
     return "0" if v == 0 else "%g%%" % v
 
 
+def avoided(h0, hx, tid=None):
+    """True when hx has a hue the path rule keeps generated colours out of (G3), or, given the theme, is muddy;
+    a colour within accentExempt degrees of the accent's own hue is exempt."""
+    p = SPEC["recipe"]["path"]
+    _, C, h = oklch(hx)
+    if abs((h - h0 + 180) % 360 - 180) <= p["accentExempt"]:
+        return False
+    return (C >= p["minChroma"] and p["avoidHue"][0] <= h <= p["avoidHue"][1]) or (tid is not None and is_muddy(tid, hx))
+
+
+def vol_layers(rec, colours):
+    return [(l["size"][0] / 100, l["size"][1] / 100, l["at"][0] / 100, l["at"][1] / 100, c, l["end"] / 100)
+            for l, c in zip(rec["volume"]["layers"], colours)]
+
+
+def offences(tid, h0, kind, rec, colours, names):
+    """What makes a generated colour set break the path rule: its colours with an avoided hue or a muddy colour,
+    the swatch path's points with an avoided hue, and the Volume card's olive pixels."""
+    p = SPEC["recipe"]["path"]
+    out = {"colours": [n for n, c in zip(names, colours) if avoided(h0, c) or is_muddy(tid, c)], "path": 0, "pixels": 0}
+    if kind == "swatch":
+        out["path"] = sum(avoided(h0, along(colours, i / (p["samples"] - 1)), tid) for i in range(p["samples"]))
+    else:
+        px = card_pixels(vol_layers(rec, colours[:-1]), colours[-1], [0, 1, 0, 1], p["pixelStep"])
+        out["pixels"] = sum(muddy_kind(tid, x) == "olive" for x in px)
+    return out
+
+
+def colour_set(tid, h0, kind, rec):
+    """Generate one colour set (the Volume card or the swatch) by the first order of offsets that keeps the path
+    rule (G3): as written; all mirrored; the offending colours folded, each moved to the other side of the accent
+    past the farthest colour already there, by its own offset. A folded swatch then runs one way round the hue
+    circle: its offsets go to the stops in order of size."""
+    specs = ([("vol layer %d" % (i + 1), l["colour"]) for i, l in enumerate(rec["volume"]["layers"])] + [("vol base", rec["volume"]["base"])]
+             if kind == "vol" else [("swatch stop %d" % (i + 1), s) for i, s in enumerate(rec["swatch"]["stops"])])
+    names = [n for n, _ in specs]
+
+    def offsets(order, moved):
+        out = {}
+        for n, r in specs:
+            d = r["dh"]
+            if n in moved and order == "all mirrored":
+                d = -d
+            elif n in moved:
+                far = max([abs(x["dh"]) for m, x in specs if m not in moved and x["dh"] * d < 0], default=0)
+                d = -math.copysign(abs(d) + far, d)
+            out[n] = d
+        if order == "offending folded" and kind == "swatch":
+            out = dict(zip(names, sorted(out.values(), key=abs)))
+        return out
+
+    def make(dh):
+        made = [repair(tid, r["L"], r["C"], (h0 + dh[n]) % 360) for n, r in specs]
+        return [x for x, _ in made], [{"where": n, "colour": x, "repairs": d} for n, (x, d) in zip(names, made) if d]
+
+    tried = []
+    written = make(offsets("as written", set()))
+    first = offences(tid, h0, kind, rec, written[0], names)
+    orders = [("as written", set(), written), ("all mirrored", set(names), None),
+              ("offending folded", set(first["colours"]), None)]
+    for order, mirror, made in orders:
+        if order == "offending folded" and not mirror:
+            continue
+        dh = offsets(order, mirror)
+        made = made or make(dh)
+        off = first if order == "as written" else offences(tid, h0, kind, rec, made[0], names)
+        tried.append({"order": order, "moved": [n for n in names if n in mirror], "dh": [round(dh[n], 2) for n in names], "offences": off})
+        if not (off["colours"] or off["path"] or off["pixels"]):
+            colours, repairs = made
+            return colours, repairs, {"order": order, "moved": tried[-1]["moved"], "dh": tried[-1]["dh"],
+                                      "hues": [round(oklch(c)[2]) for c in colours], "tried": tried}
+    raise SystemExit("no order of the %s offsets keeps the path rule on %s at hue %.1f: %s" % (kind, tid, h0, tried))
+
+
 def gradients(tid, accent):
-    """Apply the theme's recipe at the accent's hue: vol, swatch, sel, and every repair a guard made."""
+    """Apply the theme's recipe at the accent's hue: vol, swatch, sel, every repair a guard made, and the order of
+    offsets the path rule chose for each colour set."""
     rec, h0 = SPEC["recipe"][tid], oklch(accent)[2]
-    repairs = []
-
-    def colour(rule, where):
-        x, done = repair(tid, rule["L"], rule["C"], (h0 + rule["dh"]) % 360)
-        if done:
-            repairs.append({"where": where, "colour": x, "repairs": done})
-        return x
-
-    layers = [(l["size"][0] / 100, l["size"][1] / 100, l["at"][0] / 100, l["at"][1] / 100, colour(l["colour"], "vol layer %d" % (i + 1)), l["end"] / 100)
-              for i, l in enumerate(rec["volume"]["layers"])]
-    base = colour(rec["volume"]["base"], "vol base")
+    vcols, vrep, vpath = colour_set(tid, h0, "vol", rec)
+    stops, srep, spath = colour_set(tid, h0, "swatch", rec)
+    sel, done = repair(tid, rec["sel"]["L"], rec["sel"]["C"], (h0 + rec["sel"]["dh"]) % 360)
+    repairs = vrep + srep + ([{"where": "sel", "colour": sel, "repairs": done}] if done else [])
+    layers, base = vol_layers(rec, vcols[:-1]), vcols[-1]
     vol = ",".join("radial-gradient(%s %s at %s %s,%s 0,transparent %s)" % (pos(rx * 100), pos(ry * 100), pos(cx * 100), pos(cy * 100), c, pos(e * 100))
                    for rx, ry, cx, cy, c, e in layers) + "," + base
-    stops = [colour(s, "swatch stop %d" % (i + 1)) for i, s in enumerate(rec["swatch"]["stops"])]
     swatch = "linear-gradient(%s,%s)" % (rec["swatch"]["angle"], ",".join(stops))
-    sel = colour(rec["sel"], "sel")
     return {"vol": vol, "swatch": swatch, "stops": stops, "sel": sel, "layers": layers, "base": base, "repairs": repairs,
+            "path": {"vol": vpath, "swatch": spath},
             "volInk": ink_on_card(layers, base, THEMES[tid]["tokens"][SPEC["volume"]["text"]])}
 
 
 def badges(tid, stops):
+    """The badge row (G4): every sample point of the swatch becomes a badge; none is left out."""
     theme, spec, th = THEMES[tid], SPEC["badges"], SPEC["thresholds"]
     n = spec["count"]
     points = [(round(i / (n - 1), 3), along(stops, i / (n - 1))) for i in range(n)]
     best = None
     for name in SPEC["adjust"]["textColours"][tid]:
         tc = theme["tokens"][name]
-        moved = [nearest(s, lambda x: contrast(x, tc) >= th["badge"] and not is_cobalt(tid, x) and not is_brown(x)) if not is_brown(s) else (None, None)
-                 for _, s in points]
-        kept = [m for (_, s), m in zip(points, moved) if not is_brown(s)]
-        if any(x is None for x, _ in kept):
+        moved = [nearest(s, lambda x: contrast(x, tc) >= th["badge"] and not is_cobalt(tid, x) and not is_muddy(tid, x)) for _, s in points]
+        if any(x is None for x, _ in moved):
             continue
-        cost = max(abs(d) for _, d in kept)
+        cost = max(abs(d) for _, d in moved)
         if best is None or cost < best[0]:
             best = (cost, name, tc, moved)
+    if best is None:
+        raise SystemExit("no text colour carries all %d badges of %s on %s" % (n, stops, tid))
     _, name, tc, moved = best
-    row = []
-    for i, ((t, s), (x, d)) in enumerate(zip(points, moved)):
-        item = {"t": t, "sample": s, "label": {k: v[i] for k, v in spec["labels"].items()}, "dropped": x is None}
-        if x is not None:
-            item.update({"fill": x, "shift": d, "text": name, "on": tc, "contrast": round(contrast(x, tc), 2),
-                         "nearBad": near(theme, SPEC["collide"]["reject"], x), "nearGood": near(theme, SPEC["collide"]["flag"], x)})
-        row.append(item)
-    return row
+    return [{"t": t, "sample": s, "label": {k: v[i] for k, v in spec["labels"].items()}, "sampleMuddy": muddy_kind(tid, s),
+             "fill": x, "shift": d, "text": name, "on": tc, "contrast": round(contrast(x, tc), 2),
+             "nearBad": near(theme, SPEC["collide"]["reject"], x), "nearGood": near(theme, SPEC["collide"]["flag"], x)}
+            for i, ((t, s), (x, d)) in enumerate(zip(points, moved))]
 
 
 def derive():
@@ -458,7 +557,7 @@ def derive():
             r, info = option(tid, o)
             if r is None:
                 reasons.append({"theme": tid, "rule": "fit", "values": info,
-                                "detail": "no lightness change of %s within %.2f passes the contrast, cobalt and brown checks" % (info["start"], SPEC["adjust"]["maxShift"])})
+                                "detail": "no lightness change of %s within %.2f passes the contrast, cobalt and muddy checks" % (info["start"], SPEC["adjust"]["maxShift"])})
                 continue
             res[tid] = r
             if r["nearBad"]:
@@ -478,7 +577,7 @@ def derive():
     for o in offered:
         for tid in themes:
             g = gradients(tid, o[tid]["tokens"]["signal"])
-            o[tid]["gradients"] = {k: g[k] for k in ("vol", "swatch", "stops", "sel", "repairs", "volInk")}
+            o[tid]["gradients"] = {k: g[k] for k in ("vol", "swatch", "stops", "sel", "repairs", "path", "volInk")}
             o[tid]["tokens"]["sel"] = g["sel"]
             o[tid]["badges"] = badges(tid, g["stops"])
     reproduction = {}
@@ -492,6 +591,7 @@ def derive():
             o[tid]["gradients"]["volInkOk"] = o[tid]["gradients"]["volInk"] >= floor[tid] - SPEC["volInk"]["tolerance"]
     distinct = {tid: min(delta_e(a[tid]["tokens"]["signal"], b[tid]["tokens"]["signal"]) for i, a in enumerate(offered) for b in offered[i + 1:]) for tid in themes}
     return {"round": SPEC["round"], "default": SPEC["default"]["id"], "band": {tid: [round(x, 3) for x in band(tid)] for tid in themes},
+            "oliveAllowed": {tid: olive_allowed(tid) for tid in themes},
             "reproduction": reproduction, "volInkFloor": floor, "minDeltaE": {k: round(v, 3) for k, v in distinct.items()},
             "options": offered, "rejected": rejected}
 
@@ -507,8 +607,7 @@ def css(data):
             scope = "[data-variant=accent][data-scheme=%s][data-accent=%s]" % (tid, o["id"])
             lines.append("%s{%s}" % (scope, ";".join("--%s:%s" % kv for kv in tokens.items())))
             for i, b in enumerate(r["badges"]):
-                body = "display:none" if b["dropped"] else "--b:%s;--bt:%s;--bs:%s" % (b["fill"], b["on"], b["sample"])
-                lines.append("%s [data-badge=\"%d\"]{%s}" % (scope, i, body))
+                lines.append("%s [data-badge=\"%d\"]{--b:%s;--bt:%s;--bs:%s}" % (scope, i, b["fill"], b["on"], b["sample"]))
     return "\n".join(lines) + "\n"
 
 
@@ -516,8 +615,10 @@ def markdown(data):
     th = SPEC["thresholds"]
     md = ["<!-- Generated by core/proposals/0020-accents/build.py from variants.json, reference.json and core/tokens/themes.json. Do not edit. -->",
           "Thresholds: text on the accent %.1f, accent fill against ground, app, card, sunk and raise %.1f, signal-ink against app and card %.1f,"
-          " ink on mark %.1f, badge text %.1f. OKLCH values are L C h. Chroma band of the theme's own colours: Prism %s, Aurora %s." % (
-              th["on"], th["fill"], th["ink"], th["mark"], th["badge"], data["band"]["prism"], data["band"]["aurora"]),
+          " ink on mark %.1f, badge text %.1f. OKLCH values are L C h. Chroma band of the theme's own colours: Prism %s, Aurora %s."
+          " Light, saturated yellow-greens of the theme's own that the olive rule allows a match to: Prism %s, Aurora %s." % (
+              th["on"], th["fill"], th["ink"], th["mark"], th["badge"], data["band"]["prism"], data["band"]["aurora"],
+              ", ".join(data["oliveAllowed"]["prism"]) or "none", ", ".join(data["oliveAllowed"]["aurora"]) or "none"),
           "", "### Recipe reproduction of today's gradients (default accent)", "",
           "| Theme | accent | vol equal | swatch equal | sel equal | vol-ink p10 on today's card |", "| --- | --- | --- | --- | --- | --- |"]
     for tid in SPEC["themes"]:
@@ -536,17 +637,28 @@ def markdown(data):
                 n["zh"], n["en"], o["id"], tid, src[0], src[1], r["tokens"]["signal"], "fade" if o["default"] else "%+.3f" % f["shift"], *r["lch"],
                 r["text"], r["tokens"]["on-signal"], r["contrast"]["on"], r["contrast"]["fill"], r["ink"]["value"], r["contrast"]["ink"], r["tokens"]["mark"],
                 " → ".join("`%s`" % s for s in r["gradients"]["stops"]), r["gradients"]["volInk"], flags))
+    md += ["", "### Hue path of the generated colours (G3)", "",
+           "| Option | Theme | set | order | moved | offsets dh | hues | orders tried and their offences |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for o in data["options"]:
+        for tid in SPEC["themes"]:
+            for kind, x in o[tid]["gradients"]["path"].items():
+                tried = "; ".join("%s: %s" % (t["order"], ", ".join(filter(None, [
+                    "colours " + "+".join(t["offences"]["colours"]) if t["offences"]["colours"] else "",
+                    "%d path points" % t["offences"]["path"] if t["offences"]["path"] else "",
+                    "%d olive pixels" % t["offences"]["pixels"] if t["offences"]["pixels"] else ""])) or "clean") for t in x["tried"])
+                md.append("| `%s` | %s | %s | %s | %s | %s | %s | %s |" % (o["id"], tid, kind, x["order"], ", ".join(x["moved"]) or "none",
+                                                                       " · ".join("%+.2f" % d for d in x["dh"]), " · ".join("%d" % h for h in x["hues"]), tried))
     md += ["", "### Options not offered", "", "| Option | Theme | rule | detail |", "| --- | --- | --- | --- |"]
     for o in data["rejected"]:
         for x in o["reasons"]:
             md.append("| %s %s `%s` | %s | %s | %s |" % (o["name"]["prism"]["zh"], o["name"]["prism"]["en"], o["id"], x["theme"], x["rule"], x["detail"]))
-    md += ["", "### Badges", "", "| Option | Theme | fills (t = 0, 0.2 … 1) | text | lowest contrast | dropped |", "| --- | --- | --- | --- | --- | --- |"]
+    md += ["", "### Badges", "", "| Option | Theme | count | fills (t = 0, 0.2 … 1) | text | lowest contrast | samples moved out of brown |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for o in data["options"]:
         for tid in SPEC["themes"]:
             row = o[tid]["badges"]
-            kept = [b for b in row if not b["dropped"]]
-            md.append("| `%s` | %s | %s | `%s` %s | %.2f | %s |" % (o["id"], tid, " · ".join("`%s`" % b["fill"] if not b["dropped"] else "~~`%s`~~" % b["sample"] for b in row),
-                                                           kept[0]["text"], kept[0]["on"], min(b["contrast"] for b in kept), ", ".join(b["sample"] for b in row if b["dropped"]) or "none"))
+            md.append("| `%s` | %s | %d | %s | `%s` %s | %.2f | %s |" % (o["id"], tid, len(row), " · ".join("`%s`" % b["fill"] for b in row),
+                                                                row[0]["text"], row[0]["on"], min(b["contrast"] for b in row),
+                                                                ", ".join("%s (%s)" % (b["sample"], b["sampleMuddy"]) for b in row if b["sampleMuddy"]) or "none"))
     return "\n".join(md) + "\n"
 
 
@@ -562,14 +674,16 @@ def failures(data):
     for o in data["options"]:
         for tid in SPEC["themes"]:
             r = o[tid]
-            colours = [r["tokens"][k] for k in ("signal", "signal-ink", "mark")] + r["gradients"]["stops"] + [b["fill"] for b in r["badges"] if not b["dropped"]]
+            colours = [r["tokens"][k] for k in ("signal", "signal-ink", "mark")] + r["gradients"]["stops"] + [b["fill"] for b in r["badges"]]
             if not all(r["pass"].values()):
                 bad.append((o["id"], tid, "threshold"))
-            if any(is_brown(c) for c in colours) or any(is_brown(c) for c in re.findall(r"#[0-9a-f]{6}", r["gradients"]["vol"])):
-                bad.append((o["id"], tid, "brown"))
+            if any(is_muddy(tid, c) for c in colours) or any(is_muddy(tid, c) for c in re.findall(r"#[0-9a-f]{6}", r["gradients"]["vol"])):
+                bad.append((o["id"], tid, "muddy"))
+            if any(x["tried"][-1]["offences"] != {"colours": [], "path": 0, "pixels": 0} for x in r["gradients"]["path"].values()):
+                bad.append((o["id"], tid, "path"))
             if is_cobalt(tid, r["tokens"]["signal"]) or r["nearBad"]:
                 bad.append((o["id"], tid, "cobalt or error"))
-            if any(b["contrast"] < SPEC["thresholds"]["badge"] for b in r["badges"] if not b["dropped"]):
+            if len(r["badges"]) != SPEC["badges"]["count"] or any(b["contrast"] < SPEC["thresholds"]["badge"] for b in r["badges"]):
                 bad.append((o["id"], tid, "badge"))
             if not r["gradients"]["volInkOk"]:
                 bad.append((o["id"], tid, "vol-ink"))

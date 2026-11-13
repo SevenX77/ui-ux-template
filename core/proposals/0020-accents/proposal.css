@@ -1,6 +1,6 @@
-/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), round 5: styles the comparison page needs
+/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), round 6: styles the comparison page needs
    beyond core/styles. Not read by any build or product. Adoption moves the parts that survive into core/styles and
-   deletes this file. Colour values come from accents.css, which build.py generates (round 5: per accent, the accent
+   deletes this file. Colour values come from accents.css, which build.py generates (since round 5: per accent, the accent
    tokens, the Volume card, the swatch and the badges). */
 
 /* A theme frame: one theme's ground, neutral as in production (no wash since round 2). */
