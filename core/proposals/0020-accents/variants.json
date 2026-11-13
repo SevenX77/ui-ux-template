@@ -1,12 +1,23 @@
 {
  "decision": "docs/decisions/0020-prism-aurora-accent-colours.md",
- "status": "Proposal only, status open. No core build, template build or product reads this folder; only templates/html/proposals/theme-accents.html does. Adoption copies the derivation rules and the chosen values into core and deletes this folder. reference.json (shadcn/ui and Tailwind values from round 2) is kept as background only; nothing reads it.",
- "round": 4,
- "themes": ["prism", "aurora"],
- "accentTokens": ["signal", "on-signal", "signal-ink", "mark"],
+ "status": "Proposal only, status open. No core build, template build or product reads this folder; only templates/html/proposals/theme-accents.html does. Adoption moves the recipe, the option list and the checks into core data and deletes this folder. reference.json holds the shadcn/ui and Tailwind values read on 2026-11-13; the options take their hues from it.",
+ "round": 5,
+ "themes": [
+  "prism",
+  "aurora"
+ ],
  "surfaces": {
-  "fill": ["ground", "app", "card", "sunk", "raise"],
-  "text": ["app", "card"]
+  "fill": [
+   "ground",
+   "app",
+   "card",
+   "sunk",
+   "raise"
+  ],
+  "text": [
+   "app",
+   "card"
+  ]
  },
  "thresholds": {
   "on": 4.5,
@@ -16,63 +27,387 @@
   "badge": 4.5
  },
  "adjust": {
-  "note": "A colour that fails a check changes only its OKLCH lightness, by the smallest step that passes; chroma and hue stay unless sRGB cannot hold the chroma, which the output reports. Text on a fill is one of the theme's own text colours (textColours, in order); the one needing the smaller largest change wins, and a tie goes to the first. signal-ink is the accent moved by the smallest lightness change that reads on the text surfaces. --mark is the accent mixed into the theme's app surface at markMix, the proportion production marks already use for c1.",
+  "note": "A colour that fails a check changes only its OKLCH lightness, by the smallest step that passes; chroma and hue stay unless sRGB cannot hold the chroma. Text on a fill is one of the theme's own text colours (textColours, in order); the one needing the smaller change wins, a tie going to the first. signal-ink is the accent moved by the smallest lightness change that reads on the text surfaces. --mark is the accent mixed into the app surface at markMix, the proportion production marks use; if that mix is brown, the proportion falls until the mix has too little chroma to read as a hue.",
   "step": 0.001,
   "maxShift": 0.45,
-  "textColours": {"prism": ["on-c", "ink", "vol-ink"], "aurora": ["on-c", "ink", "vol-ink"]},
+  "textColours": {
+   "prism": [
+    "on-c",
+    "ink",
+    "vol-ink"
+   ],
+   "aurora": [
+    "on-c",
+    "ink",
+    "vol-ink"
+   ]
+  },
   "markMix": 0.2
  },
+ "default": {
+  "id": "original",
+  "name": {
+   "prism": {
+    "zh": "本色",
+    "en": "Original"
+   },
+   "aurora": {
+    "zh": "本色",
+    "en": "Original"
+   }
+  },
+  "note": "Reproduces today's look. Its accent is the round-4 derivation: the point of the Volume card's own fade, nearest the card's dominant colour, at which the card's text colour vol-ink reads (Prism #6572b9, Aurora #7a4dff). Its gradients are today's tokens, reproduced by the recipe."
+ },
  "volume": {
-  "note": "R1. The Volume card is rendered from the theme's vol token (radial layers fading to transparent over a base colour, composited in sRGB as browsers do) at the size it has on the proposal page. Each stop's share is the chroma it contributes, summed over the card's pixels; the stop with the largest share is the card's dominant colour. The default accent lies on a fade the card itself paints: from the dominant colour toward its fade partner (the base if the dominant colour is a layer; otherwise the layer giving the card's text colour the most contrast). It is the point of that fade nearest the dominant colour at which the card's own text colour (vol-ink) reaches the text threshold and every other check passes, so the accent is a colour painted on the card, carrying the card's text colour.",
-  "size": [280, 256],
+  "note": "Used for the default accent (the Volume card's dominant colour and its fade) and for the vol-ink check.",
+  "size": [
+   280,
+   256
+  ],
   "text": "vol-ink",
   "pathStep": 0.001
  },
- "default": {
-  "id": "volume",
-  "name": {"prism": {"zh": "长春花蓝", "en": "Periwinkle"}, "aurora": {"zh": "紫", "en": "Violet"}}
- },
- "candidates": {
-  "note": "R3. Every other accent the theme's own colours could give, one id per hue family shared by the pair. Source forms: a token name (c4), vol:N (the Nth colour of the vol token, base last), swatch:T (the swatch gradient at position T from 0 to 1, sRGB). The build offers a candidate only if it passes every check in both themes; otherwise it reports the reason.",
-  "list": [
-   {"id": "mint", "source": {"prism": "c4", "aurora": "c4"}, "name": {"prism": {"zh": "薄荷", "en": "Mint"}, "aurora": {"zh": "薄荷", "en": "Mint"}}},
-   {"id": "sky", "source": {"prism": "vol:1", "aurora": "vol:2"}, "name": {"prism": {"zh": "冰蓝", "en": "Ice"}, "aurora": {"zh": "天蓝", "en": "Sky"}}},
-   {"id": "apricot", "source": {"prism": "c3", "aurora": "c3"}, "name": {"prism": {"zh": "杏", "en": "Apricot"}, "aurora": {"zh": "杏", "en": "Apricot"}}},
-   {"id": "rose", "source": {"prism": "c2", "aurora": "c2"}, "name": {"prism": {"zh": "玫瑰", "en": "Rose"}, "aurora": {"zh": "粉", "en": "Pink"}}},
-   {"id": "indigo", "source": {"prism": "c1", "aurora": "c1"}, "name": {"prism": {"zh": "靛蓝", "en": "Indigo"}, "aurora": {"zh": "淡紫", "en": "Periwinkle"}}},
-   {"id": "orchid", "source": {"prism": "swatch:0.25", "aurora": "swatch:0.25"}, "name": {"prism": {"zh": "兰紫", "en": "Orchid"}, "aurora": {"zh": "兰紫", "en": "Orchid"}}}
+ "style": {
+  "note": "R1. An option takes the hue and lightness of shadcn/ui's primary for that colour theme, the light primary for Prism and the dark primary for Aurora (reference.json). Its chroma keeps shadcn's relative strength but is moved into the theme's own chroma band: shadcn's chroma, as a position between the lowest and highest chroma of the listed shadcn primaries in that mode, is placed at the same position between the lowest and highest chroma of the theme's own colours (band). The colour then moves in lightness only, by the least that passes every check.",
+  "mode": {
+   "prism": "light",
+   "aurora": "dark"
+  },
+  "band": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "swatch"
   ]
  },
- "distinct": {
-  "note": "R3, each option visibly a different hue: an option's OKLCH hue lies at least minHue degrees from every option already offered in the same theme (the default first, then the candidates in list order), its chroma is at least minChroma (below it a colour reads as grey and shows no hue), and one id's two values lie within maxPair degrees of each other so the light/dark switch keeps the hue family. 30 degrees is also the collision band, so one number marks one hue family throughout.",
-  "minHue": 30,
-  "minChroma": 0.08,
-  "maxPair": 30
+ "options": [
+  {
+   "id": "blue",
+   "shadcn": "blue",
+   "name": {
+    "zh": "蓝",
+    "en": "Blue"
+   }
+  },
+  {
+   "id": "violet",
+   "shadcn": "violet",
+   "name": {
+    "zh": "紫罗兰",
+    "en": "Violet"
+   }
+  },
+  {
+   "id": "purple",
+   "shadcn": "purple",
+   "name": {
+    "zh": "紫",
+    "en": "Purple"
+   }
+  },
+  {
+   "id": "rose",
+   "shadcn": "rose",
+   "name": {
+    "zh": "玫瑰",
+    "en": "Rose"
+   }
+  },
+  {
+   "id": "red",
+   "shadcn": "red",
+   "name": {
+    "zh": "红",
+    "en": "Red"
+   }
+  },
+  {
+   "id": "orange",
+   "shadcn": "orange",
+   "name": {
+    "zh": "橙",
+    "en": "Orange"
+   }
+  },
+  {
+   "id": "amber",
+   "shadcn": "amber",
+   "name": {
+    "zh": "琥珀",
+    "en": "Amber"
+   }
+  },
+  {
+   "id": "yellow",
+   "shadcn": "yellow",
+   "name": {
+    "zh": "黄",
+    "en": "Yellow"
+   }
+  },
+  {
+   "id": "green",
+   "shadcn": "green",
+   "name": {
+    "zh": "绿",
+    "en": "Green"
+   }
+  },
+  {
+   "id": "teal",
+   "shadcn": "teal",
+   "name": {
+    "zh": "青",
+    "en": "Teal"
+   }
+  }
+ ],
+ "recipe": {
+  "note": "R2 and R3. Each theme's gradients as a rule relative to its default accent: every colour keeps today's OKLCH lightness L and chroma C, and its hue is the accent's hue plus dh. Applied to the default accent the rule reproduces today's vol, swatch and sel exactly (the build compares the strings). Applied to another accent it rotates every gradient colour to that accent's hue; sRGB gamut mapping lowers chroma where the hue cannot hold it at that lightness, and the guards then repair a colour that is brown (chroma first, then lightness) or cobalt on black (lightness). The geometry of the Volume pools is today's. Category colours c1-c5, good and bad do not follow the accent.",
+  "prism": {
+   "accent": "#6572b9",
+   "volume": {
+    "layers": [
+     {
+      "size": [
+       70,
+       90
+      ],
+      "at": [
+       12,
+       92
+      ],
+      "end": 70,
+      "colour": {
+       "L": 0.4226,
+       "C": 0.1513,
+       "dh": 1.44
+      }
+     },
+     {
+      "size": [
+       70,
+       90
+      ],
+      "at": [
+       100,
+       100
+      ],
+      "end": 68,
+      "colour": {
+       "L": 0.9065,
+       "C": 0.0394,
+       "dh": -46.76
+      }
+     },
+     {
+      "size": [
+       90,
+       80
+      ],
+      "at": [
+       40,
+       0
+      ],
+      "end": 75,
+      "colour": {
+       "L": 0.8048,
+       "C": 0.0554,
+       "dh": -26.01
+      }
+     }
+    ],
+    "base": {
+     "L": 0.658,
+     "C": 0.0896,
+     "dh": -4.62
+    }
+   },
+   "swatch": {
+    "angle": "135deg",
+    "stops": [
+     {
+      "L": 0.5792,
+      "C": 0.1611,
+      "dh": -2.21
+     },
+     {
+      "L": 0.6896,
+      "C": 0.1298,
+      "dh": 80.63
+     },
+     {
+      "L": 0.7386,
+      "C": 0.1168,
+      "dh": 145.69
+     }
+    ]
+   },
+   "sel": {
+    "L": 0.934,
+    "C": 0.0113,
+    "dh": -4.98
+   }
+  },
+  "aurora": {
+   "accent": "#7a4dff",
+   "volume": {
+    "layers": [
+     {
+      "size": [
+       60,
+       90
+      ],
+      "at": [
+       8,
+       100
+      ],
+      "end": 68,
+      "colour": {
+       "L": 0.5768,
+       "C": 0.247,
+       "dh": 0.0
+      }
+     },
+     {
+      "size": [
+       60,
+       90
+      ],
+      "at": [
+       100,
+       100
+      ],
+      "end": 66,
+      "colour": {
+       "L": 0.7511,
+       "C": 0.1742,
+       "dh": 65.31
+      }
+     },
+     {
+      "size": [
+       70,
+       70
+      ],
+      "at": [
+       60,
+       0
+      ],
+      "end": 70,
+      "colour": {
+       "L": 0.7908,
+       "C": 0.1268,
+       "dh": -54.2
+      }
+     }
+    ],
+    "base": {
+     "L": 0.199,
+     "C": 0.0139,
+     "dh": -2.51
+    }
+   },
+   "swatch": {
+    "angle": "135deg",
+    "stops": [
+     {
+      "L": 0.5768,
+      "C": 0.247,
+      "dh": 0.0
+     },
+     {
+      "L": 0.7511,
+      "C": 0.1742,
+      "dh": 65.31
+     },
+     {
+      "L": 0.7908,
+      "C": 0.1268,
+      "dh": -54.2
+     }
+    ]
+   },
+   "sel": {
+    "L": 0.2879,
+    "C": 0.0127,
+    "dh": -2.0
+   }
+  }
+ },
+ "volInk": {
+  "note": "R4. The Volume card's text (vol-ink, white in both themes) is checked against the card's own pixels under the text: the label and the large figure sit in region [x0, x1, y0, y1] of the card. The measure is the 10th-percentile contrast there. Today's Prism card is already below 3:1 there, so the check holds each option to no worse than today's card of the same theme, minus tolerance, and the defect is reported.",
+  "region": [
+   0.05,
+   0.7,
+   0.05,
+   0.27
+  ],
+  "percentile": 0.1,
+  "tolerance": 0.1
  },
  "brown": {
-  "note": "R4. A colour with OKLCH hue in [hue] and chroma at least minChroma is brown, ochre, caramel or muddy yellow when its lightness is below maxL: a yellow or orange darkened that far loses its brightness and reads as brown. The darkest clean warm colour the themes carry is Prism c3 #e0985a at L 0.739; the round-3 Prism apricot #ba7536, which the owner called shit-yellow, is at L 0.624. Every emitted colour is checked: accent fills, signal-ink, badge fills and badge text. A candidate with a brown value is not offered; a brown badge sample is left out of the row.",
-  "hue": [40, 110],
+  "note": "R4. A warm colour is brown, ochre, caramel, mustard, tan or olive in two cases. Dark: its hue lies in darkHue (yellow-orange through yellow-green), it is not a pale tint (L below darkBelowL), and its lightness is below cusp times the lightness at which that hue is most colourful in sRGB; a yellow darkened below its peak turns brown, while a red-orange darkened stays rust or brick and is left alone. Dull: its hue lies in dullHue and it is a mid tone (L below relBelowL) whose chroma is below relChroma of the most sRGB allows there; this is tan, khaki, beige-brown or olive. Both apply only from minChroma up. Calibrated on: #ba7536 (round 3, called shit-yellow; 0.82 of its hue's peak lightness), Tailwind amber-700 #b45309 (0.77), the mustard #c9a64b (0.86) and the tan #c17e67 (chroma 0.44 of the maximum) are brown; Prism apricot #e0985a (0.98, 0.68), orange-500 #fe6e00, yellow-500 #edb200 (0.95) and lime-600 #62a400 (full chroma) are clean. Every emitted colour is checked.",
+  "darkHue": [
+   45,
+   125
+  ],
+  "dullHue": [
+   30,
+   135
+  ],
   "minChroma": 0.03,
-  "maxL": 0.70
+  "cusp": 0.92,
+  "darkBelowL": 0.8,
+  "relChroma": 0.55,
+  "relBelowL": 0.85
  },
  "cobalt": {
-  "themes": ["aurora"],
-  "hue": [245, 275],
+  "themes": [
+   "aurora"
+  ],
+  "hue": [
+   245,
+   275
+  ],
   "maxL": 0.62,
-  "note": "Operationalises UI rule 1 (never pair black with cobalt): on the black theme, no accent or badge in the blue hue band may be darker than OKLCH lightness 0.62."
+  "note": "Operationalises UI rule 1 (never pair black with cobalt): on the black theme, no accent, badge or gradient colour in the blue hue band with chroma from minChroma up may be darker than OKLCH lightness 0.62. Near-neutral colours (the card base, sel) carry no cobalt.",
+  "minChroma": 0.08
  },
  "collide": {
-  "note": "An accent within maxHueDistance degrees of a status colour (both at least minChroma). reject: the error colour; an accent sharing it would make a primary action read as a destructive one, so such a candidate is not offered. flag: the success colour; an accent sharing it says 'current' in the colour of 'done', which has the same polarity and is reported, not excluded. Badges are categories, not accents: a badge near either colour is reported only.",
+  "note": "An accent within maxHueDistance degrees of a status colour (both at least minChroma). reject: the error colour; a primary action in the error colour reads as a destructive one, so such an option is not offered in either theme. flag: the success colour; same polarity, reported only. Badges are categories: reported only.",
   "reject": "bad",
   "flag": "good",
   "maxHueDistance": 30,
   "minChroma": 0.08
  },
+ "distinct": {
+  "note": "Two offered accents of one theme must differ by at least minDeltaE (Euclidean distance in OKLab), so no two dots of the picker show the same colour. Options are taken in list order with the default first; a later option too close to an earlier one is not offered in either theme.",
+  "minDeltaE": 0.04
+ },
  "badges": {
-  "note": "R2. A row of badges whose fills are the swatch gradient sampled at count evenly spaced points, in gamma-encoded sRGB, the space in which browsers draw the swatch's hex stops, so each badge equals the strip pixel at its marker. Style solid: the fill is the sampled colour and the text one of the theme's text colours, the same for the whole row, chosen as for a gradient accent (smallest largest lightness change). The soft style (fill mixed into the card at tintMix, text the sample moved in lightness until it reads on that tint) is computed for comparison and not used.",
+  "note": "R2. A row of badges whose fills are the accent's swatch sampled at count evenly spaced points, in gamma-encoded sRGB, the space in which browsers draw a gradient of hex stops, so each badge equals the strip at its marker. Solid style: the fill is the sample, the text one of the theme's text colours shared by the row (the one needing the smallest largest change). A brown sample is left out of the row.",
   "count": 6,
   "style": "solid",
-  "tintMix": 0.16,
-  "labels": {"zh": ["剧情", "角色", "场景", "配乐", "字幕", "特效"], "en": ["Story", "Cast", "Scene", "Music", "Subtitles", "Effects"]}
+  "labels": {
+   "zh": [
+    "剧情",
+    "角色",
+    "场景",
+    "配乐",
+    "字幕",
+    "特效"
+   ],
+   "en": [
+    "Story",
+    "Cast",
+    "Scene",
+    "Music",
+    "Subtitles",
+    "Effects"
+   ]
+  }
  }
 }

@@ -1,55 +1,49 @@
 {
- "round": 4,
- "default": "volume",
- "themes": {
+ "round": 5,
+ "default": "original",
+ "band": {
+  "prism": [
+   0.113,
+   0.161
+  ],
+  "aurora": [
+   0.127,
+   0.247
+  ]
+ },
+ "reproduction": {
   "prism": {
-   "name": {
-    "zh": "彩光",
-    "en": "Prism"
-   },
-   "swatch": "linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)",
-   "vol": "radial-gradient(70% 90% at 12% 92%,#3b3f9e 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c6e6f5 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a4c3e2 0,transparent 75%),#7c8fc9",
-   "colours": {
-    "c1": "#5b6fd8",
-    "c2": "#d9779f",
-    "c3": "#e0985a",
-    "c4": "#4fb892",
-    "c5": "#8f7fd6",
-    "good": "#2fa37a",
-    "bad": "#d9536f",
-    "vol-ink": "#fff"
-   }
+   "vol": true,
+   "swatch": true,
+   "sel": true,
+   "accentMatchesRecipe": true
   },
   "aurora": {
-   "name": {
-    "zh": "极光",
-    "en": "Aurora"
-   },
-   "swatch": "linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)",
-   "vol": "radial-gradient(60% 90% at 8% 100%,#7a4dff 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff7ab8 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#5ac8ff 0,transparent 70%),#15151c",
-   "colours": {
-    "c1": "#8b7bff",
-    "c2": "#f06fb0",
-    "c3": "#ffab5e",
-    "c4": "#4fd6b0",
-    "c5": "#6fb7ff",
-    "good": "#4fd6b0",
-    "bad": "#f06fb0",
-    "vol-ink": "#fff"
-   }
+   "vol": true,
+   "swatch": true,
+   "sel": true,
+   "accentMatchesRecipe": true
   }
+ },
+ "volInkFloor": {
+  "prism": 2.04,
+  "aurora": 3.25
+ },
+ "minDeltaE": {
+  "prism": 0.084,
+  "aurora": 0.086
  },
  "options": [
   {
-   "id": "volume",
+   "id": "original",
    "name": {
     "prism": {
-     "zh": "长春花蓝",
-     "en": "Periwinkle"
+     "zh": "本色",
+     "en": "Original"
     },
     "aurora": {
-     "zh": "紫",
-     "en": "Violet"
+     "zh": "本色",
+     "en": "Original"
     }
    },
    "default": true,
@@ -58,7 +52,8 @@
      "signal": "#6572b9",
      "on-signal": "#fff",
      "signal-ink": "#606cb3",
-     "mark": "#e0e3f1"
+     "mark": "#e0e3f1",
+     "sel": "#e6e9f1"
     },
     "text": "vol-ink",
     "lch": [
@@ -68,13 +63,9 @@
     ],
     "ink": {
      "value": "#606cb3",
-     "shift": -0.019,
-     "lch": [
-      0.554,
-      0.111,
-      275
-     ]
+     "shift": -0.019
     },
+    "markMix": 0.2,
     "contrast": {
      "on": 4.51,
      "fill": 3.68,
@@ -87,23 +78,24 @@
      "ink": true,
      "mark": true
     },
-    "brown": [],
-    "cobalt": false,
     "nearBad": false,
     "nearGood": false,
-    "card": {
-     "stops": [
-      "#3b3f9e",
-      "#c6e6f5",
-      "#a4c3e2",
-      "#7c8fc9"
-     ],
-     "base": "#7c8fc9",
+    "from": {
+     "kind": "volume",
+     "dominant": "#7c8fc9",
+     "partner": "#3b3f9e",
+     "t": 0.361,
      "share": [
       0.247,
       0.034,
       0.122,
       0.596
+     ],
+     "stops": [
+      "#3b3f9e",
+      "#c6e6f5",
+      "#a4c3e2",
+      "#7c8fc9"
      ],
      "mean": [
       0.672,
@@ -111,20 +103,125 @@
       268
      ]
     },
-    "dominant": "#7c8fc9",
-    "partner": "#3b3f9e",
-    "t": 0.361,
-    "dominantCheck": {
-     "on": 3.17,
-     "fill": 2.59
-    }
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#3b3f9e 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c6e6f5 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a4c3e2 0,transparent 75%),#7c8fc9",
+     "swatch": "linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)",
+     "stops": [
+      "#5b6fd8",
+      "#d9779f",
+      "#e0985a"
+     ],
+     "sel": "#e6e9f1",
+     "repairs": [],
+     "volInk": 2.04,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#5b6fd8",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#6276e0",
+      "shift": 0.024,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.5,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#8d72c1",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#8d72c1",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.61,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#c075aa",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#c075aa",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.53,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#da7e91",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#da7e91",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.4,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#dd8b76",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#dd8b76",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.97,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#e0985a",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#e0985a",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.65,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
    },
    "aurora": {
     "tokens": {
      "signal": "#7a4dff",
      "on-signal": "#fff",
      "signal-ink": "#8668ff",
-     "mark": "#261d43"
+     "mark": "#261d43",
+     "sel": "#2a2a31"
     },
     "text": "vol-ink",
     "lch": [
@@ -134,13 +231,9 @@
     ],
     "ink": {
      "value": "#8668ff",
-     "shift": 0.048,
-     "lch": [
-      0.626,
-      0.214,
-      288
-     ]
+     "shift": 0.048
     },
+    "markMix": 0.2,
     "contrast": {
      "on": 4.85,
      "fill": 3.27,
@@ -153,23 +246,24 @@
      "ink": true,
      "mark": true
     },
-    "brown": [],
-    "cobalt": false,
     "nearBad": false,
     "nearGood": false,
-    "card": {
-     "stops": [
-      "#7a4dff",
-      "#ff7ab8",
-      "#5ac8ff",
-      "#15151c"
-     ],
-     "base": "#15151c",
+    "from": {
+     "kind": "volume",
+     "dominant": "#7a4dff",
+     "partner": "#15151c",
+     "t": 0.0,
      "share": [
       0.375,
       0.183,
       0.269,
       0.173
+     ],
+     "stops": [
+      "#7a4dff",
+      "#ff7ab8",
+      "#5ac8ff",
+      "#15151c"
      ],
      "mean": [
       0.349,
@@ -177,310 +271,1938 @@
       283
      ]
     },
-    "dominant": "#7a4dff",
-    "partner": "#15151c",
-    "t": 0.0,
-    "dominantCheck": {
-     "on": 4.85,
-     "fill": 3.27
-    }
-   }
-  },
-  {
-   "id": "mint",
-   "name": {
-    "prism": {
-     "zh": "薄荷",
-     "en": "Mint"
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#7a4dff 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff7ab8 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#5ac8ff 0,transparent 70%),#15151c",
+     "swatch": "linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)",
+     "stops": [
+      "#7a4dff",
+      "#ff7ab8",
+      "#5ac8ff"
+     ],
+     "sel": "#2a2a31",
+     "repairs": [],
+     "volInk": 3.25,
+     "volInkOk": true
     },
-    "aurora": {
-     "zh": "薄荷",
-     "en": "Mint"
-    }
-   },
-   "prism": {
-    "tokens": {
-     "signal": "#259672",
-     "on-signal": "#14151a",
-     "signal-ink": "#00815f",
-     "mark": "#d3eae3"
-    },
-    "text": "ink",
-    "lch": [
-     0.602,
-     0.113,
-     167
-    ],
-    "ink": {
-     "value": "#00815f",
-     "shift": -0.066,
-     "lch": [
-      0.535,
-      0.11,
-      167
-     ]
-    },
-    "contrast": {
-     "on": 4.93,
-     "fill": 3.02,
-     "ink": 4.51,
-     "mark": 14.45
-    },
-    "pass": {
-     "on": true,
-     "fill": true,
-     "ink": true,
-     "mark": true
-    },
-    "brown": [],
-    "cobalt": false,
-    "nearBad": false,
-    "nearGood": true,
-    "source": "c4",
-    "original": "#4fb892",
-    "originalLch": [
-     0.71,
-     0.113,
-     167
-    ],
-    "shift": -0.107
-   },
-   "aurora": {
-    "tokens": {
-     "signal": "#4fd6b0",
-     "on-signal": "#0b0b0d",
-     "signal-ink": "#4fd6b0",
-     "mark": "#1d3833"
-    },
-    "text": "on-c",
-    "lch": [
-     0.792,
-     0.13,
-     171
-    ],
-    "ink": {
-     "value": "#4fd6b0",
-     "shift": 0.0,
-     "lch": [
-      0.792,
-      0.13,
-      171
-     ]
-    },
-    "contrast": {
-     "on": 10.84,
-     "fill": 8.73,
-     "ink": 9.66,
-     "mark": 11.38
-    },
-    "pass": {
-     "on": true,
-     "fill": true,
-     "ink": true,
-     "mark": true
-    },
-    "brown": [],
-    "cobalt": false,
-    "nearBad": false,
-    "nearGood": true,
-    "source": "c4",
-    "original": "#4fd6b0",
-    "originalLch": [
-     0.792,
-     0.13,
-     171
-    ],
-    "shift": 0.0
-   },
-   "default": false
-  }
- ],
- "candidates": [
-  {
-   "id": "mint",
-   "name": {
-    "prism": {
-     "zh": "薄荷",
-     "en": "Mint"
-    },
-    "aurora": {
-     "zh": "薄荷",
-     "en": "Mint"
-    }
-   },
-   "offered": true,
-   "reasons": [],
-   "prism": {
-    "source": "c4",
-    "original": "#4fb892",
-    "tokens": {
-     "signal": "#259672",
-     "on-signal": "#14151a",
-     "signal-ink": "#00815f",
-     "mark": "#d3eae3"
-    },
-    "shift": -0.107,
-    "text": "ink",
-    "contrast": {
-     "on": 4.93,
-     "fill": 3.02,
-     "ink": 4.51,
-     "mark": 14.45
-    }
-   },
-   "aurora": {
-    "source": "c4",
-    "original": "#4fd6b0",
-    "tokens": {
-     "signal": "#4fd6b0",
-     "on-signal": "#0b0b0d",
-     "signal-ink": "#4fd6b0",
-     "mark": "#1d3833"
-    },
-    "shift": 0.0,
-    "text": "on-c",
-    "contrast": {
-     "on": 10.84,
-     "fill": 8.73,
-     "ink": 9.66,
-     "mark": 11.38
-    }
-   }
-  },
-  {
-   "id": "sky",
-   "name": {
-    "prism": {
-     "zh": "冰蓝",
-     "en": "Ice"
-    },
-    "aurora": {
-     "zh": "天蓝",
-     "en": "Sky"
-    }
-   },
-   "offered": false,
-   "reasons": [
-    {
-     "theme": "prism",
-     "rule": "grey",
-     "detail": "#6c8997 chroma 0.039 below 0.08",
-     "values": {
-      "colour": "#6c8997",
-      "chroma": 0.039,
-      "min": 0.08
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#7a4dff",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#7f5aff",
+      "shift": 0.022,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 4.5,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#af5fe3",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#af5fe3",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 5.21,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#e471c6",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#e471c6",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 7.0,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#de8ac6",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#de8ac6",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.01,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#9ca9e3",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#9ca9e3",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.61,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#5ac8ff",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#5ac8ff",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.43,
+      "nearBad": false,
+      "nearGood": false
      }
-    }
-   ],
-   "prism": {
-    "source": "vol:1",
-    "original": "#c6e6f5",
-    "tokens": {
-     "signal": "#6c8997",
-     "on-signal": "#14151a",
-     "signal-ink": "#597583",
-     "mark": "#e2e7ea"
+    ]
+   }
+  },
+  {
+   "id": "blue",
+   "name": {
+    "prism": {
+     "zh": "蓝",
+     "en": "Blue"
     },
-    "shift": -0.293,
-    "text": "ink",
+    "aurora": {
+     "zh": "蓝",
+     "en": "Blue"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#3459b3",
+     "on-signal": "#fff",
+     "signal-ink": "#3459b3",
+     "mark": "#d6def0",
+     "sel": "#e5e9f1"
+    },
+    "text": "on-c",
+    "lch": [
+     0.487,
+     0.149,
+     265
+    ],
+    "ink": {
+     "value": "#3459b3",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 6.51,
+     "fill": 5.31,
+     "ink": 6.02,
+     "mark": 13.51
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "blue-700",
+     "shadcn": [
+      0.488,
+      0.243,
+      264.4
+     ],
+     "styledC": 0.1484,
+     "start": "#3459b3",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#26459f 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c4e7f2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#9fc5df 0,transparent 75%),#7192c9",
+     "swatch": "linear-gradient(135deg,#4375d8,#d378ad,#e59464)",
+     "stops": [
+      "#4375d8",
+      "#d378ad",
+      "#e59464"
+     ],
+     "sel": "#e5e9f1",
+     "repairs": [],
+     "volInk": 2.04,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#4375d8",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#497cdf",
+      "shift": 0.021,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.54,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#7d76c7",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#7d76c7",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.59,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#b677b6",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#b677b6",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.47,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#d77e9e",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#d77e9e",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.4,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#de8981",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#de8981",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.95,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#e59464",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#e59464",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.6,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#467cff",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#467cff",
+     "mark": "#1c2643",
+     "sel": "#272b31"
+    },
+    "text": "on-c",
+    "lch": [
+     0.621,
+     0.204,
+     264
+    ],
+    "ink": {
+     "value": "#467cff",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 5.23,
+     "fill": 4.21,
+     "ink": 4.66,
+     "mark": 13.46
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "blue-700",
+     "shadcn": [
+      0.488,
+      0.243,
+      264.4
+     ],
+     "styledC": 0.2258,
+     "start": "#1a4cdd",
+     "shift": 0.132,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#467cff 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ea81e3 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#33d0e8 0,transparent 70%),#12161c",
+     "swatch": "linear-gradient(135deg,#467cff,#ea81e3,#33d0e8)",
+     "stops": [
+      "#467cff",
+      "#ea81e3",
+      "#33d0e8"
+     ],
+     "sel": "#272b31",
+     "repairs": [
+      {
+       "where": "vol layer 1",
+       "colour": "#467cff",
+       "repairs": [
+        "cobalt"
+       ]
+      },
+      {
+       "where": "swatch stop 1",
+       "colour": "#467cff",
+       "repairs": [
+        "cobalt"
+       ]
+      }
+     ],
+     "volInk": 3.2,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#467cff",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#467cff",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 5.23,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#887ef4",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#887ef4",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 5.93,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#c980e9",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#c980e9",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 7.26,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#c591e4",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#c591e4",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.0,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#7cb0e6",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#7cb0e6",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.62,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#33d0e8",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#33d0e8",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.61,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "purple",
+   "name": {
+    "prism": {
+     "zh": "紫",
+     "en": "Purple"
+    },
+    "aurora": {
+     "zh": "紫",
+     "en": "Purple"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#8757c1",
+     "on-signal": "#fff",
+     "signal-ink": "#8757c1",
+     "mark": "#e7ddf3",
+     "sel": "#eae8f0"
+    },
+    "text": "on-c",
+    "lch": [
+     0.558,
+     0.162,
+     302
+    ],
+    "ink": {
+     "value": "#8757c1",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 5.04,
+     "fill": 4.12,
+     "ink": 4.67,
+     "mark": 13.92
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "purple-600",
+     "shadcn": [
+      0.558,
+      0.288,
+      302.3
+     ],
+     "styledC": 0.1611,
+     "start": "#8757c1",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#60308f 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#cfe2fb 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#b5bde4 0,transparent 75%),#9886c2",
+     "swatch": "linear-gradient(135deg,#8a5fca,#e07875,#dbb75d)",
+     "stops": [
+      "#8a5fca",
+      "#e07875",
+      "#dbb75d"
+     ],
+     "sel": "#eae8f0",
+     "repairs": [
+      {
+       "where": "swatch stop 3",
+       "colour": "#dbb75d",
+       "repairs": [
+        "lightness"
+       ]
+      }
+     ],
+     "volInk": 2.07,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#8a5fca",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#9469d5",
+      "shift": 0.032,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.55,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#ac69a8",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#ac69a8",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.64,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#cf7386",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#cf7386",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.6,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#df8570",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#df8570",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.71,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#dd9e67",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#dd9e67",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.95,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#dbb75d",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#dbb75d",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 9.5,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#aa4ffe",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#ac53ff",
+     "mark": "#301d43",
+     "sel": "#2c2930"
+    },
+    "text": "on-c",
+    "lch": [
+     0.627,
+     0.247,
+     304
+    ],
+    "ink": {
+     "value": "#ac53ff",
+     "shift": 0.007
+    },
+    "markMix": 0.2,
     "contrast": {
      "on": 4.92,
-     "fill": 3.03,
-     "ink": 4.52,
-     "mark": 14.63
-    }
-   },
-   "aurora": {
-    "source": "vol:2",
-    "original": "#5ac8ff",
-    "tokens": {
-     "signal": "#5ac8ff",
-     "on-signal": "#0b0b0d",
-     "signal-ink": "#5ac8ff",
-     "mark": "#203643"
+     "fill": 3.97,
+     "ink": 4.54,
+     "mark": 13.71
     },
-    "shift": 0.0,
-    "text": "on-c",
-    "contrast": {
-     "on": 10.43,
-     "fill": 8.4,
-     "ink": 9.3,
-     "mark": 11.35
-    }
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "purple-500",
+     "shadcn": [
+      0.627,
+      0.265,
+      303.9
+     ],
+     "styledC": 0.247,
+     "start": "#aa4ffe",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#9b3cec 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff8099 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#82c0ff 0,transparent 70%),#17141b",
+     "swatch": "linear-gradient(135deg,#9b3cec,#ff8099,#82c0ff)",
+     "stops": [
+      "#9b3cec",
+      "#ff8099",
+      "#82c0ff"
+     ],
+     "sel": "#2c2930",
+     "repairs": [],
+     "volInk": 3.29,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#9b3cec",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#a447f6",
+      "shift": 0.028,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 4.5,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#c357cb",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#c357cb",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 5.19,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#eb72aa",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#eb72aa",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 7.04,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#e68dad",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#e68dad",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.22,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#b4a6d6",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#b4a6d6",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.77,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#82c0ff",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#82c0ff",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.24,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
    }
   },
   {
-   "id": "apricot",
+   "id": "orange",
    "name": {
     "prism": {
-     "zh": "杏",
-     "en": "Apricot"
+     "zh": "橙",
+     "en": "Orange"
     },
     "aurora": {
-     "zh": "杏",
-     "en": "Apricot"
+     "zh": "橙",
+     "en": "Orange"
     }
    },
-   "offered": false,
-   "reasons": [
-    {
-     "theme": "prism",
-     "rule": "brown",
-     "detail": "#ba7536 (L 0.624, h 60), #a4611e (L 0.557, h 60)",
-     "values": {
-      "colours": [
-       [
-        "#ba7536",
-        0.624,
-        0.117,
-        60
-       ],
-       [
-        "#a4611e",
-        0.557,
-        0.116,
-        60
-       ]
-      ]
-     }
-    }
-   ],
+   "default": false,
    "prism": {
-    "source": "c3",
-    "original": "#e0985a",
     "tokens": {
-     "signal": "#ba7536",
+     "signal": "#cf6840",
      "on-signal": "#14151a",
-     "signal-ink": "#a4611e",
-     "mark": "#f1e3d7"
+     "signal-ink": "#b8532b",
+     "mark": "#f5e1d9",
+     "sel": "#f0e7e4"
     },
-    "shift": -0.113,
     "text": "ink",
+    "lch": [
+     0.632,
+     0.141,
+     41
+    ],
+    "ink": {
+     "value": "#b8532b",
+     "shift": -0.067
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 4.95,
+     "fill": 3.0,
+     "ink": 4.51,
+     "mark": 14.46
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "orange-600",
+     "shadcn": [
+      0.646,
+      0.222,
+      41.1
+     ],
+     "styledC": 0.1425,
+     "start": "#d46c44",
+     "shift": -0.014,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#832f00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#f7d6e2 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#e1b1b4 0,transparent 75%),#d27459",
+     "swatch": "linear-gradient(135deg,#c64f25,#c3df7b,#35c2b6)",
+     "stops": [
+      "#c64f25",
+      "#c3df7b",
+      "#35c2b6"
+     ],
+     "sel": "#f0e7e4",
+     "repairs": [
+      {
+       "where": "vol base",
+       "colour": "#d27459",
+       "repairs": [
+        "chroma"
+       ]
+      },
+      {
+       "where": "swatch stop 2",
+       "colour": "#c3df7b",
+       "repairs": [
+        "lightness"
+       ]
+      }
+     ],
+     "volInk": 2.11,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#c64f25",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#d25a31",
+      "shift": 0.034,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.56,
+      "nearBad": true,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#c58947",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": true
+     },
+     {
+      "t": 0.4,
+      "sample": "#c4c26a",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": true
+     },
+     {
+      "t": 0.6,
+      "sample": "#a7d987",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": true
+     },
+     {
+      "t": 0.8,
+      "sample": "#6ece9e",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#6ece9e",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 9.54,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 1.0,
+      "sample": "#35c2b6",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#35c2b6",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 8.28,
+      "nearBad": false,
+      "nearGood": true
+     }
+    ]
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#fc7100",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#fc7100",
+     "mark": "#2b1c12",
+     "sel": "#302926"
+    },
+    "text": "on-c",
+    "lch": [
+     0.706,
+     0.193,
+     48
+    ],
+    "ink": {
+     "value": "#fc7100",
+     "shift": 0.0
+    },
+    "markMix": 0.11,
+    "contrast": {
+     "on": 7.02,
+     "fill": 5.66,
+     "ink": 6.26,
+     "mark": 14.83
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "orange-500",
+     "shadcn": [
+      0.705,
+      0.213,
+      47.6
+     ],
+     "styledC": 0.197,
+     "start": "#fc7100",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#e66700 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#dae446 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#fa98c1 0,transparent 70%),#1b1411",
+     "swatch": "linear-gradient(135deg,#e66700,#dae446,#fa98c1)",
+     "stops": [
+      "#e66700",
+      "#dae446",
+      "#fa98c1"
+     ],
+     "sel": "#302926",
+     "repairs": [
+      {
+       "where": "vol layer 1",
+       "colour": "#e66700",
+       "repairs": [
+        "lightness"
+       ]
+      },
+      {
+       "where": "vol layer 2",
+       "colour": "#dae446",
+       "repairs": [
+        "lightness"
+       ]
+      },
+      {
+       "where": "swatch stop 1",
+       "colour": "#e66700",
+       "repairs": [
+        "lightness"
+       ]
+      },
+      {
+       "where": "swatch stop 2",
+       "colour": "#dae446",
+       "repairs": [
+        "lightness"
+       ]
+      }
+     ],
+     "volInk": 3.46,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#e66700",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#e66700",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 5.9,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#e1991c",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#e1991c",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.22,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#dccb38",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#dccb38",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 11.84,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#e0d55f",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#e0d55f",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 12.97,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#edb690",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#edb690",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.95,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#fa98c1",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#fa98c1",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 9.67,
+      "nearBad": true,
+      "nearGood": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "green",
+   "name": {
+    "prism": {
+     "zh": "绿",
+     "en": "Green"
+    },
+    "aurora": {
+     "zh": "绿",
+     "en": "Green"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#639233",
+     "on-signal": "#14151a",
+     "signal-ink": "#507d1a",
+     "mark": "#e0e9d6",
+     "sel": "#e7ebe3"
+    },
+    "text": "ink",
+    "lch": [
+     0.606,
+     0.135,
+     132
+    ],
+    "ink": {
+     "value": "#507d1a",
+     "shift": -0.068
+    },
+    "markMix": 0.2,
     "contrast": {
      "on": 4.94,
      "fill": 3.01,
-     "ink": 4.51,
-     "mark": 14.51
+     "ink": 4.53,
+     "mark": 14.58
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "lime-600",
+     "shadcn": [
+      0.648,
+      0.2,
+      131.7
+     ],
+     "styledC": 0.1363,
+     "start": "#6f9f40",
+     "shift": -0.041,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#315b00 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#ecdfc3 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#c7c379 0,transparent 75%),#829d5b",
+     "swatch": "linear-gradient(135deg,#5b8b00,#00aec7,#98a3f3)",
+     "stops": [
+      "#5b8b00",
+      "#00aec7",
+      "#98a3f3"
+     ],
+     "sel": "#e7ebe3",
+     "repairs": [
+      {
+       "where": "vol layer 3",
+       "colour": "#c7c379",
+       "repairs": [
+        "chroma"
+       ]
+      },
+      {
+       "where": "vol base",
+       "colour": "#829d5b",
+       "repairs": [
+        "chroma"
+       ]
+      }
+     ],
+     "volInk": 2.02,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#5b8b00",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#5c8c02",
+      "shift": 0.002,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.52,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#379950",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#379950",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.07,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.4,
+      "sample": "#12a79f",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#12a79f",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.12,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.6,
+      "sample": "#1eacd0",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#1eacd0",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.83,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#5ba7e1",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#5ba7e1",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.0,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#98a3f3",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#98a3f3",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.7,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#64a300",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#64a300",
+     "mark": "#222e10",
+     "sel": "#292c26"
+    },
+    "text": "on-c",
+    "lch": [
+     0.647,
+     0.179,
+     132
+    ],
+    "ink": {
+     "value": "#64a300",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 6.35,
+     "fill": 5.11,
+     "ink": 5.66,
+     "mark": 12.92
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "lime-600",
+     "shadcn": [
+      0.648,
+      0.2,
+      131.7
+     ],
+     "styledC": 0.1845,
+     "start": "#64a300",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#558b00 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#00c7ca 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#e8b054 0,transparent 70%),#141710",
+     "swatch": "linear-gradient(135deg,#558b00,#00c7ca,#e8b054)",
+     "stops": [
+      "#558b00",
+      "#00c7ca",
+      "#e8b054"
+     ],
+     "sel": "#292c26",
+     "repairs": [],
+     "volInk": 3.34,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#558b00",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#558b00",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 4.76,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.2,
+      "sample": "#33a351",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#33a351",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 6.09,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.4,
+      "sample": "#11bba2",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#11bba2",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.1,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.6,
+      "sample": "#2ec2b2",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#2ec2b2",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.87,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.8,
+      "sample": "#8bb983",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#8bb983",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 8.77,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#e8b054",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#e8b054",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.08,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "teal",
+   "name": {
+    "prism": {
+     "zh": "青",
+     "en": "Teal"
+    },
+    "aurora": {
+     "zh": "青",
+     "en": "Teal"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#009488",
+     "on-signal": "#14151a",
+     "signal-ink": "#007f75",
+     "mark": "#cceae7",
+     "sel": "#e2ece9"
+    },
+    "text": "ink",
+    "lch": [
+     0.599,
+     0.106,
+     185
+    ],
+    "ink": {
+     "value": "#007f75",
+     "shift": -0.062
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 4.85,
+     "fill": 3.07,
+     "ink": 4.53,
+     "mark": 14.32
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": true,
+    "from": {
+     "step": "teal-600",
+     "shadcn": [
+      0.6,
+      0.118,
+      184.7
+     ],
+     "styledC": 0.1131,
+     "start": "#009488",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(70% 90% at 12% 92%,#005b54 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#d4e7ce 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a2cbb2 0,transparent 75%),#4aa494",
+     "swatch": "linear-gradient(135deg,#008e7f,#7498ec,#d48fcd)",
+     "stops": [
+      "#008e7f",
+      "#7498ec",
+      "#d48fcd"
+     ],
+     "sel": "#e2ece9",
+     "repairs": [],
+     "volInk": 1.99,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#008e7f",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#028f80",
+      "shift": 0.002,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 4.55,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.2,
+      "sample": "#2e92ab",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#2e92ab",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.05,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#5d96d6",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#5d96d6",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 5.9,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#8796e6",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#8796e6",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.54,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#ae93d9",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#ae93d9",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 6.92,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#d48fcd",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#d48fcd",
+      "shift": 0.0,
+      "text": "ink",
+      "on": "#14151a",
+      "contrast": 7.47,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#00b9a6",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#00b9a6",
+     "mark": "#0e3331",
+     "sel": "#242d2b"
+    },
+    "text": "on-c",
+    "lch": [
+     0.705,
+     0.126,
+     182
+    ],
+    "ink": {
+     "value": "#00b9a6",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 7.95,
+     "fill": 6.4,
+     "ink": 7.09,
+     "mark": 12.33
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": true,
+    "from": {
+     "step": "teal-500",
+     "shadcn": [
+      0.704,
+      0.14,
+      182.5
+     ],
+     "styledC": 0.1268,
+     "start": "#00b9a6",
+     "shift": 0.0,
+     "kind": "shadcn"
+    },
+    "gradients": {
+     "vol": "radial-gradient(60% 90% at 8% 100%,#008d7e 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#61b5ff 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#a3ca6f 0,transparent 70%),#0f1816",
+     "swatch": "linear-gradient(135deg,#008d7e,#61b5ff,#a3ca6f)",
+     "stops": [
+      "#008d7e",
+      "#61b5ff",
+      "#a3ca6f"
+     ],
+     "sel": "#242d2b",
+     "repairs": [],
+     "volInk": 3.18,
+     "volInkOk": true
+    },
+    "badges": [
+     {
+      "t": 0.0,
+      "sample": "#008d7e",
+      "label": {
+       "zh": "剧情",
+       "en": "Story"
+      },
+      "dropped": false,
+      "fill": "#008d7e",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 4.79,
+      "nearBad": false,
+      "nearGood": true
+     },
+     {
+      "t": 0.2,
+      "sample": "#279db2",
+      "label": {
+       "zh": "角色",
+       "en": "Cast"
+      },
+      "dropped": false,
+      "fill": "#279db2",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 6.14,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.4,
+      "sample": "#4eade5",
+      "label": {
+       "zh": "场景",
+       "en": "Scene"
+      },
+      "dropped": false,
+      "fill": "#4eade5",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 7.9,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.6,
+      "sample": "#6eb9e2",
+      "label": {
+       "zh": "配乐",
+       "en": "Music"
+      },
+      "dropped": false,
+      "fill": "#6eb9e2",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 9.08,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 0.8,
+      "sample": "#89c2a9",
+      "label": {
+       "zh": "字幕",
+       "en": "Subtitles"
+      },
+      "dropped": false,
+      "fill": "#89c2a9",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 9.69,
+      "nearBad": false,
+      "nearGood": false
+     },
+     {
+      "t": 1.0,
+      "sample": "#a3ca6f",
+      "label": {
+       "zh": "特效",
+       "en": "Effects"
+      },
+      "dropped": false,
+      "fill": "#a3ca6f",
+      "shift": 0.0,
+      "text": "on-c",
+      "on": "#0b0b0d",
+      "contrast": 10.52,
+      "nearBad": false,
+      "nearGood": false
+     }
+    ]
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "id": "violet",
+   "name": {
+    "prism": {
+     "zh": "紫罗兰",
+     "en": "Violet"
+    },
+    "aurora": {
+     "zh": "紫罗兰",
+     "en": "Violet"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#7558c1",
+     "on-signal": "#fff",
+     "signal-ink": "#7558c1",
+     "mark": "#e3def3"
+    },
+    "text": "on-c",
+    "lch": [
+     0.542,
+     0.158,
+     293
+    ],
+    "ink": {
+     "value": "#7558c1",
+     "shift": 0.0
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 5.35,
+     "fill": 4.37,
+     "ink": 4.95,
+     "mark": 13.9
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "violet-600",
+     "shadcn": [
+      0.541,
+      0.281,
+      293.0
+     ],
+     "styledC": 0.1592,
+     "start": "#7558c1",
+     "shift": 0.0,
+     "kind": "shadcn"
     }
    },
    "aurora": {
-    "source": "c3",
-    "original": "#ffab5e",
     "tokens": {
-     "signal": "#ffab5e",
+     "signal": "#8c58fd",
      "on-signal": "#0b0b0d",
-     "signal-ink": "#ffab5e",
-     "mark": "#413023"
+     "signal-ink": "#9162ff",
+     "mark": "#2a1f43"
     },
-    "shift": 0.0,
     "text": "on-c",
+    "lch": [
+     0.606,
+     0.232,
+     293
+    ],
+    "ink": {
+     "value": "#9162ff",
+     "shift": 0.02
+    },
+    "markMix": 0.2,
     "contrast": {
-     "on": 10.52,
-     "fill": 8.47,
-     "ink": 9.38,
-     "mark": 11.33
+     "on": 4.62,
+     "fill": 3.72,
+     "ink": 4.5,
+     "mark": 13.78
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "violet-500",
+     "shadcn": [
+      0.606,
+      0.25,
+      292.7
+     ],
+     "styledC": 0.2325,
+     "start": "#8c58fd",
+     "shift": 0.0,
+     "kind": "shadcn"
     }
-   }
+   },
+   "reasons": [
+    {
+     "theme": "aurora",
+     "rule": "same",
+     "values": {
+      "colour": "#8c58fd",
+      "other": "#7a4dff",
+      "otherId": "original",
+      "deltaE": 0.039
+     },
+     "detail": "#8c58fd is 0.039 from #7a4dff (original)"
+    }
+   ]
   },
   {
    "id": "rose",
@@ -490,544 +2212,391 @@
      "en": "Rose"
     },
     "aurora": {
-     "zh": "粉",
-     "en": "Pink"
+     "zh": "玫瑰",
+     "en": "Rose"
     }
    },
-   "offered": false,
-   "reasons": [
-    {
-     "theme": "prism",
-     "rule": "error",
-     "detail": "16 degrees from bad #d9536f",
-     "values": {
-      "colour": "#c6668e",
-      "gap": 16,
-      "other": "#d9536f"
-     }
-    },
-    {
-     "theme": "aurora",
-     "rule": "error",
-     "detail": "0 degrees from bad #f06fb0",
-     "values": {
-      "colour": "#f06fb0",
-      "gap": 0,
-      "other": "#f06fb0"
-     }
-    }
-   ],
+   "default": false,
    "prism": {
-    "source": "c2",
-    "original": "#d9779f",
     "tokens": {
-     "signal": "#c6668e",
-     "on-signal": "#14151a",
-     "signal-ink": "#af527a",
-     "mark": "#f4e0e8"
-    },
-    "shift": -0.055,
-    "text": "ink",
-    "contrast": {
-     "on": 4.94,
-     "fill": 3.01,
-     "ink": 4.51,
-     "mark": 14.47
-    }
-   },
-   "aurora": {
-    "source": "c2",
-    "original": "#f06fb0",
-    "tokens": {
-     "signal": "#f06fb0",
-     "on-signal": "#0b0b0d",
-     "signal-ink": "#f06fb0",
-     "mark": "#3e2433"
-    },
-    "shift": 0.0,
-    "text": "on-c",
-    "contrast": {
-     "on": 7.12,
-     "fill": 5.74,
-     "ink": 6.35,
-     "mark": 12.59
-    }
-   }
-  },
-  {
-   "id": "indigo",
-   "name": {
-    "prism": {
-     "zh": "靛蓝",
-     "en": "Indigo"
-    },
-    "aurora": {
-     "zh": "淡紫",
-     "en": "Periwinkle"
-    }
-   },
-   "offered": false,
-   "reasons": [
-    {
-     "theme": "prism",
-     "rule": "hue",
-     "detail": "#5a6ed7 is 2 degrees from offered #6572b9",
-     "values": {
-      "colour": "#5a6ed7",
-      "gap": 2,
-      "other": "#6572b9",
-      "min": 30
-     }
-    },
-    {
-     "theme": "aurora",
-     "rule": "hue",
-     "detail": "#8b7bff is 2 degrees from offered #7a4dff",
-     "values": {
-      "colour": "#8b7bff",
-      "gap": 2,
-      "other": "#7a4dff",
-      "min": 30
-     }
-    }
-   ],
-   "prism": {
-    "source": "c1",
-    "original": "#5b6fd8",
-    "tokens": {
-     "signal": "#5a6ed7",
+     "signal": "#c54f5a",
      "on-signal": "#fff",
-     "signal-ink": "#5568d1",
-     "mark": "#dee2f7"
+     "signal-ink": "#bf4955",
+     "mark": "#f3dcde"
     },
-    "shift": -0.002,
     "text": "on-c",
+    "lch": [
+     0.585,
+     0.151,
+     17
+    ],
+    "ink": {
+     "value": "#bf4955",
+     "shift": -0.018
+    },
+    "markMix": 0.2,
     "contrast": {
-     "on": 4.52,
+     "on": 4.53,
      "fill": 3.69,
-     "ink": 4.53,
-     "mark": 14.17
+     "ink": 4.52,
+     "mark": 13.98
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": true,
+    "nearGood": false,
+    "from": {
+     "step": "rose-600",
+     "shadcn": [
+      0.586,
+      0.253,
+      17.6
+     ],
+     "styledC": 0.1513,
+     "start": "#c54f5a",
+     "shift": 0.0,
+     "kind": "shadcn"
     }
    },
    "aurora": {
-    "source": "c1",
-    "original": "#8b7bff",
     "tokens": {
-     "signal": "#8b7bff",
+     "signal": "#f9345b",
      "on-signal": "#0b0b0d",
-     "signal-ink": "#8b7bff",
-     "mark": "#292643"
+     "signal-ink": "#f9345b",
+     "mark": "#3f1822"
     },
-    "shift": 0.0,
     "text": "on-c",
-    "contrast": {
-     "on": 5.97,
-     "fill": 4.81,
-     "ink": 5.32,
-     "mark": 13.05
-    }
-   }
-  },
-  {
-   "id": "orchid",
-   "name": {
-    "prism": {
-     "zh": "兰紫",
-     "en": "Orchid"
+    "lch": [
+     0.645,
+     0.229,
+     16
+    ],
+    "ink": {
+     "value": "#f9345b",
+     "shift": 0.0
     },
-    "aurora": {
-     "zh": "兰紫",
-     "en": "Orchid"
+    "markMix": 0.2,
+    "contrast": {
+     "on": 5.31,
+     "fill": 4.28,
+     "ink": 4.73,
+     "mark": 13.88
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": true,
+    "nearGood": false,
+    "from": {
+     "step": "rose-500",
+     "shadcn": [
+      0.645,
+      0.246,
+      16.4
+     ],
+     "styledC": 0.2287,
+     "start": "#f9345b",
+     "shift": 0.0,
+     "kind": "shadcn"
     }
    },
-   "offered": false,
    "reasons": [
     {
-     "theme": "aurora",
-     "rule": "hue",
-     "detail": "#bc64dc is 29 degrees from offered #7a4dff",
+     "theme": "prism",
+     "rule": "error",
      "values": {
-      "colour": "#bc64dc",
-      "gap": 29,
-      "other": "#7a4dff",
-      "min": 30
-     }
-    }
-   ],
-   "prism": {
-    "source": "swatch:0.25",
-    "original": "#9a73bc",
-    "tokens": {
-     "signal": "#9a73bc",
-     "on-signal": "#14151a",
-     "signal-ink": "#8761a8",
-     "mark": "#ebe3f2"
-    },
-    "shift": 0.0,
-    "text": "ink",
-    "contrast": {
-     "on": 4.82,
-     "fill": 3.09,
-     "ink": 4.51,
-     "mark": 14.59
-    }
-   },
-   "aurora": {
-    "source": "swatch:0.25",
-    "original": "#bc64dc",
-    "tokens": {
-     "signal": "#bc64dc",
-     "on-signal": "#0b0b0d",
-     "signal-ink": "#bc64dc",
-     "mark": "#33223c"
-    },
-    "shift": 0.0,
-    "text": "on-c",
-    "contrast": {
-     "on": 5.61,
-     "fill": 4.52,
-     "ink": 5.0,
-     "mark": 13.21
-    }
-   }
-  }
- ],
- "badges": {
-  "prism": {
-   "style": "solid",
-   "dropped": [],
-   "row": [
-    {
-     "t": 0.0,
-     "sample": "#5b6fd8",
-     "sampleLch": [
-      0.579,
-      0.161,
-      272
-     ],
-     "fill": "#6276e0",
-     "shift": 0.024,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 4.5,
-     "label": {
-      "zh": "剧情",
-      "en": "Story"
+      "colour": "#c54f5a",
+      "other": "#d9536f",
+      "gap": 7
      },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#dce0f4",
-      "text": "#495ac1",
-      "shift": -0.067,
-      "contrast": 4.55,
-      "brown": false
-     }
+     "detail": "#c54f5a is 7 degrees from bad #d9536f"
     },
     {
-     "t": 0.2,
-     "sample": "#8d72c1",
-     "sampleLch": [
-      0.61,
-      0.12,
-      299
-     ],
-     "fill": "#8d72c1",
-     "shift": 0.0,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 4.61,
-     "label": {
-      "zh": "角色",
-      "en": "Cast"
+     "theme": "aurora",
+     "rule": "error",
+     "values": {
+      "colour": "#f9345b",
+      "other": "#f06fb0",
+      "gap": 25
      },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#e4e1f0",
-      "text": "#7257a4",
-      "shift": -0.091,
-      "contrast": 4.52,
-      "brown": false
-     }
-    },
-    {
-     "t": 0.4,
-     "sample": "#c075aa",
-     "sampleLch": [
-      0.66,
-      0.116,
-      339
-     ],
-     "fill": "#c075aa",
-     "shift": 0.0,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 5.53,
-     "label": {
-      "zh": "场景",
-      "en": "Scene"
-     },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#ede1ec",
-      "text": "#954e81",
-      "shift": -0.133,
-      "contrast": 4.5,
-      "brown": false
-     }
-    },
-    {
-     "t": 0.6,
-     "sample": "#da7e91",
-     "sampleLch": [
-      0.698,
-      0.115,
-      7
-     ],
-     "fill": "#da7e91",
-     "shift": 0.0,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 6.4,
-     "label": {
-      "zh": "配乐",
-      "en": "Music"
-     },
-     "nearBad": true,
-     "nearGood": false,
-     "soft": {
-      "tint": "#f1e3e8",
-      "text": "#a24c60",
-      "shift": -0.167,
-      "contrast": 4.52,
-      "brown": false
-     }
-    },
-    {
-     "t": 0.8,
-     "sample": "#dd8b76",
-     "sampleLch": [
-      0.717,
-      0.105,
-      35
-     ],
-     "fill": "#dd8b76",
-     "shift": 0.0,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 6.97,
-     "label": {
-      "zh": "字幕",
-      "en": "Subtitles"
-     },
-     "nearBad": true,
-     "nearGood": false,
-     "soft": {
-      "tint": "#f1e5e4",
-      "text": "#9f5340",
-      "shift": -0.186,
-      "contrast": 4.51,
-      "brown": false
-     }
-    },
-    {
-     "t": 1.0,
-     "sample": "#e0985a",
-     "sampleLch": [
-      0.739,
-      0.117,
-      60
-     ],
-     "fill": "#e0985a",
-     "shift": 0.0,
-     "text": "ink",
-     "on": "#14151a",
-     "contrast": 7.65,
-     "label": {
-      "zh": "特效",
-      "en": "Effects"
-     },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#f2e7e0",
-      "text": "#9b5912",
-      "shift": -0.209,
-      "contrast": 4.51,
-      "brown": true
-     }
+     "detail": "#f9345b is 25 degrees from bad #f06fb0"
     }
    ]
   },
-  "aurora": {
-   "style": "solid",
-   "dropped": [],
-   "row": [
-    {
-     "t": 0.0,
-     "sample": "#7a4dff",
-     "sampleLch": [
+  {
+   "id": "red",
+   "name": {
+    "prism": {
+     "zh": "红",
+     "en": "Red"
+    },
+    "aurora": {
+     "zh": "红",
+     "en": "Red"
+    }
+   },
+   "default": false,
+   "prism": {
+    "tokens": {
+     "signal": "#c24f46",
+     "on-signal": "#fff",
+     "signal-ink": "#be4c43",
+     "mark": "#f3dcda"
+    },
+    "text": "on-c",
+    "lch": [
+     0.577,
+     0.15,
+     27
+    ],
+    "ink": {
+     "value": "#be4c43",
+     "shift": -0.011
+    },
+    "markMix": 0.2,
+    "contrast": {
+     "on": 4.67,
+     "fill": 3.81,
+     "ink": 4.51,
+     "mark": 13.94
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": true,
+    "nearGood": false,
+    "from": {
+     "step": "red-600",
+     "shadcn": [
       0.577,
-      0.247,
-      288
+      0.245,
+      27.3
      ],
-     "fill": "#7f5aff",
-     "shift": 0.022,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 4.5,
-     "label": {
-      "zh": "剧情",
-      "en": "Story"
-     },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#292141",
-      "text": "#8e78ff",
-      "shift": 0.081,
-      "contrast": 4.52,
-      "brown": false
-     }
-    },
-    {
-     "t": 0.2,
-     "sample": "#af5fe3",
-     "sampleLch": [
-      0.635,
-      0.2,
-      310
-     ],
-     "fill": "#af5fe3",
+     "styledC": 0.149,
+     "start": "#c24f46",
      "shift": 0.0,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 5.21,
-     "label": {
-      "zh": "角色",
-      "en": "Cast"
-     },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#31243d",
-      "text": "#bc6cf1",
-      "shift": 0.04,
-      "contrast": 4.52,
-      "brown": false
-     }
+     "kind": "shadcn"
+    }
+   },
+   "aurora": {
+    "tokens": {
+     "signal": "#f43b3f",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#f43b3f",
+     "mark": "#3e191d"
     },
-    {
-     "t": 0.4,
-     "sample": "#e471c6",
-     "sampleLch": [
-      0.709,
-      0.174,
-      338
-     ],
-     "fill": "#e471c6",
-     "shift": 0.0,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 7.0,
-     "label": {
-      "zh": "场景",
-      "en": "Scene"
-     },
-     "nearBad": true,
-     "nearGood": false,
-     "soft": {
-      "tint": "#392738",
-      "text": "#e471c6",
-      "shift": 0.0,
-      "contrast": 4.91,
-      "brown": false
-     }
+    "text": "on-c",
+    "lch": [
+     0.637,
+     0.22,
+     25
+    ],
+    "ink": {
+     "value": "#f43b3f",
+     "shift": 0.0
     },
-    {
-     "t": 0.6,
-     "sample": "#de8ac6",
-     "sampleLch": [
-      0.739,
-      0.127,
-      338
-     ],
-     "fill": "#de8ac6",
-     "shift": 0.0,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 8.01,
-     "label": {
-      "zh": "配乐",
-      "en": "Music"
-     },
-     "nearBad": true,
-     "nearGood": false,
-     "soft": {
-      "tint": "#392b38",
-      "text": "#de8ac6",
-      "shift": 0.0,
-      "contrast": 5.43,
-      "brown": false
-     }
+    "markMix": 0.2,
+    "contrast": {
+     "on": 5.19,
+     "fill": 4.18,
+     "ink": 4.63,
+     "mark": 13.92
     },
-    {
-     "t": 0.8,
-     "sample": "#9ca9e3",
-     "sampleLch": [
-      0.746,
-      0.085,
-      274
-     ],
-     "fill": "#9ca9e3",
-     "shift": 0.0,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 8.61,
-     "label": {
-      "zh": "字幕",
-      "en": "Subtitles"
-     },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#2e303d",
-      "text": "#9ca9e3",
-      "shift": 0.0,
-      "contrast": 5.73,
-      "brown": false
-     }
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
     },
-    {
-     "t": 1.0,
-     "sample": "#5ac8ff",
-     "sampleLch": [
-      0.791,
-      0.127,
-      233
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "red-500",
+     "shadcn": [
+      0.637,
+      0.237,
+      25.3
      ],
-     "fill": "#5ac8ff",
+     "styledC": 0.22,
+     "start": "#f43b3f",
      "shift": 0.0,
-     "text": "on-c",
-     "on": "#0b0b0d",
-     "contrast": 10.43,
-     "label": {
-      "zh": "特效",
-      "en": "Effects"
+     "kind": "shadcn"
+    }
+   },
+   "reasons": [
+    {
+     "theme": "prism",
+     "rule": "error",
+     "values": {
+      "colour": "#c24f46",
+      "other": "#d9536f",
+      "gap": 17
      },
-     "nearBad": false,
-     "nearGood": false,
-     "soft": {
-      "tint": "#233541",
-      "text": "#5ac8ff",
-      "shift": 0.0,
-      "contrast": 6.72,
-      "brown": false
-     }
+     "detail": "#c24f46 is 17 degrees from bad #d9536f"
+    }
+   ]
+  },
+  {
+   "id": "amber",
+   "name": {
+    "prism": {
+     "zh": "琥珀",
+     "en": "Amber"
+    },
+    "aurora": {
+     "zh": "琥珀",
+     "en": "Amber"
+    }
+   },
+   "default": false,
+   "aurora": {
+    "tokens": {
+     "signal": "#f69e00",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#f69e00",
+     "mark": "#2a2112"
+    },
+    "text": "on-c",
+    "lch": [
+     0.77,
+     0.167,
+     70
+    ],
+    "ink": {
+     "value": "#f69e00",
+     "shift": 0.0
+    },
+    "markMix": 0.11,
+    "contrast": {
+     "on": 9.19,
+     "fill": 7.4,
+     "ink": 8.19,
+     "mark": 14.3
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "amber-500",
+     "shadcn": [
+      0.769,
+      0.188,
+      70.1
+     ],
+     "styledC": 0.1729,
+     "start": "#f69e00",
+     "shift": 0.0,
+     "kind": "shadcn"
+    }
+   },
+   "reasons": [
+    {
+     "theme": "prism",
+     "rule": "fit",
+     "values": {
+      "step": "amber-600",
+      "shadcn": [
+       0.666,
+       0.179,
+       58.3
+      ],
+      "styledC": 0.1304,
+      "start": "#ce7e38"
+     },
+     "detail": "no lightness change of #ce7e38 within 0.45 passes the contrast, cobalt and brown checks"
+    }
+   ]
+  },
+  {
+   "id": "yellow",
+   "name": {
+    "prism": {
+     "zh": "黄",
+     "en": "Yellow"
+    },
+    "aurora": {
+     "zh": "黄",
+     "en": "Yellow"
+    }
+   },
+   "default": false,
+   "aurora": {
+    "tokens": {
+     "signal": "#eab300",
+     "on-signal": "#0b0b0d",
+     "signal-ink": "#eab300",
+     "mark": "#272112"
+    },
+    "text": "on-c",
+    "lch": [
+     0.795,
+     0.163,
+     86
+    ],
+    "ink": {
+     "value": "#eab300",
+     "shift": 0.0
+    },
+    "markMix": 0.1,
+    "contrast": {
+     "on": 10.25,
+     "fill": 8.25,
+     "ink": 9.14,
+     "mark": 14.44
+    },
+    "pass": {
+     "on": true,
+     "fill": true,
+     "ink": true,
+     "mark": true
+    },
+    "nearBad": false,
+    "nearGood": false,
+    "from": {
+     "step": "yellow-500",
+     "shadcn": [
+      0.795,
+      0.184,
+      86.0
+     ],
+     "styledC": 0.1691,
+     "start": "#eab300",
+     "shift": 0.0,
+     "kind": "shadcn"
+    }
+   },
+   "reasons": [
+    {
+     "theme": "prism",
+     "rule": "fit",
+     "values": {
+      "step": "yellow-400",
+      "shadcn": [
+       0.852,
+       0.199,
+       91.9
+      ],
+      "styledC": 0.136,
+      "start": "#eecb5b"
+     },
+     "detail": "no lightness change of #eecb5b within 0.45 passes the contrast, cobalt and brown checks"
     }
    ]
   }
- }
+ ]
 }

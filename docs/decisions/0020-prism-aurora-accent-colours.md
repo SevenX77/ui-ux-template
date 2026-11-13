@@ -2,186 +2,178 @@
 
 Purpose: the Prism and Aurora themes read as coloured themes in the character they already have, and a person using a product built on this template can choose that product's accent from a set of colours, while every text and state the accent carries stays readable.
 
-Status: open. Missing: the owner's review of the round-4 proposal on its screenshots. Application state: proposal only, round 4. The candidate values, the comparison page and its screenshots exist on branch `theme-accent-proposals`; `core/tokens/themes.json`, `core/dist/` and both templates are unchanged.
+Status: open. Missing: the owner's review of the round-5 proposal on its screenshots. Application state: proposal only, round 5. The recipe, the option values, the comparison page and its screenshots exist on branch `theme-accent-proposals`; `core/tokens/themes.json`, `core/dist/` and both templates are unchanged.
 
 ## Owner record
 
-- 2026-11-12 (relayed as a paraphrase by the calling session's brief): the owner asked for several variants of a saturated, user-selectable accent for Prism and Aurora, because both themes use a black or white accent that contradicts their character.
-- 2026-11-13, after the round-1 screenshots (relayed as a paraphrase): the colours are far too vivid ("过于艳丽", gloss: "too gaudy") and do not match the original themes; take shadcn/ui as the reference for the feel of the colours.
-- 2026-11-13, after the round-2 screenshots: 「没什么改变啊 / 你能不能结合原来这两个主题上面的颜色来设计啊」 (gloss: "Nothing really changed. Can't you design it using the colours that are already on these two themes?").
-- 2026-11-13, annotating the round-3 screenshot of variant A (category colours):
-  1. 「要有一个主题色，这个主题色要和你左上角这一大块渐变统一」 (gloss: "There must be one theme colour, and it must be unified with that big gradient block in the top left", the Volume card).
-  2. 「给一排彩色标签badge，badge从你那条渐变色里面选」 (gloss: "Give a row of coloured badges; take the badge colours from that gradient strip of yours", the swatch gradient).
-  3. 「可以选不同的主题色」 (gloss: "Different theme colours can be selected").
-  4. 「不要有屎黄色」 (gloss: "No shit-yellow", the muddy caramel such as round 3's adjusted apricot `#ba7536`).
+- 2026-11-12 (relayed as a paraphrase): several variants of a saturated, user-selectable accent for Prism and Aurora, because both themes use a black or white accent that contradicts their character.
+- 2026-11-13, on round 1 (paraphrase): far too vivid ("过于艳丽", gloss: "too gaudy"); take shadcn/ui as the reference for the feel.
+- 2026-11-13, on round 2: 「没什么改变啊 / 你能不能结合原来这两个主题上面的颜色来设计啊」 (gloss: "Nothing really changed. Can't you design it using the colours already on these two themes?").
+- 2026-11-13, on round 3: 「要有一个主题色，这个主题色要和你左上角这一大块渐变统一」「给一排彩色标签badge，badge从你那条渐变色里面选」「可以选不同的主题色」「不要有屎黄色」 (gloss: "There must be one theme colour, unified with that big gradient block in the top left"; "Give a row of coloured badges taken from that gradient strip"; "Different theme colours can be selected"; "No shit-yellow").
+- 2026-11-13, on round 4: 「你没明白我的意思 / 1. 可以选主题色，就像shadcn一样，那些颜色，当然你要根据我们的风格调整具体颜色 / 2. 选中一个主题色，整个主题的渐变色要根据主题色来重新设定，包括左上角那两块大渐变」 (gloss: "You did not get what I meant. 1. The theme colour can be chosen, like shadcn — those colours, though you adjust the exact values to our style. 2. When a theme colour is selected, all of the theme's gradients are reset from that theme colour, including the two big gradients in the top left.").
 
-The quotations stay as records; the operative reading is the round-4 requirements below.
+The round-4 note withdraws the round-3 constraint that accents come only from the themes' own colours. The quotations stay as records; the operative reading is the round-5 requirements below.
 
 ## Terms
 
-- **Accent** (主题色): the colour a theme gives to Signal, the small solid colour meaning "this is the current one" (`core/rules/TERMS.md`). In tokens it is `--signal`; the text drawn on it is `--on-signal`.
-- **Theme colours**: the colours a theme already carries in `core/tokens/themes.json`: the **swatch** (the three-stop gradient that represents the theme in the theme picker), the **category colours** `c1`–`c5`, the status colours `good` and `bad`, and the **Volume card** (token `vol`: radial colour pools fading to transparent over a base colour) with its text colour `vol-ink`.
-- **Fade**: the run of colours a Volume pool paints as it fades into the colour beneath it. A pool of colour P at opacity a over base B shows `a·P + (1−a)·B` in sRGB; every such colour appears on the card.
-- **Chroma share**: how much of the colour a viewer sees on the Volume card comes from one of its colours: that colour's chroma, weighted by its opacity at each pixel of the rendered card, summed over the card and divided by the total of all colours.
-- **Accent option**: one selectable accent. Its id is shared by both themes of the pair, and each theme gives it its own value and name.
-- **Badge**: a small label with a coloured fill marking a category, drawn here with core `.tag` geometry. A badge is not the accent and does not mean "current".
-- **signal-ink**: the shade of the accent used where the accent is itself text or a thin line (a link, a focus ring, an active input's line). It equals `--signal` whenever `--signal` already reads on the theme's surfaces.
-- **OKLCH**: a colour space in which equal lightness looks equally light across hues. L is lightness (0–1), C is chroma, the strength of colour (0 is grey), h is hue in degrees.
-- **Contrast** is the WCAG 2 contrast ratio. "Text" means 11–13px text, so 4.5:1 applies, including button labels and badge labels; "non-text" means a state shown by a fill or line, for which WCAG 1.4.11 asks 3:1.
+- **Accent** (主题色): the colour a theme gives to Signal, the small solid colour meaning "this is the current one" (`core/rules/TERMS.md`): `--signal`, with `--on-signal` drawn on it.
+- **Accent option**: one selectable accent, with an id shared by both themes of the pair (for example `blue`) and a value per theme.
+- **Theme gradients**: the colours of a theme that are gradients or tints: the **Volume card** (token `vol`: radial pools fading to transparent over a base colour, with text colour `vol-ink`), the **swatch** (the three-stop gradient that represents the theme), the **badges** sampled from the swatch, the selected-row tint `--sel` and the highlight `--mark`.
+- **Recipe**: a theme's gradients written relative to its default accent: each colour keeps today's OKLCH lightness L and chroma C and takes the accent's hue plus a fixed offset dh.
+- **Chroma band**: the lowest and highest OKLCH chroma among a theme's own colours (`c1`–`c5` and the swatch stops): Prism 0.113–0.161, Aurora 0.127–0.247.
+- **Cusp lightness** of a hue: the lightness at which sRGB holds the most chroma for that hue (yellow about 0.87, orange 0.70, blue about 0.45).
+- **OKLCH**: L lightness (0–1), C chroma (0 is grey), h hue in degrees. ΔE is the Euclidean distance in OKLab.
+- **Contrast** is the WCAG 2 ratio: 4.5:1 for text (labels, links, badges), 3:1 for a state shown by a fill.
 
 ## Current state
 
-`core/tokens/themes.json` line 12 (Prism) and line 17 (Aurora) set the accent to the theme's ink colour:
-
-```text
-line 12  prism:  "signal":"#14151a","on-signal":"#fff","sel":"#e6e9f1","mark":"#d9dff8"
-line 17  aurora: "signal":"#f3f3f5","on-signal":"#0b0b0d","sel":"#2a2a31","mark":"#2a2442"
-```
-
-The two themes' colour lives only in their theme colours:
+`core/tokens/themes.json` gives Prism and Aurora the ink colour as accent (Prism `"signal":"#14151a"`, Aurora `"signal":"#f3f3f5"`). Their colour lives in two gradient tokens and their category colours:
 
 | | Prism (light) | Aurora (dark) |
 | --- | --- | --- |
-| Swatch | `linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)` | `linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)` |
-| Volume card `vol` | `radial-gradient(70% 90% at 12% 92%,#3b3f9e 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c6e6f5 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a4c3e2 0,transparent 75%),#7c8fc9` | `radial-gradient(60% 90% at 8% 100%,#7a4dff 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff7ab8 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#5ac8ff 0,transparent 70%),#15151c` |
-| Text on the Volume card `vol-ink` | `#fff` | `#fff` |
-| Category colours | `c1 #5b6fd8` `c2 #d9779f` `c3 #e0985a` `c4 #4fb892` `c5 #8f7fd6` | `c1 #8b7bff` `c2 #f06fb0` `c3 #ffab5e` `c4 #4fd6b0` `c5 #6fb7ff` |
-| Text on category colours `on-c` | `#fff` | `#0b0b0d` |
-| Status `good` / `bad` | `#2fa37a` / `#d9536f` | `#4fd6b0` (= `c4`) / `#f06fb0` (= `c2`) |
+| `vol` | `radial-gradient(70% 90% at 12% 92%,#3b3f9e 0,transparent 70%),radial-gradient(70% 90% at 100% 100%,#c6e6f5 0,transparent 68%),radial-gradient(90% 80% at 40% 0,#a4c3e2 0,transparent 75%),#7c8fc9` | `radial-gradient(60% 90% at 8% 100%,#7a4dff 0,transparent 68%),radial-gradient(60% 90% at 100% 100%,#ff7ab8 0,transparent 66%),radial-gradient(70% 70% at 60% 0,#5ac8ff 0,transparent 70%),#15151c` |
+| `swatch` | `linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)` | `linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)` |
+| `sel` / `mark` | `#e6e9f1` / `#d9dff8` | `#2a2a31` / `#2a2442` |
+| `c1`–`c5` | `#5b6fd8` `#d9779f` `#e0985a` `#4fb892` `#8f7fd6` | `#8b7bff` `#f06fb0` `#ffab5e` `#4fd6b0` `#6fb7ff` |
+| `good` / `bad` | `#2fa37a` / `#d9536f` | `#4fd6b0` / `#f06fb0` |
 
-37 lines in `core/styles/` read `var(--signal)` (base.css 11, scenes.css 8, more.css 7, data.css 5, sf.css 6), and further lines read `--on-signal`. They fall into four uses:
+No other token of the two themes is a gradient. Gradients in `core/styles` (for example the Voice glow `conic-gradient(from 200deg,var(--c1),var(--c5),var(--c2),var(--c3),var(--c1))`, the steps chart `linear-gradient(to top,var(--c1),var(--c5))`) are built from the category colours.
 
-| Use | Declarations (examples) |
-| --- | --- |
-| Fill with text on it | `.btn` (primary button), `.raised`, `.seg-ind` (with `.seg button.on{color:var(--on-signal)}`), `.tag.on`, `.check[aria-checked=true]`, `.cal button.on`, `.pin.on`, `.sf .transport[aria-pressed=true]`, `.sf .cbar .send`, `.mg-like[aria-pressed=true]` |
-| Fill without text | `.switch[aria-checked=true]`, slider thumb, `.rail a.on::before`, `.ag-prog i`, `.bars i.hot`, `.scrub-b i.on`, `.dt-rz.on::after` |
-| Line | `html body :focus-visible:focus-visible{outline:2px solid var(--signal)}`, `.input:focus{box-shadow:inset 0 0 0 1.5px var(--signal)}`, `.kcol.ux-over`, `.drop.over`, `.notes div:focus`, `.dt-nm input` |
-| Highlight | `--mark`, the "being read" background in the Story Forge script (`sf.css` line 91) |
-
-Story Forge's watching mode (`sf.css` line 64) remaps `--signal` to `--strip-head` over the black strip; this proposal leaves that remap unchanged. Core's only badge-like component is `.tag` (`base.css` line 124: 11px, weight 600, padding 2px 8px, radius 9px, grey `--sel` fill) with `.tag.on` (line 125) in the accent.
+**A defect found in today's Prism card.** The Volume card's white text sits over light pools: the contrast of `vol-ink` `#fff` against the card under its text (the 10th percentile of the pixels in the text region, x 5–70%, y 5–27%) is 2.04:1 on Prism and 3.25:1 on Aurora. The 30px figure needs 3:1 and the 11.5px label 4.5:1, so today's Prism card fails both and Aurora's label fails. This proposal does not change it, because the default must reproduce today's look; it records the defect for its own decision.
 
 ## Earlier rounds
 
-- **Round 1** (commit `734a881`, screenshots `/tmp/theme-accent-proposals/`): eight-hue, peak-chroma and swatch-derived accents, plus a wash on the page ground. Rejected as too vivid and foreign to the themes. The wash stays withdrawn: UI rule 2 keeps the base neutral.
-- **Round 2** (commit `0a916fa`, screenshots `/tmp/theme-accent-proposals-2/`): accents placed on Tailwind palette ramps after shadcn/ui. Rejected as unchanged: every variant defaulted to a mid violet and none used the themes' own colours. The shadcn and Tailwind values stay in `core/proposals/0020-accents/reference.json` as background; nothing reads them.
-- **Round 3** (commit `a4e5573`, screenshots `/tmp/theme-accent-proposals-3/`): the themes' category colours `c1`, `c3`, `c4`, `c5` as equal accents (variant A, recommended) and the swatch gradient as a filled accent (variant B), each colour changed in lightness only. The owner's annotations above reject the structure: four equal category accents gave no single theme colour, the colourful part belonged in badges, and Prism's apricot darkened to `#ba7536` read as muddy yellow.
+- Round 1 (`734a881`): eight-hue, peak-chroma and swatch-derived accents with a page wash. Too vivid.
+- Round 2 (`0a916fa`): Tailwind-ramp accents after shadcn. Looked unchanged: all defaults violet, none from the themes. Its shadcn and Tailwind values stay in `reference.json` and supply round 5's hues.
+- Round 3 (`a4e5573`): the category colours as equal accents, lightness-adjusted; the adjusted apricot `#ba7536` was the "shit-yellow".
+- Round 4 (`9a0225e`): one accent taken from the Volume card, swatch badges, two options. Rejected: the options should be shadcn's colours, and choosing one should regenerate the gradients.
 
-## Round-4 requirements
+## Round-5 requirements
 
-These restate the owner's round-3 annotations as operative requirements; each serves the purpose as stated.
+- **R1 Options like shadcn's, in this pair's style.** The options are shadcn/ui's colour themes (blue, violet, purple, rose, red, orange, amber, yellow, green, teal), each moved into the theme's style, with ids shared by the pair; the default, `original` (本色), reproduces today's look (serves: the person can choose a familiar colour that still looks like this theme).
+- **R2 The accent drives every gradient of the theme.** Choosing an option regenerates the Volume card, the swatch, the badges sampled from it, `--sel` and `--mark` (serves: the whole theme reads in the chosen colour, not only its buttons).
+- **R3 Generation is a rule.** The gradients come from a recipe, data in `variants.json`, computed in OKLCH and gamut-mapped to sRGB; applied to the default accent it reproduces today's gradients (serves: every option is the same theme, and today's look is one of them).
+- **R4 Guards.** No brown, ochre, caramel, tan or olive anywhere; the contrast checks; no cobalt on black; error-colour handling; the Volume card's white text no less readable than today (serves: readable, and nothing muddy).
 
-- **R1 One default accent, painted by the Volume card.** Each theme's default accent is a colour its Volume card itself shows, so the primary button, switch, progress and focus ring look cut from the card (the accent belongs to the theme).
-- **R2 A row of coloured badges from the swatch.** Category badges take their fills from the swatch gradient at evenly spaced points, so the theme's colourful signature appears as categories, not as the accent (the theme reads as coloured).
-- **R3 Selectable accents remain.** Besides the default, the picker offers every other colour the theme's own colours give that is visibly a different hue, with one id per hue family shared by the pair (the person can choose).
-- **R4 No brown anywhere.** No accent, link colour or badge is brown, ochre, caramel or muddy yellow; a warm colour that could pass the checks only by darkening into brown is not offered (the accent must look like it belongs to the theme).
+Category colours `c1`–`c5`, `good` and `bad` stay fixed and do not follow the accent. Categories identify data series and statuses identify outcomes (UI rule 15: a core, its link and its detail share their category colour); if they followed the accent, a chart's series or a failure would change colour when the person changes a preference. The core-style gradients built from them therefore stay fixed as well.
 
-## Checks every offered value passes
+## R1: options in the pair's style
 
-`core/proposals/0020-accents/build.py` runs every check; every number below is data in `variants.json`. `--check` fails if an offered accent or badge misses one.
+For each shadcn colour theme, `build.py` reads shadcn's primary from `reference.json`: the light primary for Prism, the dark primary for Aurora, as a Tailwind step in OKLCH.
 
-1. **Text on the accent reaches 4.5:1.** The 3:1 large-text threshold is not used for labels.
-2. **The accent as a fill reaches 3:1 against ground, app, card, sunk and raise** (a switch, checkbox, indicator or progress state is visible on every surface).
-3. **signal-ink reaches 4.5:1 against app and card.** It is the accent moved by the smallest OKLCH lightness change that passes.
-4. **The theme's ink on `--mark` reaches 7:1.** `--mark` is the accent mixed into the app surface at 20%, the proportion production marks use.
-5. **No cobalt on black** (UI rule 1; decision 0001): on Aurora, nothing in hue 245–275 is darker than L 0.62.
-6. **No brown (R4).** A colour with OKLCH hue 40–110° and chroma ≥ 0.03 is brown when L < 0.70. The bound is set by the themes' own colours: the darkest clean warm colour they carry is Prism `c3` `#e0985a` (L 0.739), and the colour the owner called shit-yellow, `#ba7536`, is at L 0.624. A yellow or orange darker than this loses its brightness and reads as brown. The check applies to accent fills, signal-ink, badge fills and badge text.
-7. **Visibly different hue (R3).** An option's hue lies at least 30° from every option offered before it in the same theme, its chroma is at least 0.08 (below that a colour reads as grey), and one id's Prism and Aurora values lie within 30° of each other. 30° is also the collision band below, so one number marks one hue family throughout.
-8. **Status colours.** An accent within 30° of the error colour `bad` is not offered: a primary action in the error colour reads as a destructive one. An accent within 30° of the success colour `good` is reported, not excluded: "current" and "done" have the same polarity, and status is also always spelled out in text ("Live", "完成").
-9. **Grey `--sel` still means selected** (UI rule 6), and no surface token changes (UI rule 2).
+1. **Hue and lightness** are shadcn's.
+2. **Chroma** keeps shadcn's relative strength inside the theme's chroma band. shadcn's chroma is placed as a position between the lowest and highest chroma of the ten primaries in that mode (light 0.118–0.288, dark 0.140–0.265), and the colour takes the same position in the theme's band (Prism 0.113–0.161, Aurora 0.127–0.247). Prism's options are therefore softer than shadcn, as Prism's own colours are; Aurora's stay close to shadcn's, as Aurora's own colours are.
+3. **Lightness then moves** by the smallest change that lets one of the theme's text colours (`on-c`, `ink`, `vol-ink`) reach 4.5:1, the fill reach 3:1 on every surface, and the colour pass the cobalt and brown checks.
 
-## R1: the default accent from the Volume card
+Worked example, blue. shadcn's light primary is `blue-700`, oklch(0.488 0.243 264.4). Its chroma sits at 0.735 of the light range, so Prism's chroma is 0.113 + 0.735 × 0.048 = 0.148, giving `#3459b3`. White text on it reaches 6.51:1 and the fill 5.31:1, so nothing moves. Aurora's chroma is 0.127 + 0.824 × 0.120 = 0.226, giving `#1a4cdd` (L 0.488). That is a dark blue on black, which the cobalt rule forbids, so the lightness rises by 0.132 to `#467cff` (L 0.621). There the dark text `#0b0b0d` reaches 5.23:1 and the fill 4.21:1.
 
-**Method.** `build.py` renders the Volume card from its `vol` token at the size it has on the proposal page (280 × 256), compositing the pools over the base in sRGB as browsers do, and measures each colour's chroma share. The colour with the largest share is the card's dominant colour. The default accent lies on a fade the card paints: from the dominant colour toward its fade partner (the base, if the dominant colour is a pool; otherwise the pool that gives `vol-ink` the most contrast). It is the point of that fade nearest the dominant colour at which the card's own text colour `vol-ink` reaches 4.5:1 and checks 2, 5 and 6 pass. The accent is therefore a colour painted on the card, and it carries the card's text colour.
+**Offered** (all checks pass; signal-ink is the link and focus-line colour):
 
-The model is verified against the browser: Chromium 156.0.8078.4 rendering the same `vol` backgrounds at 280 × 256 gives a mean card colour of OKLCH 0.672 / 0.086 / 268 for Prism and 0.349 / 0.050 / 283 for Aurora; `build.py` computes the same values to three decimals.
-
-**Prism.** Chroma share: base `#7c8fc9` 60%, deep pool `#3b3f9e` 25%, `#a4c3e2` 12%, `#c6e6f5` 3%. The dominant colour is the base `#7c8fc9` (OKLCH 0.658 / 0.090 / 270), the periwinkle that fills most of the card. It fails as an accent: white text on it reaches 3.17:1 and as a fill 2.59:1. Its fade partner is the deep pool `#3b3f9e` (white on it 8.78:1). Walking the card's own fade from the base toward the deep pool, the first point that passes is 36.1% of the way: `#6572b9` (OKLCH 0.573 / 0.110 / 275), white text 4.51:1, fill 3.68:1. That colour appears on the card where the deep pool's opacity is 0.361, in the lower left. signal-ink `#606cb3` (ΔL −0.019), 4.53:1; `--mark` `#e0e3f1`, ink on it 14.26:1.
-
-**Aurora.** Chroma share: violet pool `#7a4dff` 38%, sky pool `#5ac8ff` 27%, pink pool `#ff7ab8` 18%, base `#15151c` 17%. The dominant colour is the violet `#7a4dff` (OKLCH 0.577 / 0.247 / 288). It passes as it is: white text 4.85:1, fill 3.27:1 against the lightest surface `raise` `#222227`. The default is `#7a4dff` unchanged (fade point 0). signal-ink `#8668ff` (ΔL +0.048), 4.54:1; `--mark` `#261d43`, ink on it 14.15:1.
-
-Both defaults carry the white text the Volume card itself carries. They are a pair in the sense of UI rule 1 (hue 275 and 288, 13° apart).
-
-## R3: the selectable accents
-
-The candidates are every hue family the theme's own colours give, one shared id each, listed in `variants.json`. A candidate is fitted as in round 3: the theme colour moves in OKLCH lightness only, by the least amount that lets one of the theme's text colours (`on-c`, `ink`, `vol-ink`) reach 4.5:1 and the fill reach 3:1. It is offered only if it passes every check in both themes.
-
-**Offered:**
-
-| Option | Theme | source | theme colour → accent | text | on | fill | signal-ink | flag |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 长春花蓝 Periwinkle `volume` (default) | Prism | Volume fade | `#7c8fc9` → `#6572b9` (36.1% toward `#3b3f9e`) | `vol-ink` #fff | 4.51 | 3.68 | `#606cb3` 4.53 | |
-| 紫 Violet `volume` (default) | Aurora | Volume pool | `#7a4dff` (unchanged) | `vol-ink` #fff | 4.85 | 3.27 | `#8668ff` 4.54 | |
-| 薄荷 Mint `mint` | Prism | `c4` | `#4fb892` → `#259672` (ΔL −0.107) | `ink` #14151a | 4.93 | 3.02 | `#00815f` 4.51 | near success colour |
-| 薄荷 Mint `mint` | Aurora | `c4` | `#4fd6b0` (unchanged) | `on-c` #0b0b0d | 10.84 | 8.73 | `#4fd6b0` 9.66 | equals success colour |
-
-Prism's mint darkens because a pale green on a white page cannot show a switch state at 3:1; at L 0.602 it is a deep jade, outside the brown hue band.
-
-**Not offered**, each with the check that stopped it (values from `values.md`):
-
-| Candidate | Theme | check | detail |
-| --- | --- | --- | --- |
-| 冰蓝 / 天蓝 `sky` (Prism Volume `#c6e6f5`, Aurora Volume `#5ac8ff`) | Prism | 7, grey | fitted `#6c8997`, chroma 0.039 < 0.08; Prism has no sky colour with chroma (its Volume ice blues are 0.039 and 0.055) |
-| 杏 `apricot` (`c3`) | Prism | 6, brown | fitted `#ba7536` (L 0.624, h 60), signal-ink `#a4611e` (L 0.557); clean in Aurora (`#ffab5e`), but R4 drops a shared id that is brown in either theme |
-| 玫瑰 / 粉 `rose` (`c2`) | both | 8, error | Prism `#c6668e` 16° from `bad` `#d9536f`; Aurora `#f06fb0` is `bad` |
-| 靛蓝 / 淡紫 `indigo` (`c1`) | both | 7, hue | Prism `#5a6ed7` 2° from the default `#6572b9`; Aurora `#8b7bff` 2° from `#7a4dff` |
-| 兰紫 `orchid` (swatch at 25%) | Aurora | 7, hue | `#bc64dc` 29° from the default `#7a4dff` (Prism's `#9a73bc` passes) |
-
-The picker therefore offers two accents. The themes' own colours give no third hue family that is clean, distinct from the default and not the error colour in both themes: Prism lacks a saturated sky, and its apricot is brown once it is dark enough to show a state. More options would need colours from outside the themes, which the round-3 direction rules out.
-
-## R2: the badge row
-
-**Sampling.** Six badges take their fills from the swatch at t = 0, 0.2, 0.4, 0.6, 0.8 and 1, interpolated in gamma-encoded sRGB. That is the space in which browsers draw a gradient of hex stops, so each badge has exactly the colour of the swatch strip at its marker; OKLCH sampling would give colours the strip does not show (for example Aurora's 80% point would be `#a9adff` instead of the strip's `#9ca9e3`). The page draws the swatch as a left-to-right strip with the six points marked.
-
-**Style: solid.** The fill is the sampled colour, and one of the theme's text colours, the same for the whole row, is chosen as for a gradient: the one needing the smallest largest lightness change. The soft style (fill mixed into the card at 16%, text the sample darkened or lightened until it reads on that tint) was computed and not used. On Prism every soft text would darken by 0.07–0.21, and the apricot badge's text would become `#9b5912`, which fails the brown check. Solid keeps five of six Prism fills and five of six Aurora fills exactly as sampled.
-
-| Theme | label | t | sample → fill | text | contrast | flag |
+| Option | Prism accent | text, contrast | signal-ink | Aurora accent | text, contrast | signal-ink |
 | --- | --- | --- | --- | --- | --- | --- |
-| Prism | 剧情 Story | 0 | `#5b6fd8` → `#6276e0` (ΔL +0.024) | `ink` #14151a | 4.50 | |
-| Prism | 角色 Cast | 0.2 | `#8d72c1` | `ink` #14151a | 4.61 | |
-| Prism | 场景 Scene | 0.4 | `#c075aa` | `ink` #14151a | 5.53 | |
-| Prism | 配乐 Music | 0.6 | `#da7e91` | `ink` #14151a | 6.40 | near error colour |
-| Prism | 字幕 Subtitles | 0.8 | `#dd8b76` | `ink` #14151a | 6.97 | near error colour |
-| Prism | 特效 Effects | 1 | `#e0985a` (L 0.739, not brown) | `ink` #14151a | 7.65 | |
-| Aurora | 剧情 Story | 0 | `#7a4dff` → `#7f5aff` (ΔL +0.022) | `on-c` #0b0b0d | 4.50 | |
-| Aurora | 角色 Cast | 0.2 | `#af5fe3` | `on-c` #0b0b0d | 5.21 | |
-| Aurora | 场景 Scene | 0.4 | `#e471c6` | `on-c` #0b0b0d | 7.00 | near error colour |
-| Aurora | 配乐 Music | 0.6 | `#de8ac6` | `on-c` #0b0b0d | 8.01 | near error colour |
-| Aurora | 字幕 Subtitles | 0.8 | `#9ca9e3` | `on-c` #0b0b0d | 8.61 | |
-| Aurora | 特效 Effects | 1 | `#5ac8ff` | `on-c` #0b0b0d | 10.43 | |
+| 本色 `original` (default) | `#6572b9` (Volume fade) | `#fff` 4.51 | `#606cb3` | `#7a4dff` (Volume pool) | `#fff` 4.85 | `#8668ff` |
+| 蓝 `blue` (blue-700) | `#3459b3` | `#fff` 6.51 | `#3459b3` | `#467cff` (L +0.132, cobalt) | `#0b0b0d` 5.23 | `#467cff` |
+| 紫 `purple` (purple-600 / -500) | `#8757c1` | `#fff` 5.04 | `#8757c1` | `#aa4ffe` | `#0b0b0d` 4.92 | `#ac53ff` |
+| 橙 `orange` (orange-600 / -500) | `#cf6840` (L −0.014) | `#14151a` 4.95 | `#b8532b` | `#fc7100` | `#0b0b0d` 7.02 | `#fc7100` |
+| 绿 `green` (lime-600) | `#639233` (L −0.041) | `#14151a` 4.94 | `#507d1a` | `#64a300` | `#0b0b0d` 6.35 | `#64a300` |
+| 青 `teal` (teal-600 / -500) | `#009488` | `#14151a` 4.85 | `#007f75` | `#00b9a6` | `#0b0b0d` 7.95 | `#00b9a6` |
 
-No sample is brown, so none was dropped. The pink badges near the error colour are kept: a badge is a category with its name on it, the swatch's pink is already a category colour of both themes (`c2`), and the error state is drawn differently (a grey tag with a coloured dot and the word "失败", an input's red line with its message).
+The closest two offered accents differ by ΔE 0.084 in Prism and 0.086 in Aurora. Teal lies within 30° of the success colour in both themes and is flagged, not excluded: "current" and "done" have the same polarity, and status is always also written in text.
 
-**Component.** The badges use core `.tag` geometry and type unchanged (`base.css` line 124); only their colours come from the proposal (`proposal.css` `.tag.p-badge{background:var(--b);color:var(--bt)}`, the values generated into `accents.css`). Decision 0019 (badges and tags) is not in this repository's history and is not relied on.
+**Not offered:**
 
-## R4: what the brown check removed
+| Option | stopped by | detail |
+| --- | --- | --- |
+| 紫罗兰 `violet` | same colour as the default | Aurora `#8c58fd` is ΔE 0.039 from the default `#7a4dff` (minimum 0.04); in Aurora the default already is shadcn's violet |
+| 玫瑰 `rose` | error colour | Prism `#c54f5a` 7° from `bad` `#d9536f`; Aurora `#f9345b` 25° from `bad` `#f06fb0` |
+| 红 `red` | error colour | Prism `#c24f46` 17° from `bad` `#d9536f` |
+| 琥珀 `amber` | no clean fit in Prism | from `#ce7e38`, no lightness passes both the 3:1 fill on Prism's white surfaces and the brown check |
+| 黄 `yellow` | no clean fit in Prism | from `#eecb5b`, the same |
 
-- The apricot accent option `apricot` (`c3`) in both themes: its Prism value `#ba7536` and link colour `#a4611e` are brown.
-- The soft badge style, whose Prism apricot text would be `#9b5912`.
-- No badge fill: Prism's warmest sample, `#e0985a`, is at L 0.739.
+Red and rose are excluded rather than flagged: a primary action in the error colour reads as a destructive one, and no text on the button can undo that reading. Amber and yellow are dropped from both themes because a shared id needs a value in both; Aurora could carry them (bright with dark text), but Prism cannot. A yellow dark enough to show a switch on white is mustard. shadcn's neutral `mono` theme is not listed because it is today's black and white accent.
+
+## R2 and R3: the recipe
+
+`variants.json` `recipe` holds, per theme, the default accent and every gradient colour as (L, C, dh), plus the Volume pools' geometry:
+
+| | Prism (accent `#6572b9`, h 275.0) | Aurora (accent `#7a4dff`, h 288.0) |
+| --- | --- | --- |
+| Volume pool 1 | L 0.4226, C 0.1513, dh +1.44 (deep, lower left) | L 0.5768, C 0.247, dh 0 (lower left) |
+| Volume pool 2 | L 0.9065, C 0.0394, dh −46.76 (ice, lower right) | L 0.7511, C 0.1742, dh +65.31 (lower right) |
+| Volume pool 3 | L 0.8048, C 0.0554, dh −26.01 (top) | L 0.7908, C 0.1268, dh −54.20 (top) |
+| Volume base | L 0.658, C 0.0896, dh −4.62 | L 0.199, C 0.0139, dh −2.51 |
+| Swatch stops | (0.5792, 0.1611, −2.21), (0.6896, 0.1298, +80.63), (0.7386, 0.1168, +145.69) | (0.5768, 0.247, 0), (0.7511, 0.1742, +65.31), (0.7908, 0.1268, −54.20) |
+| `sel` | L 0.934, C 0.0113, dh −4.98 | L 0.2879, C 0.0127, dh −2.00 |
+
+**Reproduction.** Applied to the default accents, the recipe reproduces today's `vol`, `swatch` and `sel` exactly: `build.py` compares the generated strings with the tokens character by character, and all six are equal (difference 0). The geometry is kept. The lightness and chroma stay today's, so each option keeps the theme's light-and-soft or dark-and-luminous structure, and only the hue turns to the accent. For example, Prism blue rotates every colour by 265 − 275 = −10°: its Volume deep pool becomes `#26459f`, and its swatch `#4375d8 → #d378ad → #e59464`.
+
+**Guards on generated colours.** sRGB gamut mapping lowers chroma where a hue cannot hold it. Then a brown colour is repaired: a dull one gets the chroma that takes it out of the dull region, and a dark one is lifted to 0.92 of its hue's cusp lightness. A cobalt colour on black is lifted to L 0.62. Every repair is listed in `values.md`. Examples:
+- Aurora orange: the lower-left pool and swatch stop 1 lift to `#e66700`; the yellow pool and stop 2 lift to `#dae446`.
+- Prism orange: the base gains chroma (`#d27459`), and swatch stop 2 lifts to `#c3df7b`.
+- Prism purple: swatch stop 3 lifts from mustard to `#dbb75d`.
+- Prism green: the top pool and base gain chroma.
+- Aurora blue: pool 1 and stop 1 lift out of cobalt.
+
+**Badges** are the generated swatch sampled at six even points in sRGB (the space browsers draw it in), as solid fills with one theme text colour for the row; a brown sample is left out. Prism orange keeps three badges: its swatch runs from orange to lime, and the sRGB mixes between them (`#c58947`, `#c4c26a`, `#a7d987`) are caramel, olive and dull sage. Every other option keeps all six. Interpolating the swatch in OKLCH would avoid those mixes but would change today's swatch, which R3 keeps.
+
+**`--mark`** is the accent mixed into the app surface at 20%. In Aurora orange that mix is a dark brown, so the proportion falls to 11%, where it carries too little chroma to read as a hue.
+
+**Volume text.** Each option's card is checked against today's card of the same theme under the text (10th-percentile contrast, tolerance 0.1). All pass:
+- Prism: 1.99 (teal) to 2.11 (orange), against today's 2.04.
+- Aurora: 3.18 (teal) to 3.46 (orange), against today's 3.25.
+
+## R4: the brown check
+
+Rule (data in `variants.json` `brown`). A colour with chroma ≥ 0.03 is brown in either of two cases:
+- **Dark.** Its hue is 45–125° (yellow-orange to yellow-green), it is not a pale tint (L < 0.80), and its L is below 0.92 × its hue's cusp lightness.
+- **Dull.** Its hue is 30–135°, it is a mid tone (L < 0.85), and its chroma is below 0.55 of the most sRGB holds at that lightness and hue.
+
+Calibration:
+- Brown: `#ba7536` (round 3's "shit-yellow", 0.83 of cusp), amber-700 `#b45309` (0.78), the mustard `#c9a64b` (0.86), the tan `#c17e67` (chroma 0.44 of maximum), the olive `#8ea743`.
+- Clean: Prism's apricot `#e0985a` (0.98), orange-500 `#fe6e00`, yellow-500 `#edb200` (0.95), lime-600 `#62a400` (full chroma).
+
+A red-orange darkened (orange-700 `#c2410c`, hue 38°) is rust, not brown, and passes; this is what lets Prism orange's link be `#b8532b`.
+
+The check applies to every emitted colour: accents, signal-ink, `--mark`, every Volume and swatch colour, and every badge. `build.py --check` fails if any offered value is brown.
+
+What R4 removed:
+- The amber and yellow options.
+- Three of Prism orange's six badges.
+- The mustard, olive and dark-ochre colours the rotation produced, which were repaired as listed above.
 
 ## How the choice is exposed (adoption)
 
-1. **Data.** Prism and Aurora in `core/tokens/themes.json` gain `accents`: `{"default":"volume","options":[{"id":"volume","from":"vol"},{"id":"mint","source":"c4"}]}` with per-theme names, and `badges`: the swatch sampled at six points. Values are not written by hand: `core/build.py` derives them from the theme's own `vol`, `c4` and `swatch` with the rules above, whose numbers (thresholds, card size, brown band, hue band, collision band) move from `variants.json` into a versioned core data file with a schema.
-2. **Derived tokens.** Per option a rule after the theme rules, for example `[data-scheme=prism][data-accent=mint]{--signal:#259672;--on-signal:#14151a;--signal-ink:#00815f;--mark:#d3eae3}`; the theme's own tokens equal its default option. Badge colours become tokens of the two themes (for example `--badge-1` … `--badge-6` with their text colours).
-3. **Selection.** `data-accent="<id>"` on `<html>` next to `data-scheme`; an unknown id or a theme without `accents` keeps the theme's default; the handbook stores the id under `localStorage` key `accent`, accepts `#accent=<id>`, passes it to the phone frame, and shows the options as dots after the theme dots only on Prism and Aurora, with one sliding indicator (UI rule 19).
-4. **signal-ink** becomes a token of every theme (equal to `signal` in the four themes without accents), and the line declarations listed under "Current state" read it.
+1. **Data.** Prism and Aurora in `core/tokens/themes.json` gain `accents`: the default id, the option list (`id`, shadcn family, names), and the recipe. The style band, thresholds, brown, cobalt, collision and distinctness rules and the shadcn reference move into a versioned core data file with a schema; no hex value of an option is written by hand.
+2. **Derived tokens.** `core/build.py` writes, per theme and option, `[data-scheme=prism][data-accent=blue]{--signal:…;--on-signal:…;--signal-ink:…;--mark:…;--sel:…;--vol:…;--swatch:…}` and the badge colours, and fails when an offered value misses a check or when the default does not reproduce today's tokens.
+3. **Selection.** `data-accent="<id>"` on `<html>` next to `data-scheme`. An unknown id or a theme without `accents` keeps the default. The handbook stores the id under `localStorage` key `accent`, accepts `#accent=<id>`, passes it to the phone frame, and shows the options as dots after the theme dots, only on Prism and Aurora, with one sliding indicator (UI rule 19).
+4. **signal-ink** becomes a token of every theme (equal to `signal` where there are no accents), and the line declarations (focus outline, active input line, drop and kanban targets, notes focus) read it.
 
 ## Acceptance criteria for the adoption step
 
-1. `core/tokens/themes.json`: Prism and Aurora carry `accents` and `badges` naming their own colours, not hex values; the other four themes gain only `signal-ink`, equal to their `signal`.
-2. `core/build.py` derives the default from the Volume card and the other options and badges as above, writes them into `core/dist/tokens.css` and the option names into `core/dist/dictionary.json`, and fails when an offered value misses any check 1–8. `python3 core/build.py --check` passes, and the derived values equal the tables above.
-3. With `data-accent` absent, unknown, or set on Pure, Neon, Paper or Ember, the computed `--signal` equals that theme's default (browser-checked).
-4. The handbook picker shows the option dots only on Prism and Aurora, keeps the option across a Prism–Aurora switch, restores it from `localStorage` and `#accent=`, and passes it to the phone frame.
-5. `core/rules/UI-RULES.md` rules 1, 2 and 15 and `core/rules/TERMS.md` (Signal; new terms Accent and Badge) state the Volume-derived accent and the swatch badges; the handbook has working samples. Surfaces stay neutral.
-6. The line declarations read `--signal-ink`; a keyboard focus ring on Aurora shows `#8668ff`.
-7. The badge component is decided with whatever badge decision is then in the repository; its fills and text colours are the derived badge tokens.
-8. An input in error shows its message text, so no state is shown by colour alone.
-9. The React template renders the same picker and badges through core; `npm run build` passes and `npm run parity` shows no new differences, with both options checked in both themes.
-10. `core/VERSION` is raised; `core/proposals/0020-accents/` and `templates/html/proposals/theme-accents.html` are deleted in the same change.
+1. `core/tokens/themes.json`: Prism and Aurora carry `accents` with the recipe; the other four themes gain only `signal-ink`.
+2. `core/build.py` derives every option's tokens, gradients and badges as above; `--check` passes, the default reproduces today's `vol`, `swatch` and `sel` exactly, and the derived values equal the tables in `core/proposals/0020-accents/values.md` at adoption time.
+3. With `data-accent` absent, unknown, or set on Pure, Neon, Paper or Ember, the computed tokens equal that theme's defaults (browser-checked).
+4. The handbook picker shows the dots only on Prism and Aurora, keeps the option across a Prism–Aurora switch, restores it from `localStorage` and `#accent=`, and passes it to the phone frame; choosing an option changes the Volume card, swatch and badges.
+5. `core/rules/UI-RULES.md` rules 1, 2 and 15 and `core/rules/TERMS.md` (Signal; new terms Accent and Badge) state the selectable accent, that it drives the theme's gradients, and that categories and statuses stay fixed. Surfaces stay neutral.
+6. The badge component is decided with whatever badge decision is then in the repository.
+7. An input in error shows its message text.
+8. The React template renders the same picker through core; `npm run build` passes and `npm run parity` shows no new differences, with the default and two other options checked in both themes.
+9. `core/VERSION` is raised; `core/proposals/0020-accents/` and `templates/html/proposals/theme-accents.html` are deleted in the same change.
+
+The Prism Volume text contrast recorded under "Current state" is a separate open defect; fixing it changes today's look and needs its own decision.
 
 ## Evidence
 
-- Comparison page: `templates/html/proposals/theme-accents.html`, served from the repository root, for example `python3 -m http.server 8793 --bind 127.0.0.1` and `http://127.0.0.1:8793/templates/html/proposals/theme-accents.html`. It lists the candidates not offered and why, then shows Prism and Aurora side by side, each with: the Volume card; the accent with the card's fade and the point taken; the swatch strip with the six sample points and the badge row; and the components that read the accent. A picker switches between the two options. The last section shows production directly above the proposal's default.
-- Round-4 values: `core/proposals/0020-accents/values.md` and `values.json`, generated by `build.py` from `variants.json` and `core/tokens/themes.json`.
-- Round-4 screenshots, 2026-11-13, Playwright Chromium 156.0.8078.4 (`chromium-1248`, decision 0018), 1440×1080, in `/tmp/theme-accent-proposals-4/` (not kept in git): `section-intro.png`, `section-accent.png` (the full section at the default), `accent-volume.png` and `accent-mint.png` (one per option), `closeup-prism-volume.png` and `closeup-aurora-volume.png` (Volume card, accent components and badge row per theme), `section-compare.png`. The page logged no console errors and has no horizontal overflow at 390 wide.
-- Earlier rounds: `/tmp/theme-accent-proposals/`, `/tmp/theme-accent-proposals-2/`, `/tmp/theme-accent-proposals-3/`; their full analysis is in this file at commits `734a881`, `0a916fa` and `a4e5573`.
+- Comparison page `templates/html/proposals/theme-accents.html`, served from the repository root (`python3 -m http.server 8793 --bind 127.0.0.1`, then `/templates/html/proposals/theme-accents.html`). It shows:
+  - the options not offered, with the reason for each;
+  - an overview grid (production and every option, in both themes, each with a small Volume card, the swatch and the primary controls);
+  - one picker for both theme panels, each panel holding the Volume card, the accent with its derivation and repairs, the swatch strip with its six sample points, the badges and the components.
+- Values: `core/proposals/0020-accents/values.md` and `values.json`, generated by `build.py` from `variants.json`, `reference.json` and `core/tokens/themes.json`.
+- Screenshots in `/tmp/theme-accent-proposals-5/` (not kept in git), taken 2026-11-13 with Playwright Chromium 156.0.8078.4 (`chromium-1248`, decision 0018) at 1440×1080:
+  - `overview.png`;
+  - `section-accent-original.png` (the full section at the default);
+  - `section-accent-blue.png`, `-purple.png`, `-orange.png`, `-green.png` and `-teal.png`;
+  - `section-intro.png`.
+  
+  The page logged no console errors and has no horizontal overflow at 390 wide.
+- Earlier rounds: `/tmp/theme-accent-proposals/` to `/tmp/theme-accent-proposals-4/`, and this file at commits `734a881`, `0a916fa`, `a4e5573` and `9a0225e`.

@@ -1,6 +1,7 @@
-/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), round 4: styles the comparison page needs
+/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), round 5: styles the comparison page needs
    beyond core/styles. Not read by any build or product. Adoption moves the parts that survive into core/styles and
-   deletes this file. Colour values come from accents.css, which build.py generates from the themes' own colours. */
+   deletes this file. Colour values come from accents.css, which build.py generates (round 5: per accent, the accent
+   tokens, the Volume card, the swatch and the badges). */
 
 /* A theme frame: one theme's ground, neutral as in production (no wash since round 2). */
 .p-frame{background:var(--ground);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
@@ -24,13 +25,7 @@
 .p-bar{height:6px;border-radius:9px;background:var(--sunk);overflow:hidden}
 .p-bar i{display:block;height:100%;width:64%;background:var(--signal);border-radius:9px}
 
-/* R1: the fade on the Volume card the default accent is taken from, with the point taken marked.
-   It stays in place (hidden, not removed) for an accent that does not come from the card, so the layout holds. */
-.p-path{position:relative;height:14px;border-radius:9px;background:var(--p-path);margin-inline:6px}
-[data-accent]:not([data-accent=volume]) .p-path,.p-frame:not([data-accent]) .p-path{visibility:hidden}
-.p-path .p-mk{background:var(--signal)}
-
-/* R2: the swatch gradient as a strip, its sample points marked in the sampled colour, and the badge row.
+/* The accent's swatch as a strip, its sample points marked in the sampled colour, and the badge row.
    Badges keep core .tag geometry and type (base.css); only their colours are the proposal's. */
 .p-strip{position:relative;height:22px;border-radius:var(--r-ctl);background:var(--p-strip);margin-inline:8px}
 .p-mk{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bs);box-shadow:0 0 0 2px var(--card),var(--e1);transform:translate(-50%,-50%)}
@@ -51,3 +46,15 @@
 .p-chip.on{box-shadow:var(--e3)}
 .p-from{min-height:3.2em}
 .p-list{margin:0;padding-left:1.2em;display:grid;gap:calc(3px*var(--y))}
+
+/* Overview: every option in both themes, a small Volume card, the swatch and the primary controls. */
+.p-ov{display:grid;grid-template-columns:minmax(90px,.5fr) 1fr 1fr;gap:8px;align-items:stretch}
+.p-ov-h{font-size:11.5px;color:var(--ink2);align-self:end}
+.p-ov-name{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12.5px;cursor:pointer}
+.p-ov-name small{color:var(--ink2);font-size:11px}
+.p-ov-cell{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;padding:8px;cursor:pointer}
+.p-ov-cell .vol{height:64px;padding:8px 10px;border-radius:var(--r-card)}
+.p-ov-cell .vol .big{font-size:16px}
+.p-ov-cell .p-strip{height:10px;margin:0}
+.p-ov-cell .row{gap:6px;flex-wrap:nowrap}
+@media (max-width:720px){.p-ov{grid-template-columns:1fr}.p-ov-h{display:none}.p-ov-cell{grid-template-columns:96px 1fr}}
