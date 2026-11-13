@@ -1,60 +1,56 @@
-/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), round 6: styles the comparison page needs
-   beyond core/styles. Not read by any build or product. Adoption moves the parts that survive into core/styles and
-   deletes this file. Colour values come from accents.css, which build.py generates (since round 5: per accent, the accent
-   tokens, the Volume card, the swatch and the badges). */
+/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md), final design: the styles its presentation
+   page needs beyond core/styles. Not read by any build or product. Colour values come from final.css, which build.py
+   generates. Adoption moves the gradient tag style and the signal-ink line declarations into core/styles and deletes
+   this file. */
 
-/* A theme frame: one theme's ground, neutral as in production (no wash since round 2). */
-.p-frame{background:var(--ground);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
+/* A theme panel on the theme's own ground. */
+.p-frame{background:var(--ground);color:var(--ink);border-radius:var(--r-panel);padding:calc(16px*var(--y)) 16px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y));min-width:0}
 .p-frame>.between .label{color:var(--ink2)}
-.p-wide{grid-column:1/-1}
-.p-frames{margin-top:calc(10px*var(--y))}
+.p-vol{min-height:calc(150px*var(--y));display:flex;flex-direction:column;justify-content:space-between}
+/* The accent card beside the Volume card spreads its rows over the card's height. */
+.p-acc{display:flex;flex-direction:column}
+.p-acc>.grid{flex:1;align-content:space-between}
 
-/* Lines drawn in the accent use signal-ink, the accent shade that reads on the theme's surfaces.
-   This is the core change the adoption step makes; inside a frame it shows what that change does. */
+/* Lines drawn in the accent use signal-ink, the accent shade that reads on the theme's surfaces (adoption: core).
+   Where a theme has no signal-ink, the accent itself is used, as today. */
 [data-variant] :focus-visible:focus-visible{outline-color:var(--signal-ink,var(--signal))}
 [data-variant] .input:focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink,var(--signal))}
-/* Static stand-ins for keyboard focus and an active input, so a screenshot shows them without a key press. */
+/* Static stand-ins for keyboard focus and an active input, so a still image shows them without a key press. */
 .p-ring{outline:2px solid var(--signal-ink,var(--signal));outline-offset:2px}
 .p-focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink,var(--signal))}
-
-/* A text link: the accent as text. Core has no link component yet; adoption adds one. */
+/* A text link. Core has no link component yet; adoption adds one. */
 .p-link{color:var(--signal-ink,var(--signal));font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
 
-/* Highlight surfaces: being read (--mark) and progress (--signal). */
+/* The reading line (--mark) and progress (--signal). */
 .p-mark{background:var(--mark);border-radius:var(--r-ctl);padding:calc(4px*var(--y)) 8px;margin-inline:-8px}
 .p-bar{height:6px;border-radius:9px;background:var(--sunk);overflow:hidden}
 .p-bar i{display:block;height:100%;width:64%;background:var(--signal);border-radius:9px}
 
-/* The accent's swatch as a strip, its sample points marked in the sampled colour, and the badge row.
-   Badges keep core .tag geometry and type (base.css); only their colours are the proposal's. */
-.p-strip{position:relative;height:22px;border-radius:var(--r-ctl);background:var(--p-strip);margin-inline:8px}
-.p-mk{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bs);box-shadow:0 0 0 2px var(--card),var(--e1);transform:translate(-50%,-50%)}
-.p-badges{gap:6px}
-.tag.p-badge{background:var(--b);color:var(--bt)}
+/* Gradient tags: core .tag geometry and type, filled with the swatch samples g1-g6 and lettered in on-g.
+   A theme without g tokens shows plain tags. The thin line above the row is the swatch they come from. */
+.p-gtags{gap:6px}
+/* In a panel each tag sits under its own sample point of the swatch line: the first at the start, the last at the end. */
+.p-spread{justify-content:space-between}
+.tag.p-g1{background:var(--g1,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.p-g2{background:var(--g2,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.p-g3{background:var(--g3,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.p-g4{background:var(--g4,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.p-g5{background:var(--g5,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.p-g6{background:var(--g6,var(--sel));color:var(--on-g,var(--ink2))}
+.p-line{height:4px;border-radius:2px}
 
-/* Accent picker: one selector with one sliding indicator (UI rule 19). */
-.p-pick{flex-wrap:wrap}
-.p-pick button{display:inline-flex;align-items:center;gap:6px}
-.p-dot{width:11px;height:11px;border-radius:50%;display:flex;overflow:hidden;flex:none;box-shadow:var(--e1)}
-.p-dot i{flex:1;background:var(--signal)}
+/* Today against final: four small panels. */
+.p-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.p-mini{padding:calc(12px*var(--y)) 12px;gap:calc(9px*var(--y))}
+.p-mini .row{gap:6px}
+@media (max-width:1100px){.p-cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.p-cmp{grid-template-columns:minmax(0,1fr)}}
 
-/* Value chips: the accent, its text colour and the measured contrast. */
-.p-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
-.p-chip{border-radius:var(--r-ctl);padding:calc(6px*var(--y)) 8px;background:var(--signal);color:var(--on-signal);font-size:11.5px;line-height:1.35;cursor:pointer}
-.p-chip b{display:block;font-size:12.5px}
-.p-chip .mono{font-size:10.5px;opacity:.85}
-.p-chip.on{box-shadow:var(--e3)}
-.p-from{min-height:3.2em}
-.p-list{margin:0;padding-left:1.2em;display:grid;gap:calc(3px*var(--y))}
-
-/* Overview: every option in both themes, a small Volume card, the swatch and the primary controls. */
-.p-ov{display:grid;grid-template-columns:minmax(90px,.5fr) 1fr 1fr;gap:8px;align-items:stretch}
-.p-ov-h{font-size:11.5px;color:var(--ink2);align-self:end}
-.p-ov-name{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:12.5px;cursor:pointer}
-.p-ov-name small{color:var(--ink2);font-size:11px}
-.p-ov-cell{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;padding:8px;cursor:pointer}
-.p-ov-cell .vol{height:64px;padding:8px 10px;border-radius:var(--r-card)}
-.p-ov-cell .vol .big{font-size:16px}
-.p-ov-cell .p-strip{height:10px;margin:0}
-.p-ov-cell .row{gap:6px;flex-wrap:nowrap}
-@media (max-width:720px){.p-ov{grid-template-columns:1fr}.p-ov-h{display:none}.p-ov-cell{grid-template-columns:96px 1fr}}
+/* Values: a compact table at the bottom. */
+.p-values summary{cursor:pointer;font-weight:600;font-size:12.5px}
+.p-scroll{overflow-x:auto;margin-top:calc(8px*var(--y))}
+.p-table{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.4}
+.p-table th{font-weight:600;color:var(--ink2);text-align:left}
+.p-table th,.p-table td{padding:calc(5px*var(--y)) 10px calc(5px*var(--y)) 0;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.p-sw{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:6px;box-shadow:var(--e1)}
+.p-note{margin-top:calc(8px*var(--y))}
