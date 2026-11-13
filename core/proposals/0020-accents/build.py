@@ -185,9 +185,27 @@ def worst(colour, theme, names):
 def theme_values(tid):
     theme, th, sf = THEMES[tid], SPEC["thresholds"], SPEC["surfaces"]
     acc, tok = SPEC["accent"][tid], THEMES[tid]["tokens"]
-    signal, on, link = acc["signal"], acc["on-signal"], acc["signal-ink"]
+    on, derivation = acc["on-signal"], None
+    if "derive" in acc:
+        # The accent derived from a reference colour: its hue turned by dh, then the smallest OKLCH lightness change
+        # that carries on-signal and fills against every fill surface; chroma stays unless sRGB cannot hold it.
+        d = acc["derive"]
+        L, C, h = oklch(d["from"])
+        turned = from_oklch(L, C, h + d["dh"])
+        ok = lambda x: contrast(x, on) >= th["on"] and worst(x, theme, sf["fill"])[0] >= th["fill"] and muddy_kind(tid, x) is None
+        # Searched on the exact OKLCH values, so the reference chroma is not lost to an intermediate 8-bit rounding.
+        step, n = SPEC["tags"]["step"], int(round(SPEC["tags"]["maxShift"] / SPEC["tags"]["step"]))
+        signal, dl = next(((from_oklch(L + k, C, h + d["dh"]), round(k, 3)) for i in range(n + 1)
+                           for k in ((0.0,) if i == 0 else (-i * step, i * step)) if ok(from_oklch(L + k, C, h + d["dh"]))), (None, None))
+        if signal is None:
+            raise SystemExit("no lightness change of %s on %s carries %s" % (turned, tid, on))
+        derivation = {"previous": d.get("previous"), "from": d["from"], "fromLch": [round(L, 4), round(C, 4), round(h, 2)], "dh": d["dh"], "turned": turned,
+                      "lightness": dl, "signalLch": [round(v, 4) for v in oklch(signal)[:2]] + [round(oklch(signal)[2], 2)]}
+    else:
+        signal = acc["signal"]
     mark = mix(signal, tok["app"], SPEC["mark"]["mix"])
     readable, shift = nearest(signal, lambda x: worst(x, theme, sf["text"])[0] >= th["link"] and muddy_kind(tid, x) is None)
+    link = acc.get("signal-ink", readable)
     text = tok[SPEC["tags"]["text"][tid]]
     tags = []
     for i, label in enumerate(SPEC["tags"]["labels"]["zh"]):
@@ -213,6 +231,7 @@ def theme_values(tid):
     return {
         "tokens": dict({"signal": signal, "on-signal": on, "signal-ink": link, "mark": mark, "sel": tok["sel"]}, **grads, **{"on-g": text}),
         "lch": {"signal": lch(signal), "signal-ink": lch(link), "mark": lch(mark)},
+        "derivation": derivation,
         "today": {k: tok[k] for k in ("signal", "on-signal", "mark", "sel")},
         "swatch": theme["swatch"],
         "tagText": SPEC["tags"]["text"][tid],

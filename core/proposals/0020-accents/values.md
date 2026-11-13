@@ -5,13 +5,13 @@ Thresholds (WCAG 2): text on the accent 4.5; accent fill against ground, app, ca
 
 | Token | Prism | contrast | Aurora | contrast | today (Prism / Aurora) |
 | --- | --- | --- | --- | --- | --- |
-| `signal` | `#6572b9` | fill 3.68 on sunk | `#7a4dff` | fill 3.27 on raise | `#14151a` / `#f3f3f5` |
+| `signal` | `#4d71d7` | fill 3.68 on sunk | `#7a4dff` | fill 3.27 on raise | `#14151a` / `#f3f3f5` |
 | `on-signal` | `#fff` | 4.51 on signal | `#fff` | 4.85 on signal | `#fff` / `#0b0b0d` |
-| `signal-ink` | `#606cb3` | 4.53 on card | `#8668ff` | 4.54 on card | none |
-| `mark` | `#e0e3f1` | ink 14.26 | `#261d43` | ink 14.15 | `#d9dff8` / `#2a2442` |
+| `signal-ink` | `#486bd1` | 4.52 on card | `#8668ff` | 4.54 on card | none |
+| `mark` | `#dbe3f7` | ink 14.19 | `#261d43` | ink 14.15 | `#d9dff8` / `#2a2442` |
 | `sel` | `#e6e9f1` | ink 15.01 | `#2a2a31` | ink 12.86 | `#e6e9f1` / `#2a2a31` |
 
-The accent itself as text reads 4.17 on Prism's card and 3.62 on Aurora's card, below 4.5, so links, focus outlines and active input lines use `signal-ink`. The smallest lightness change of the accent that reads is `#606cb3` (-0.019) on Prism and `#8668ff` (+0.048) on Aurora.
+The accent itself as text reads 4.17 on Prism's card and 3.62 on Aurora's card, below 4.5, so links, focus outlines and active input lines use `signal-ink`. The smallest lightness change of the accent that reads is `#486bd1` (-0.018) on Prism and `#8668ff` (+0.048) on Aurora.
 
 ### Gradient tags
 

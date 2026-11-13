@@ -10,10 +10,10 @@
  "themes": {
   "prism": {
    "tokens": {
-    "signal": "#6572b9",
+    "signal": "#4d71d7",
     "on-signal": "#fff",
-    "signal-ink": "#606cb3",
-    "mark": "#e0e3f1",
+    "signal-ink": "#486bd1",
+    "mark": "#dbe3f7",
     "sel": "#e6e9f1",
     "g1": "#6276e0",
     "g2": "#8d72c1",
@@ -25,19 +25,36 @@
    },
    "lch": {
     "signal": [
-     0.573,
-     0.11,
-     275
+     0.575,
+     0.161,
+     267
     ],
     "signal-ink": [
-     0.554,
-     0.111,
-     275
+     0.556,
+     0.162,
+     267
     ],
     "mark": [
-     0.918,
-     0.019,
-     276
+     0.916,
+     0.029,
+     268
+    ]
+   },
+   "derivation": {
+    "previous": "#6572b9",
+    "from": "#6276e0",
+    "fromLch": [
+     0.6025,
+     0.1613,
+     272.63
+    ],
+    "dh": -6,
+    "turned": "#557ae0",
+    "lightness": -0.027,
+    "signalLch": [
+     0.5746,
+     0.1615,
+     266.7
     ]
    },
    "today": {
@@ -153,14 +170,14 @@
      "sunk"
     ],
     "link": [
-     4.53,
+     4.52,
      "card"
     ],
     "signalAsText": [
      4.17,
      "card"
     ],
-    "mark": 14.26,
+    "mark": 14.19,
     "sel": 15.01
    },
    "pass": {
@@ -171,8 +188,8 @@
     "tags": true
    },
    "readableShade": {
-    "value": "#606cb3",
-    "shift": -0.019,
+    "value": "#486bd1",
+    "shift": -0.018,
     "equalsSignalInk": true
    },
    "muddy": {}
@@ -209,6 +226,7 @@
      292
     ]
    },
+   "derivation": null,
    "today": {
     "signal": "#f3f3f5",
     "on-signal": "#0b0b0d",

@@ -19,8 +19,9 @@
 <main id="page">
 <section class="wrap sec" id="final">
 <div class="sec-h"><div><div class="k">PROPOSAL 0020 · FINAL</div><h2>彩光 / 极光 主题色</h2></div>
-<p>彩光用 Volume 卡上的蓝，极光用 Volume 卡上的紫。Volume 卡和色卡保持原样，标签取色卡上的六个渐变色。</p></div>
+<p>彩光用和 Volume 卡同一族、更饱和一点的蓝，极光用 Volume 卡上的紫。Volume 卡和色卡保持原样，标签取色卡上的六个渐变色。</p></div>
 <div class="bento" id="panels"></div>
+<div class="card p-steps" id="prism-step" data-scheme="prism"></div>
 </section>
 <section class="wrap sec" id="compare">
 <div class="sec-h"><div><div class="k">TODAY · FINAL</div><h2>今天与定版</h2></div>
@@ -78,6 +79,14 @@ const panel = ([tid, name, mode]) => `
  </div>
 </div>`;
 document.getElementById('panels').innerHTML = THEMES.map(panel).join('');
+
+/* Prism's accent: the previous value, the 剧情 tag it takes its saturation from, and the final value. */
+const D = DATA.themes.prism.derivation;
+const step = (c, name, note) => `<div class="p-step"><span class="p-chipc" style="background:${c}">主操作</span><b class="sm">${name}</b><span class="xs mute"><span class="mono">${c}</span> · ${note}</span></div>`;
+document.getElementById('prism-step').innerHTML = `<div class="lab">彩光主题色的调整</div><div class="p-steprow">` +
+  step(D.previous, '上一版', '偏灰') + '<span class="p-arrow">→</span>' +
+  step(D.from, '剧情标签', '取它的饱和度') + '<span class="p-arrow">→</span>' +
+  step(DATA.themes.prism.tokens.signal, '定版', `色相偏蓝 ${Math.abs(D.dh)}°，明度 ${D.lightness}，白字 ${DATA.themes.prism.contrast.on.toFixed(2)}`) + '</div>';
 
 /* Today against final, once, small: the same few controls under today's accent and the final one. */
 const mini = ([tid, name], final) => `

@@ -39,6 +39,13 @@
 .tag.p-g6{background:var(--g6,var(--sel));color:var(--on-g,var(--ink2))}
 .p-line{height:4px;border-radius:2px}
 
+/* Prism's accent step: three fills side by side with white text, as on the primary button. */
+.p-steps{margin-top:calc(10px*var(--y))}
+.p-steprow{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.p-step{display:grid;gap:calc(4px*var(--y));justify-items:start}
+.p-chipc{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:var(--r-ctl);color:var(--on-signal);font-weight:600;font-size:12.5px}
+.p-arrow{align-self:center;margin-top:-28px;color:var(--ink3)}
+
 /* Today against final: four small panels. */
 .p-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .p-mini{padding:calc(12px*var(--y)) 12px;gap:calc(9px*var(--y))}
