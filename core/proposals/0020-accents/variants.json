@@ -1,0 +1,94 @@
+{
+ "decision": "docs/decisions/0020-prism-aurora-accent-colours.md",
+ "status": "Proposal only, status open. No core build, template build or product reads this folder; only templates/html/proposals/theme-accents.html does. Adoption copies the chosen variant into core/tokens/themes.json and deletes this folder.",
+ "themes": ["prism", "aurora"],
+ "accentTokens": ["signal", "on-signal", "signal-ink", "mark"],
+ "surfaces": {
+  "fill": ["ground", "app", "card", "sunk", "raise"],
+  "text": ["app", "card"]
+ },
+ "thresholds": {
+  "on": 4.5,
+  "fill": 3.0,
+  "ink": 4.5,
+  "mark": 7.0
+ },
+ "cobalt": {
+  "themes": ["aurora"],
+  "hue": [245, 275],
+  "maxL": 0.62,
+  "note": "Operationalises UI rule 1 (never pair black with cobalt) for this proposal: on the black theme, no accent in the blue hue band may be darker than OKLCH lightness 0.62."
+ },
+ "collide": {
+  "token": "bad",
+  "maxHueDistance": 30,
+  "minChroma": 0.08,
+  "note": "Flags an accent whose OKLCH hue lies within 30 degrees of the theme's bad (error) colour: an input's accent focus line and its error line then differ by little more than lightness."
+ },
+ "variants": [
+  {
+   "id": "spectrum",
+   "name": {"zh": "光谱", "en": "Spectrum"},
+   "character": {"zh": "整圈光谱，八个色相同一明度：哪一个都一样重，一个主题只用一种字色。", "en": "The whole spectrum, eight hues at one lightness: every choice weighs the same, and each theme uses one text colour."},
+   "method": "equal-lightness",
+   "default": "violet",
+   "params": {
+    "prism": {"L": 0.54, "cmax": 0.26, "on": "#ffffff", "mark": 0.18, "wash": "none"},
+    "aurora": {"L": 0.70, "cmax": 0.26, "on": "#0b0b0d", "mark": 0.24, "wash": "none"}
+   },
+   "accents": [
+    {"id": "red", "hue": 27, "name": {"zh": "红", "en": "Red"}},
+    {"id": "orange", "hue": 52, "name": {"zh": "橙", "en": "Orange"}},
+    {"id": "amber", "hue": 78, "name": {"zh": "琥珀", "en": "Amber"}},
+    {"id": "green", "hue": 150, "name": {"zh": "绿", "en": "Green"}},
+    {"id": "teal", "hue": 195, "name": {"zh": "青", "en": "Teal"}},
+    {"id": "blue", "hue": 255, "name": {"zh": "蓝", "en": "Blue"}},
+    {"id": "violet", "hue": 293, "name": {"zh": "紫", "en": "Violet"}},
+    {"id": "magenta", "hue": 335, "name": {"zh": "品红", "en": "Magenta"}}
+   ]
+  },
+  {
+   "id": "electric",
+   "name": {"zh": "电光", "en": "Electric"},
+   "character": {"zh": "每个色相取屏幕能显示的最高饱和度，亮暗两套用同一管霓虹；字色随颜色换黑白。", "en": "Each hue at the highest saturation a screen can show, the same neon tube in light and dark; text switches between black and white per colour."},
+   "method": "peak-chroma",
+   "default": "violet",
+   "params": {
+    "prism": {"on": ["#ffffff", "#0b0b0d"], "mark": 0.18, "wash": "none"},
+    "aurora": {"on": ["#ffffff", "#0b0b0d"], "mark": 0.24, "wash": "none"}
+   },
+   "accents": [
+    {"id": "red", "hue": 22, "name": {"zh": "红", "en": "Red"}},
+    {"id": "orange", "hue": 45, "name": {"zh": "橙", "en": "Orange"}},
+    {"id": "yellow", "hue": 95, "name": {"zh": "黄", "en": "Yellow"}},
+    {"id": "green", "hue": 150, "name": {"zh": "绿", "en": "Green"}},
+    {"id": "cyan", "hue": 210, "name": {"zh": "青", "en": "Cyan"}},
+    {"id": "azure", "hue": 240, "name": {"zh": "天蓝", "en": "Azure"}},
+    {"id": "violet", "hue": 292, "name": {"zh": "紫", "en": "Violet"}},
+    {"id": "magenta", "hue": 335, "name": {"zh": "品红", "en": "Magenta"}}
+   ]
+  },
+  {
+   "id": "iridescent",
+   "name": {"zh": "虹彩", "en": "Iridescent"},
+   "character": {"zh": "只取两套主题色板里已有的色相（蓝紫、粉、杏、青绿、天青），亮主题像宝石、暗主题像发光；页面底色加一层很淡的三色微光。", "en": "Only the hues the two themes already show (iris-violet, pink, apricot, mint, sky); jewel-like in light, glowing in dark; the page ground gains a faint three-colour wash."},
+   "method": "equal-luminance",
+   "default": "violet",
+   "params": {
+    "prism": {"Y": 0.16, "cmax": 0.30, "on": "#ffffff", "mark": 0.18,
+     "wash": "radial-gradient(55% 45% at 0 0,rgba(91,111,216,.16),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(217,119,159,.14),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(224,152,90,.12),transparent 72%)"},
+    "aurora": {"Y": 0.34, "cmax": 0.30, "on": "#0b0b0d", "mark": 0.24,
+     "wash": "radial-gradient(55% 45% at 0 0,rgba(122,77,255,.20),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(255,122,184,.13),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(90,200,255,.12),transparent 72%)"}
+   },
+   "accents": [
+    {"id": "mint", "hue": 166, "name": {"zh": "薄荷", "en": "Mint"}},
+    {"id": "sky", "hue": 233, "name": {"zh": "天青", "en": "Sky"}},
+    {"id": "iris", "hue": 272, "name": {"zh": "鸢尾", "en": "Iris"}},
+    {"id": "violet", "hue": 290, "name": {"zh": "紫", "en": "Violet"}},
+    {"id": "orchid", "hue": 322, "name": {"zh": "兰紫", "en": "Orchid"}},
+    {"id": "rose", "hue": 354, "name": {"zh": "玫红", "en": "Rose"}},
+    {"id": "apricot", "hue": 58, "name": {"zh": "杏", "en": "Apricot"}}
+   ]
+  }
+ ]
+}

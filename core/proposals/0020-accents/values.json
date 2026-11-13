@@ -1,0 +1,1485 @@
+[
+ {
+  "id": "spectrum",
+  "name": {
+   "zh": "光谱",
+   "en": "Spectrum"
+  },
+  "character": {
+   "zh": "整圈光谱，八个色相同一明度：哪一个都一样重，一个主题只用一种字色。",
+   "en": "The whole spectrum, eight hues at one lightness: every choice weighs the same, and each theme uses one text colour."
+  },
+  "method": "equal-lightness",
+  "default": "violet",
+  "wash": {
+   "prism": "none",
+   "aurora": "none"
+  },
+  "accents": [
+   {
+    "id": "red",
+    "name": {
+     "zh": "红",
+     "en": "Red"
+    },
+    "hue": 27,
+    "prism": {
+     "tokens": {
+      "signal": "#d00016",
+      "on-signal": "#ffffff",
+      "signal-ink": "#d00016",
+      "mark": "#f7d1d5"
+     },
+     "oklch": [
+      0.539,
+      0.22,
+      27.0
+     ],
+     "contrast": {
+      "on": 5.69,
+      "fill": 4.64,
+      "ink": 5.26,
+      "mark": 13.05
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ff645a",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ff645a",
+      "mark": "#4a2525"
+     },
+     "oklch": [
+      0.7,
+      0.191,
+      26.8
+     ],
+     "contrast": {
+      "on": 6.76,
+      "fill": 5.45,
+      "ink": 6.03,
+      "mark": 11.97
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "orange",
+    "name": {
+     "zh": "橙",
+     "en": "Orange"
+    },
+    "hue": 52,
+    "prism": {
+     "tokens": {
+      "signal": "#ab5200",
+      "on-signal": "#ffffff",
+      "signal-ink": "#ab5200",
+      "mark": "#f0e0d1"
+     },
+     "oklch": [
+      0.54,
+      0.139,
+      52.0
+     ],
+     "contrast": {
+      "on": 5.33,
+      "fill": 4.35,
+      "ink": 4.93,
+      "mark": 14.14
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#f27700",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#f27700",
+      "mark": "#47290f"
+     },
+     "oklch": [
+      0.7,
+      0.18,
+      52.1
+     ],
+     "contrast": {
+      "on": 6.94,
+      "fill": 5.59,
+      "ink": 6.19,
+      "mark": 11.9
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "amber",
+    "name": {
+     "zh": "琥珀",
+     "en": "Amber"
+    },
+    "hue": 78,
+    "prism": {
+     "tokens": {
+      "signal": "#926500",
+      "on-signal": "#ffffff",
+      "signal-ink": "#926500",
+      "mark": "#ebe3d1"
+     },
+     "oklch": [
+      0.54,
+      0.113,
+      78.1
+     ],
+     "contrast": {
+      "on": 5.14,
+      "fill": 4.2,
+      "ink": 4.76,
+      "mark": 14.27
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#cf9100",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#cf9100",
+      "mark": "#3f300f"
+     },
+     "oklch": [
+      0.7,
+      0.146,
+      78.2
+     ],
+     "contrast": {
+      "on": 7.21,
+      "fill": 5.81,
+      "ink": 6.43,
+      "mark": 11.55
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "green",
+    "name": {
+     "zh": "绿",
+     "en": "Green"
+    },
+    "hue": 150,
+    "prism": {
+     "tokens": {
+      "signal": "#00853c",
+      "on-signal": "#ffffff",
+      "signal-ink": "#00833b",
+      "mark": "#d1e9dc"
+     },
+     "oklch": [
+      0.539,
+      0.148,
+      150.2
+     ],
+     "contrast": {
+      "on": 4.75,
+      "fill": 3.88,
+      "ink": 4.51,
+      "mark": 14.24
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00be58",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00be58",
+      "mark": "#0d3b24"
+     },
+     "oklch": [
+      0.701,
+      0.193,
+      150.0
+     ],
+     "contrast": {
+      "on": 7.97,
+      "fill": 6.41,
+      "ink": 7.1,
+      "mark": 11.36
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "teal",
+    "name": {
+     "zh": "青",
+     "en": "Teal"
+    },
+    "hue": 195,
+    "prism": {
+     "tokens": {
+      "signal": "#007f7f",
+      "on-signal": "#ffffff",
+      "signal-ink": "#007d7d",
+      "mark": "#d1e8e8"
+     },
+     "oklch": [
+      0.54,
+      0.092,
+      194.8
+     ],
+     "contrast": {
+      "on": 4.84,
+      "fill": 3.95,
+      "ink": 4.59,
+      "mark": 14.25
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00b5b5",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00b5b5",
+      "mark": "#0d383b"
+     },
+     "oklch": [
+      0.7,
+      0.119,
+      194.8
+     ],
+     "contrast": {
+      "on": 7.75,
+      "fill": 6.24,
+      "ink": 6.91,
+      "mark": 11.51
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "blue",
+    "name": {
+     "zh": "蓝",
+     "en": "Blue"
+    },
+    "hue": 255,
+    "prism": {
+     "tokens": {
+      "signal": "#006cd2",
+      "on-signal": "#ffffff",
+      "signal-ink": "#006cd2",
+      "mark": "#d1e5f7"
+     },
+     "oklch": [
+      0.54,
+      0.178,
+      255.0
+     ],
+     "contrast": {
+      "on": 5.15,
+      "fill": 4.21,
+      "ink": 4.77,
+      "mark": 14.12
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#53a0ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#53a0ff",
+      "mark": "#21334c"
+     },
+     "oklch": [
+      0.7,
+      0.16,
+      255.0
+     ],
+     "contrast": {
+      "on": 7.34,
+      "fill": 5.91,
+      "ink": 6.54,
+      "mark": 11.54
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "violet",
+    "name": {
+     "zh": "紫",
+     "en": "Violet"
+    },
+    "hue": 293,
+    "prism": {
+     "tokens": {
+      "signal": "#7d32f3",
+      "on-signal": "#ffffff",
+      "signal-ink": "#7d32f3",
+      "mark": "#e8dafd"
+     },
+     "oklch": [
+      0.54,
+      0.26,
+      293.0
+     ],
+     "contrast": {
+      "on": 5.8,
+      "fill": 4.73,
+      "ink": 5.36,
+      "mark": 13.78
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#a486ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#a486ff",
+      "mark": "#342d4c"
+     },
+     "oklch": [
+      0.701,
+      0.173,
+      292.8
+     ],
+     "contrast": {
+      "on": 6.96,
+      "fill": 5.6,
+      "ink": 6.2,
+      "mark": 11.66
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "magenta",
+    "name": {
+     "zh": "品红",
+     "en": "Magenta"
+    },
+    "hue": 335,
+    "prism": {
+     "tokens": {
+      "signal": "#ba00a4",
+      "on-signal": "#ffffff",
+      "signal-ink": "#ba00a4",
+      "mark": "#f3d1ef"
+     },
+     "oklch": [
+      0.541,
+      0.24,
+      335.0
+     ],
+     "contrast": {
+      "on": 5.79,
+      "fill": 4.73,
+      "ink": 5.36,
+      "mark": 13.18
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#f846dc",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#f846dc",
+      "mark": "#481e44"
+     },
+     "oklch": [
+      0.7,
+      0.26,
+      335.2
+     ],
+     "contrast": {
+      "on": 6.46,
+      "fill": 5.2,
+      "ink": 5.76,
+      "mark": 12.27
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "electric",
+  "name": {
+   "zh": "电光",
+   "en": "Electric"
+  },
+  "character": {
+   "zh": "每个色相取屏幕能显示的最高饱和度，亮暗两套用同一管霓虹；字色随颜色换黑白。",
+   "en": "Each hue at the highest saturation a screen can show, the same neon tube in light and dark; text switches between black and white per colour."
+  },
+  "method": "peak-chroma",
+  "default": "violet",
+  "wash": {
+   "prism": "none",
+   "aurora": "none"
+  },
+  "accents": [
+   {
+    "id": "red",
+    "name": {
+     "zh": "红",
+     "en": "Red"
+    },
+    "hue": 22,
+    "prism": {
+     "tokens": {
+      "signal": "#ff003b",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#e20033",
+      "mark": "#ffd1dc"
+     },
+     "oklch": [
+      0.632,
+      0.254,
+      22.0
+     ],
+     "contrast": {
+      "on": 4.98,
+      "fill": 3.23,
+      "ink": 4.54,
+      "mark": 13.37
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ff003b",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ff163f",
+      "mark": "#4a0d1d"
+     },
+     "oklch": [
+      0.632,
+      0.254,
+      22.0
+     ],
+     "contrast": {
+      "on": 4.98,
+      "fill": 4.01,
+      "ink": 4.54,
+      "mark": 13.87
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "orange",
+    "name": {
+     "zh": "橙",
+     "en": "Orange"
+    },
+    "hue": 45,
+    "prism": {
+     "tokens": {
+      "signal": "#ff6a00",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#be4d00",
+      "mark": "#ffe4d1"
+     },
+     "oklch": [
+      0.701,
+      0.201,
+      44.8
+     ],
+     "contrast": {
+      "on": 6.85,
+      "fill": 2.34,
+      "ink": 4.57,
+      "mark": 14.99
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ff6a00",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ff6a00",
+      "mark": "#4a260f"
+     },
+     "oklch": [
+      0.701,
+      0.201,
+      44.8
+     ],
+     "contrast": {
+      "on": 6.85,
+      "fill": 5.52,
+      "ink": 6.1,
+      "mark": 12.03
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "yellow",
+    "name": {
+     "zh": "黄",
+     "en": "Yellow"
+    },
+    "hue": 95,
+    "prism": {
+     "tokens": {
+      "signal": "#ffd600",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#856e00",
+      "mark": "#fff8d1"
+     },
+     "oklch": [
+      0.885,
+      0.182,
+      94.9
+     ],
+     "contrast": {
+      "on": 13.92,
+      "fill": 1.15,
+      "ink": 4.6,
+      "mark": 17.01
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ffd600",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ffd600",
+      "mark": "#4a400f"
+     },
+     "oklch": [
+      0.885,
+      0.182,
+      94.9
+     ],
+     "contrast": {
+      "on": 13.92,
+      "fill": 11.21,
+      "ink": 12.41,
+      "mark": 9.33
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "green",
+    "name": {
+     "zh": "绿",
+     "en": "Green"
+    },
+    "hue": 150,
+    "prism": {
+     "tokens": {
+      "signal": "#00ff78",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00833a",
+      "mark": "#d1ffe7"
+     },
+     "oklch": [
+      0.874,
+      0.241,
+      150.0
+     ],
+     "contrast": {
+      "on": 14.58,
+      "fill": 1.1,
+      "ink": 4.51,
+      "mark": 16.64
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00ff78",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00ff78",
+      "mark": "#0d4a2c"
+     },
+     "oklch": [
+      0.874,
+      0.241,
+      150.0
+     ],
+     "contrast": {
+      "on": 14.58,
+      "fill": 11.74,
+      "ink": 13.0,
+      "mark": 9.32
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "cyan",
+    "name": {
+     "zh": "青",
+     "en": "Cyan"
+    },
+    "hue": 210,
+    "prism": {
+     "tokens": {
+      "signal": "#00e4ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#007c8b",
+      "mark": "#d1faff"
+     },
+     "oklch": [
+      0.842,
+      0.146,
+      209.9
+     ],
+     "contrast": {
+      "on": 12.68,
+      "fill": 1.27,
+      "ink": 4.57,
+      "mark": 16.35
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00e4ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00e4ff",
+      "mark": "#0d444c"
+     },
+     "oklch": [
+      0.842,
+      0.146,
+      209.9
+     ],
+     "contrast": {
+      "on": 12.68,
+      "fill": 10.21,
+      "ink": 11.3,
+      "mark": 9.73
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "azure",
+    "name": {
+     "zh": "天蓝",
+     "en": "Azure"
+    },
+    "hue": 240,
+    "prism": {
+     "tokens": {
+      "signal": "#00aeff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#0076b0",
+      "mark": "#d1f0ff"
+     },
+     "oklch": [
+      0.716,
+      0.165,
+      240.2
+     ],
+     "contrast": {
+      "on": 7.96,
+      "fill": 2.02,
+      "ink": 4.61,
+      "mark": 15.3
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00aeff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00aeff",
+      "mark": "#0d374c"
+     },
+     "oklch": [
+      0.716,
+      0.165,
+      240.2
+     ],
+     "contrast": {
+      "on": 7.96,
+      "fill": 6.41,
+      "ink": 7.09,
+      "mark": 11.36
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "violet",
+    "name": {
+     "zh": "紫",
+     "en": "Violet"
+    },
+    "hue": 292,
+    "prism": {
+     "tokens": {
+      "signal": "#7a00ff",
+      "on-signal": "#ffffff",
+      "signal-ink": "#7a00ff",
+      "mark": "#e7d1ff"
+     },
+     "oklch": [
+      0.524,
+      0.293,
+      292.0
+     ],
+     "contrast": {
+      "on": 6.42,
+      "fill": 5.24,
+      "ink": 5.94,
+      "mark": 12.99
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#7a00ff",
+      "on-signal": "#ffffff",
+      "signal-ink": "#9064ff",
+      "mark": "#2a0d4c"
+     },
+     "oklch": [
+      0.524,
+      0.293,
+      292.0
+     ],
+     "contrast": {
+      "on": 6.42,
+      "fill": 2.47,
+      "ink": 4.55,
+      "mark": 15.03
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "magenta",
+    "name": {
+     "zh": "品红",
+     "en": "Magenta"
+    },
+    "hue": 335,
+    "prism": {
+     "tokens": {
+      "signal": "#ff00e1",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#cd00b4",
+      "mark": "#ffd1fa"
+     },
+     "oklch": [
+      0.685,
+      0.304,
+      335.1
+     ],
+     "contrast": {
+      "on": 5.94,
+      "fill": 2.7,
+      "ink": 4.57,
+      "mark": 13.68
+     },
+     "pass": {
+      "on": true,
+      "fill": false,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ff00e1",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ff00e1",
+      "mark": "#4a0d45"
+     },
+     "oklch": [
+      0.685,
+      0.304,
+      335.1
+     ],
+     "contrast": {
+      "on": 5.94,
+      "fill": 4.78,
+      "ink": 5.29,
+      "mark": 13.21
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "iridescent",
+  "name": {
+   "zh": "虹彩",
+   "en": "Iridescent"
+  },
+  "character": {
+   "zh": "只取两套主题色板里已有的色相（蓝紫、粉、杏、青绿、天青），亮主题像宝石、暗主题像发光；页面底色加一层很淡的三色微光。",
+   "en": "Only the hues the two themes already show (iris-violet, pink, apricot, mint, sky); jewel-like in light, glowing in dark; the page ground gains a faint three-colour wash."
+  },
+  "method": "equal-luminance",
+  "default": "violet",
+  "wash": {
+   "prism": "radial-gradient(55% 45% at 0 0,rgba(91,111,216,.16),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(217,119,159,.14),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(224,152,90,.12),transparent 72%)",
+   "aurora": "radial-gradient(55% 45% at 0 0,rgba(122,77,255,.20),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(255,122,184,.13),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(90,200,255,.12),transparent 72%)"
+  },
+  "accents": [
+   {
+    "id": "mint",
+    "name": {
+     "zh": "薄荷",
+     "en": "Mint"
+    },
+    "hue": 166,
+    "prism": {
+     "tokens": {
+      "signal": "#007f5d",
+      "on-signal": "#ffffff",
+      "signal-ink": "#007f5d",
+      "mark": "#d1e8e2"
+     },
+     "oklch": [
+      0.529,
+      0.109,
+      166.3
+     ],
+     "contrast": {
+      "on": 5.01,
+      "fill": 4.09,
+      "ink": 4.63,
+      "mark": 14.2
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00b484",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00b484",
+      "mark": "#0d382f"
+     },
+     "oklch": [
+      0.683,
+      0.142,
+      165.7
+     ],
+     "contrast": {
+      "on": 7.36,
+      "fill": 5.93,
+      "ink": 6.56,
+      "mark": 11.67
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "sky",
+    "name": {
+     "zh": "天青",
+     "en": "Sky"
+    },
+    "hue": 233,
+    "prism": {
+     "tokens": {
+      "signal": "#0078a3",
+      "on-signal": "#ffffff",
+      "signal-ink": "#0078a3",
+      "mark": "#d1e7ee"
+     },
+     "oklch": [
+      0.538,
+      0.11,
+      232.4
+     ],
+     "contrast": {
+      "on": 4.98,
+      "fill": 4.07,
+      "ink": 4.61,
+      "mark": 14.22
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#00a9e5",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#00a9e5",
+      "mark": "#0d3546"
+     },
+     "oklch": [
+      0.691,
+      0.143,
+      232.9
+     ],
+     "contrast": {
+      "on": 7.31,
+      "fill": 5.89,
+      "ink": 6.52,
+      "mark": 11.74
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "iris",
+    "name": {
+     "zh": "鸢尾",
+     "en": "Iris"
+    },
+    "hue": 272,
+    "prism": {
+     "tokens": {
+      "signal": "#4b5aff",
+      "on-signal": "#ffffff",
+      "signal-ink": "#4b5aff",
+      "mark": "#dfe1ff"
+     },
+     "oklch": [
+      0.562,
+      0.241,
+      271.9
+     ],
+     "contrast": {
+      "on": 4.99,
+      "fill": 4.08,
+      "ink": 4.62,
+      "mark": 14.2
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#7f98ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#7f98ff",
+      "mark": "#2b314c"
+     },
+     "oklch": [
+      0.706,
+      0.153,
+      271.7
+     ],
+     "contrast": {
+      "on": 7.34,
+      "fill": 5.91,
+      "ink": 6.54,
+      "mark": 11.51
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "violet",
+    "name": {
+     "zh": "紫",
+     "en": "Violet"
+    },
+    "hue": 290,
+    "prism": {
+     "tokens": {
+      "signal": "#7f46ff",
+      "on-signal": "#ffffff",
+      "signal-ink": "#7f46ff",
+      "mark": "#e8deff"
+     },
+     "oklch": [
+      0.573,
+      0.254,
+      290.0
+     ],
+     "contrast": {
+      "on": 4.97,
+      "fill": 4.06,
+      "ink": 4.6,
+      "mark": 14.17
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#a28eff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#a28eff",
+      "mark": "#342f4c"
+     },
+     "oklch": [
+      0.713,
+      0.161,
+      289.8
+     ],
+     "contrast": {
+      "on": 7.35,
+      "fill": 5.92,
+      "ink": 6.55,
+      "mark": 11.44
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   },
+   {
+    "id": "orchid",
+    "name": {
+     "zh": "兰紫",
+     "en": "Orchid"
+    },
+    "hue": 322,
+    "prism": {
+     "tokens": {
+      "signal": "#bf00d8",
+      "on-signal": "#ffffff",
+      "signal-ink": "#bf00d8",
+      "mark": "#f3d1f8"
+     },
+     "oklch": [
+      0.581,
+      0.276,
+      321.8
+     ],
+     "contrast": {
+      "on": 4.99,
+      "fill": 4.07,
+      "ink": 4.62,
+      "mark": 13.27
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ea65ff",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ea65ff",
+      "mark": "#45254c"
+     },
+     "oklch": [
+      0.729,
+      0.242,
+      322.0
+     ],
+     "contrast": {
+      "on": 7.31,
+      "fill": 5.88,
+      "ink": 6.51,
+      "mark": 11.68
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    }
+   },
+   {
+    "id": "rose",
+    "name": {
+     "zh": "玫红",
+     "en": "Rose"
+    },
+    "hue": 354,
+    "prism": {
+     "tokens": {
+      "signal": "#d70082",
+      "on-signal": "#ffffff",
+      "signal-ink": "#d70082",
+      "mark": "#f8d1e9"
+     },
+     "oklch": [
+      0.575,
+      0.237,
+      354.1
+     ],
+     "contrast": {
+      "on": 4.99,
+      "fill": 4.07,
+      "ink": 4.61,
+      "mark": 13.27
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ff66ae",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ff66ae",
+      "mark": "#4a2539"
+     },
+     "oklch": [
+      0.723,
+      0.198,
+      354.0
+     ],
+     "contrast": {
+      "on": 7.27,
+      "fill": 5.85,
+      "ink": 6.48,
+      "mark": 11.73
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": true
+    }
+   },
+   {
+    "id": "apricot",
+    "name": {
+     "zh": "杏",
+     "en": "Apricot"
+    },
+    "hue": 58,
+    "prism": {
+     "tokens": {
+      "signal": "#aa5b00",
+      "on-signal": "#ffffff",
+      "signal-ink": "#aa5b00",
+      "mark": "#f0e1d1"
+     },
+     "oklch": [
+      0.553,
+      0.132,
+      58.1
+     ],
+     "contrast": {
+      "on": 4.99,
+      "fill": 4.08,
+      "ink": 4.62,
+      "mark": 14.23
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    },
+    "aurora": {
+     "tokens": {
+      "signal": "#ee8200",
+      "on-signal": "#0b0b0d",
+      "signal-ink": "#ee8200",
+      "mark": "#462c0f"
+     },
+     "oklch": [
+      0.712,
+      0.17,
+      58.2
+     ],
+     "contrast": {
+      "on": 7.33,
+      "fill": 5.9,
+      "ink": 6.53,
+      "mark": 11.64
+     },
+     "pass": {
+      "on": true,
+      "fill": true,
+      "ink": true,
+      "mark": true
+     },
+     "cobalt": false,
+     "nearBad": false
+    }
+   }
+  ]
+ }
+]

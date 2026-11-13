@@ -9,6 +9,7 @@ Purpose: a plain HTML project can render the shared design, and every other stac
 - `src/01-found.html`, `src/02-work.html`, `src/03a-agents.html`, `src/04-more.html` and `src/03-apps.html`: the handbook page fragments, read in that order by the build.
 - `src/app1.js` through `src/app4.js`, `src/sf.js` and `src/data.js`: handbook application and sample wiring.
 - `src/build.py`: assembles core and these HTML sources into the handbook.
+- `proposals/`: comparison pages for open decisions, served over HTTP from the repository root. They render core components with core tokens and read candidate values from `core/proposals/`; they are deleted when their decision is adopted. `proposals/theme-accents.html` belongs to decision 0020.
 - `ui-handbook.html`: the generated, self-contained reference rendering. Its build inlines core CSS, the dictionary, the behaviour engine and reference images. The build also emits external font stylesheet links.
 
 The starter and parity check are required template deliverables under [decision 0009](../../docs/decisions/0009-design-core-and-stack-templates.md). This guide does not assign them filenames or claim their implementation is complete.

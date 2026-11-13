@@ -1,0 +1,41 @@
+/* Proposal 0020 only (docs/decisions/0020-prism-aurora-accent-colours.md): styles the comparison page needs
+   beyond core/styles. Not read by any build or product. Adoption moves the parts of the chosen variant that
+   survive into core/styles and deletes this file. */
+
+/* A theme frame: one theme's ground, with the variant's wash when it has one. */
+.p-frame{background-color:var(--ground);background-image:var(--wash,none);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
+[data-variant][data-scheme][data-wash=off]{--wash:none}
+.p-frame>.between .label{color:var(--ink2)}
+
+/* Lines drawn in the accent use signal-ink, the accent shade that reads on the theme's surfaces.
+   This is the core change the adoption step makes; inside a frame it shows what that change does. */
+[data-variant] :focus-visible:focus-visible{outline-color:var(--signal-ink,var(--signal))}
+[data-variant] .input:focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink,var(--signal))}
+/* Static stand-ins for keyboard focus and an active input, so a screenshot shows them without a key press. */
+.p-ring{outline:2px solid var(--signal-ink,var(--signal));outline-offset:2px}
+.p-focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink,var(--signal))}
+
+/* A text link: the accent as text. Core has no link component yet; adoption adds one. */
+.p-link{color:var(--signal-ink,var(--signal));font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
+
+/* Highlight surfaces: being read (--mark) and progress (--signal). */
+.p-mark{background:var(--mark);border-radius:var(--r-ctl);padding:calc(4px*var(--y)) 8px;margin-inline:-8px}
+.p-bar{height:6px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.p-bar i{display:block;height:100%;width:64%;background:var(--signal);border-radius:9px}
+.p-wide{grid-column:1/-1}
+.p-frames{margin-top:calc(10px*var(--y))}
+.p-cur{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--signal);flex:none}
+
+/* Accent picker: one selector with one sliding indicator (UI rule 19); dots wrap on narrow screens. */
+.p-pick{flex-wrap:wrap}
+.p-pick button{display:inline-flex;align-items:center;gap:6px}
+.p-dot{width:11px;height:11px;border-radius:50%;display:flex;overflow:hidden;flex:none;box-shadow:var(--e1)}
+.p-dot i{flex:1;background:var(--signal)}
+
+/* Value chips: the fill, its text colour and the measured contrast. */
+.p-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px}
+.p-chip{border-radius:var(--r-ctl);padding:calc(6px*var(--y)) 8px;background:var(--signal);color:var(--on-signal);font-size:11.5px;line-height:1.35;cursor:pointer}
+.p-chip b{display:block;font-size:12.5px}
+.p-chip .mono{font-size:10.5px;opacity:.85}
+.p-chip.on{box-shadow:var(--e3)}
+.p-chip .p-fail{font-weight:700}
