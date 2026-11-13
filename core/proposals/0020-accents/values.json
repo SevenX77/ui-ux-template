@@ -1,44 +1,110 @@
 {
- "recommended": "soft",
+ "round": 3,
+ "recommended": "categories",
+ "excluded": [
+  {
+   "source": "c2",
+   "reason": {
+    "zh": "极光的 c2 #f06fb0 就是它的错误色 bad；彩光的 c2 #d9779f 与错误色 #d9536f 只差 16°。主题色和错误色同色，确认和删除会是同一种颜色。两套主题共用选项 id，所以两边都不提供 c2。",
+    "en": "Aurora's c2 #f06fb0 is its error colour bad, and Prism's c2 #d9779f is 16 degrees from its bad #d9536f. An accent equal to the error colour would give confirm and delete the same colour. The pair shares option ids, so c2 is offered in neither theme."
+   }
+  }
+ ],
+ "themes": {
+  "prism": {
+   "swatch": "linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)",
+   "name": {
+    "zh": "彩光",
+    "en": "Prism"
+   },
+   "colours": {
+    "c1": "#5b6fd8",
+    "c2": "#d9779f",
+    "c3": "#e0985a",
+    "c4": "#4fb892",
+    "c5": "#8f7fd6",
+    "bad": "#d9536f"
+   }
+  },
+  "aurora": {
+   "swatch": "linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)",
+   "name": {
+    "zh": "极光",
+    "en": "Aurora"
+   },
+   "colours": {
+    "c1": "#8b7bff",
+    "c2": "#f06fb0",
+    "c3": "#ffab5e",
+    "c4": "#4fd6b0",
+    "c5": "#6fb7ff",
+    "bad": "#f06fb0"
+   }
+  }
+ },
  "variants": [
   {
-   "id": "shadcn",
+   "id": "categories",
    "name": {
-    "zh": "shadcn 色阶",
-    "en": "shadcn steps"
+    "zh": "分类色",
+    "en": "Category colours"
    },
    "character": {
-    "zh": "shadcn 自己的色相（去掉与错误色重合的红，和只能配黑字的黄），Tailwind 原饱和度；放在色板上能配白字的最亮一点。",
-    "en": "shadcn's own hues (without red, which is the error colour, and yellow, which only carries dark text) at Tailwind's own chroma, placed at the lightest point of each palette that still carries light text."
+    "zh": "主题自己的分类色就是可选的主题色，实色填充；彩光、极光各用自己的值。默认是每套主题的第一种颜色 c1。",
+    "en": "The theme's own category colours are the selectable accents, as solid fills; Prism and Aurora each use their own value. The default is each theme's first colour, c1."
    },
-   "method": "tailwind-ramp",
-   "chromaScale": 1.0,
-   "default": "violet",
+   "kind": "solid",
+   "default": "c1",
    "accents": [
     {
-     "id": "blue",
+     "id": "c1",
      "name": {
-      "zh": "蓝",
-      "en": "Blue"
+      "prism": {
+       "zh": "靛蓝",
+       "en": "Indigo"
+      },
+      "aurora": {
+       "zh": "紫",
+       "en": "Violet"
+      }
      },
-     "palette": "blue",
      "prism": {
       "tokens": {
-       "signal": "#1761fd",
-       "on-signal": "#eff6ff",
-       "signal-ink": "#1761fd",
-       "mark": "#e4ecf7"
+       "signal": "#5a6ed7",
+       "signal-fill": "#5a6ed7",
+       "on-signal": "#fff",
+       "signal-ink": "#5568d1",
+       "mark": "#dee2f7"
       },
-      "oklch": [
-       0.555,
-       0.242,
-       262.6
+      "sources": [
+       "c1"
       ],
+      "original": [
+       "#5b6fd8"
+      ],
+      "fitted": [
+       "#5a6ed7"
+      ],
+      "shift": [
+       -0.002
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.161,
+        0.161
+       ]
+      ],
+      "ink": {
+       "original": "#5b6fd8",
+       "value": "#5568d1",
+       "shift": -0.022
+      },
       "contrast": {
-       "on": 4.63,
-       "fill": 4.12,
-       "ink": 4.67,
-       "mark": 15.31
+       "on": 4.52,
+       "fill": 3.69,
+       "ink": 4.53,
+       "mark": 14.17
       },
       "pass": {
        "on": true,
@@ -51,21 +117,41 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#408fff",
-       "on-signal": "#162456",
-       "signal-ink": "#408fff",
-       "mark": "#232d47"
+       "signal": "#8b7bff",
+       "signal-fill": "#8b7bff",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#8b7bff",
+       "mark": "#292643"
       },
-      "oklch": [
-       0.658,
-       0.184,
-       257.8
+      "sources": [
+       "c1"
       ],
+      "original": [
+       "#8b7bff"
+      ],
+      "fitted": [
+       "#8b7bff"
+      ],
+      "shift": [
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.189,
+        0.189
+       ]
+      ],
+      "ink": {
+       "original": "#8b7bff",
+       "value": "#8b7bff",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.64,
-       "fill": 4.97,
-       "ink": 5.5,
-       "mark": 12.32
+       "on": 5.97,
+       "fill": 4.81,
+       "ink": 5.32,
+       "mark": 13.05
       },
       "pass": {
        "on": true,
@@ -78,90 +164,53 @@
      }
     },
     {
-     "id": "teal",
+     "id": "c3",
      "name": {
-      "zh": "青",
-      "en": "Teal"
+      "prism": {
+       "zh": "杏",
+       "en": "Apricot"
+      },
+      "aurora": {
+       "zh": "杏",
+       "en": "Apricot"
+      }
      },
-     "palette": "teal",
      "prism": {
       "tokens": {
-       "signal": "#007f76",
-       "on-signal": "#f0fdfa",
-       "signal-ink": "#007f76",
-       "mark": "#d0f4ec"
+       "signal": "#ba7536",
+       "signal-fill": "#ba7536",
+       "on-signal": "#14151a",
+       "signal-ink": "#a4611e",
+       "mark": "#f9eade"
       },
-      "oklch": [
-       0.537,
-       0.094,
-       186.2
+      "sources": [
+       "c3"
       ],
-      "contrast": {
-       "on": 4.69,
-       "fill": 3.99,
-       "ink": 4.52,
-       "mark": 15.48
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#008077",
-       "on-signal": "#f0fdfa",
-       "signal-ink": "#009286",
-       "mark": "#1f3231"
-      },
-      "oklch": [
-       0.54,
-       0.095,
-       186.2
+      "original": [
+       "#e0985a"
       ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 3.28,
-       "ink": 4.55,
-       "mark": 12.16
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "green",
-     "name": {
-      "zh": "绿",
-      "en": "Green"
-     },
-     "palette": "lime",
-     "prism": {
-      "tokens": {
-       "signal": "#4d7e00",
-       "on-signal": "#f7fee7",
-       "signal-ink": "#4d7e00",
-       "mark": "#e0f4be"
-      },
-      "oklch": [
-       0.537,
-       0.148,
-       131.4
+      "fitted": [
+       "#ba7536"
       ],
+      "shift": [
+       -0.113
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.117,
+        0.117
+       ]
+      ],
+      "ink": {
+       "original": "#e0985a",
+       "value": "#a4611e",
+       "shift": -0.181
+      },
       "contrast": {
-       "on": 4.72,
-       "fill": 3.99,
-       "ink": 4.52,
+       "on": 4.94,
+       "fill": 3.01,
+       "ink": 4.51,
        "mark": 15.5
       },
       "pass": {
@@ -175,21 +224,41 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#4d8000",
-       "on-signal": "#f7fee7",
-       "signal-ink": "#579000",
-       "mark": "#27321d"
+       "signal": "#ffab5e",
+       "signal-fill": "#ffab5e",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#ffab5e",
+       "mark": "#413023"
       },
-      "oklch": [
-       0.542,
-       0.15,
-       131.8
+      "sources": [
+       "c3"
       ],
+      "original": [
+       "#ffab5e"
+      ],
+      "fitted": [
+       "#ffab5e"
+      ],
+      "shift": [
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.136,
+        0.136
+       ]
+      ],
+      "ink": {
+       "original": "#ffab5e",
+       "value": "#ffab5e",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.61,
-       "fill": 3.32,
-       "ink": 4.5,
-       "mark": 12.15
+       "on": 10.52,
+       "fill": 8.47,
+       "ink": 9.38,
+       "mark": 11.33
       },
       "pass": {
        "on": true,
@@ -202,29 +271,54 @@
      }
     },
     {
-     "id": "amber",
+     "id": "c4",
      "name": {
-      "zh": "琥珀",
-      "en": "Amber"
+      "prism": {
+       "zh": "薄荷",
+       "en": "Mint"
+      },
+      "aurora": {
+       "zh": "薄荷",
+       "en": "Mint"
+      }
      },
-     "palette": "amber",
      "prism": {
       "tokens": {
-       "signal": "#b85400",
-       "on-signal": "#fffbeb",
-       "signal-ink": "#b85400",
-       "mark": "#f6ecc1"
+       "signal": "#259672",
+       "signal-fill": "#259672",
+       "on-signal": "#14151a",
+       "signal-ink": "#00815f",
+       "mark": "#dcf1e9"
       },
-      "oklch": [
-       0.563,
-       0.15,
-       49.4
+      "sources": [
+       "c4"
       ],
+      "original": [
+       "#4fb892"
+      ],
+      "fitted": [
+       "#259672"
+      ],
+      "shift": [
+       -0.107
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.113,
+        0.113
+       ]
+      ],
+      "ink": {
+       "original": "#4fb892",
+       "value": "#00815f",
+       "shift": -0.174
+      },
       "contrast": {
-       "on": 4.7,
-       "fill": 3.98,
+       "on": 4.93,
+       "fill": 3.02,
        "ink": 4.51,
-       "mark": 15.35
+       "mark": 15.45
       },
       "pass": {
        "on": true,
@@ -237,21 +331,41 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#b95500",
-       "on-signal": "#fffbeb",
-       "signal-ink": "#ca6600",
-       "mark": "#3f271c"
+       "signal": "#4fd6b0",
+       "signal-fill": "#4fd6b0",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#4fd6b0",
+       "mark": "#1d3833"
       },
-      "oklch": [
-       0.566,
-       0.15,
-       49.7
+      "sources": [
+       "c4"
       ],
+      "original": [
+       "#4fd6b0"
+      ],
+      "fitted": [
+       "#4fd6b0"
+      ],
+      "shift": [
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.13,
+        0.13
+       ]
+      ],
+      "ink": {
+       "original": "#4fd6b0",
+       "value": "#4fd6b0",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.64,
-       "fill": 3.29,
-       "ink": 4.52,
-       "mark": 12.48
+       "on": 10.84,
+       "fill": 8.73,
+       "ink": 9.66,
+       "mark": 11.38
       },
       "pass": {
        "on": true,
@@ -264,153 +378,54 @@
      }
     },
     {
-     "id": "orange",
+     "id": "c5",
      "name": {
-      "zh": "橙",
-      "en": "Orange"
+      "prism": {
+       "zh": "薰衣草",
+       "en": "Lavender"
+      },
+      "aurora": {
+       "zh": "天蓝",
+       "en": "Sky"
+      }
      },
-     "palette": "orange",
      "prism": {
       "tokens": {
-       "signal": "#ca4200",
-       "on-signal": "#fff7ed",
-       "signal-ink": "#ca4200",
-       "mark": "#f7e9d7"
+       "signal": "#8979d0",
+       "signal-fill": "#8979d0",
+       "on-signal": "#14151a",
+       "signal-ink": "#7564b9",
+       "mark": "#e9e5f7"
       },
-      "oklch": [
-       0.568,
-       0.182,
-       39.0
+      "sources": [
+       "c5"
       ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 4.0,
-       "ink": 4.53,
-       "mark": 15.27
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#ca4200",
-       "on-signal": "#fff7ed",
-       "signal-ink": "#e35100",
-       "mark": "#41261e"
-      },
-      "oklch": [
-       0.568,
-       0.182,
-       39.0
+      "original": [
+       "#8f7fd6"
       ],
+      "fitted": [
+       "#8979d0"
+      ],
+      "shift": [
+       -0.019
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.128,
+        0.129
+       ]
+      ],
+      "ink": {
+       "original": "#8f7fd6",
+       "value": "#7564b9",
+       "shift": -0.089
+      },
       "contrast": {
-       "on": 4.61,
-       "fill": 3.24,
+       "on": 4.96,
+       "fill": 3.0,
        "ink": 4.54,
-       "mark": 12.46
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "rose",
-     "name": {
-      "zh": "玫红",
-      "en": "Rose"
-     },
-     "palette": "rose",
-     "prism": {
-      "tokens": {
-       "signal": "#dd0042",
-       "on-signal": "#fff1f2",
-       "signal-ink": "#dd0042",
-       "mark": "#f7e6e8"
-      },
-      "oklch": [
-       0.569,
-       0.228,
-       17.5
-      ],
-      "contrast": {
-       "on": 4.6,
-       "fill": 4.13,
-       "ink": 4.68,
-       "mark": 15.14
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#dd0042",
-       "on-signal": "#fff1f2",
-       "signal-ink": "#fd1753",
-       "mark": "#462026"
-      },
-      "oklch": [
-       0.569,
-       0.228,
-       17.5
-      ],
-      "contrast": {
-       "on": 4.6,
-       "fill": 3.13,
-       "ink": 4.53,
-       "mark": 12.68
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     }
-    },
-    {
-     "id": "purple",
-     "name": {
-      "zh": "紫红",
-      "en": "Purple"
-     },
-     "palette": "purple",
-     "prism": {
-      "tokens": {
-       "signal": "#9f2afe",
-       "on-signal": "#faf5ff",
-       "signal-ink": "#9f2afe",
-       "mark": "#efe8f7"
-      },
-      "oklch": [
-       0.582,
-       0.279,
-       302.8
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 4.05,
-       "ink": 4.59,
-       "mark": 15.24
+       "mark": 14.77
       },
       "pass": {
        "on": true,
@@ -423,83 +438,41 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#9f2afe",
-       "on-signal": "#faf5ff",
-       "signal-ink": "#ac52ff",
-       "mark": "#36234d"
+       "signal": "#6fb7ff",
+       "signal-fill": "#6fb7ff",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#6fb7ff",
+       "mark": "#243243"
       },
-      "oklch": [
-       0.582,
-       0.279,
-       302.8
+      "sources": [
+       "c5"
       ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 3.19,
-       "ink": 4.51,
-       "mark": 12.6
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "violet",
-     "name": {
-      "zh": "紫",
-      "en": "Violet"
-     },
-     "palette": "violet",
-     "prism": {
-      "tokens": {
-       "signal": "#853eff",
-       "on-signal": "#f5f3ff",
-       "signal-ink": "#853eff",
-       "mark": "#ece9f7"
-      },
-      "oklch": [
-       0.57,
-       0.262,
-       292.8
+      "original": [
+       "#6fb7ff"
       ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 4.15,
-       "ink": 4.7,
-       "mark": 15.25
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#853eff",
-       "on-signal": "#f5f3ff",
-       "signal-ink": "#9262ff",
-       "mark": "#2f2550"
-      },
-      "oklch": [
-       0.57,
-       0.262,
-       292.8
+      "fitted": [
+       "#6fb7ff"
       ],
+      "shift": [
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.127,
+        0.127
+       ]
+      ],
+      "ink": {
+       "original": "#6fb7ff",
+       "value": "#6fb7ff",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.64,
-       "fill": 3.11,
-       "ink": 4.52,
-       "mark": 12.62
+       "on": 9.26,
+       "fill": 7.46,
+       "ink": 8.26,
+       "mark": 11.75
       },
       "pass": {
        "on": true,
@@ -514,43 +487,81 @@
    ]
   },
   {
-   "id": "native",
+   "id": "gradient",
    "name": {
-    "zh": "本色",
-    "en": "Native"
+    "zh": "色卡渐变",
+    "en": "Signature gradient"
    },
    "character": {
-    "zh": "色相取两套主题自己的色卡与分类色，各对应最接近的 Tailwind 色板，Tailwind 原饱和度；放法与 shadcn 色阶相同。",
-    "en": "Hues from the two themes' own swatches and category colours, each mapped to the nearest Tailwind palette at Tailwind's own chroma; placed as in shadcn steps."
+    "zh": "主题色卡上的渐变直接用在实心的主元素上（主按钮、选中块、打开的开关、进度条）；线、焦点环和链接用渐变第一种颜色的实色。可选的渐变只由主题自己的颜色组成。默认是主题色卡本身。",
+    "en": "The theme's swatch gradient fills the solid primary surfaces (primary button, selected segment and tag, switch on, progress); lines, focus rings and link text use the solid colour of the gradient's first stop. Every selectable gradient is made only of the theme's own colours. The default is the theme's swatch itself."
    },
-   "method": "tailwind-ramp",
-   "chromaScale": 1.0,
-   "default": "violet",
+   "kind": "gradient",
+   "default": "swatch",
    "accents": [
     {
-     "id": "indigo",
+     "id": "swatch",
      "name": {
-      "zh": "靛蓝",
-      "en": "Indigo"
+      "prism": {
+       "zh": "色卡",
+       "en": "Swatch"
+      },
+      "aurora": {
+       "zh": "色卡",
+       "en": "Swatch"
+      }
      },
-     "palette": "indigo",
      "prism": {
       "tokens": {
-       "signal": "#5a52fd",
-       "on-signal": "#eef2ff",
-       "signal-ink": "#5a52fd",
-       "mark": "#e7ebf7"
+       "signal": "#6378e2",
+       "signal-fill": "linear-gradient(135deg,#6378e2,#c6668e,#ba7536)",
+       "on-signal": "#14151a",
+       "signal-ink": "#5568d1",
+       "mark": "#dee2f7"
       },
-      "oklch": [
-       0.557,
-       0.244,
-       277.0
+      "sources": [
+       "swatch"
       ],
+      "original": [
+       "#5b6fd8",
+       "#d9779f",
+       "#e0985a"
+      ],
+      "fitted": [
+       "#6378e2",
+       "#c6668e",
+       "#ba7536"
+      ],
+      "shift": [
+       0.028,
+       -0.055,
+       -0.113
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.161,
+        0.161
+       ],
+       [
+        0.13,
+        0.13
+       ],
+       [
+        0.117,
+        0.117
+       ]
+      ],
+      "ink": {
+       "original": "#5b6fd8",
+       "value": "#5568d1",
+       "shift": -0.022
+      },
       "contrast": {
-       "on": 4.63,
-       "fill": 4.22,
-       "ink": 4.79,
-       "mark": 15.3
+       "on": 4.52,
+       "fill": 3.01,
+       "ink": 4.53,
+       "mark": 14.17
       },
       "pass": {
        "on": true,
@@ -559,149 +570,59 @@
        "mark": true
       },
       "cobalt": false,
-      "nearBad": false
+      "nearBad": true
      },
      "aurora": {
       "tokens": {
-       "signal": "#5a52fd",
-       "on-signal": "#eef2ff",
-       "signal-ink": "#6c71ff",
-       "mark": "#292a49"
+       "signal": "#7f5aff",
+       "signal-fill": "linear-gradient(135deg,#7f5aff,#ff7ab8,#5ac8ff)",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#8668ff",
+       "mark": "#261d43"
       },
-      "oklch": [
-       0.557,
-       0.244,
-       277.0
+      "sources": [
+       "swatch"
       ],
+      "original": [
+       "#7a4dff",
+       "#ff7ab8",
+       "#5ac8ff"
+      ],
+      "fitted": [
+       "#7f5aff",
+       "#ff7ab8",
+       "#5ac8ff"
+      ],
+      "shift": [
+       0.022,
+       0.0,
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.247,
+        0.232
+       ],
+       [
+        0.174,
+        0.174
+       ],
+       [
+        0.127,
+        0.127
+       ]
+      ],
+      "ink": {
+       "original": "#7a4dff",
+       "value": "#8668ff",
+       "shift": 0.048
+      },
       "contrast": {
-       "on": 4.63,
-       "fill": 3.06,
+       "on": 4.5,
+       "fill": 3.63,
        "ink": 4.54,
-       "mark": 12.45
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "violet",
-     "name": {
-      "zh": "紫",
-      "en": "Violet"
-     },
-     "palette": "violet",
-     "prism": {
-      "tokens": {
-       "signal": "#853eff",
-       "on-signal": "#f5f3ff",
-       "signal-ink": "#853eff",
-       "mark": "#ece9f7"
-      },
-      "oklch": [
-       0.57,
-       0.262,
-       292.8
-      ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 4.15,
-       "ink": 4.7,
-       "mark": 15.25
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#853eff",
-       "on-signal": "#f5f3ff",
-       "signal-ink": "#9262ff",
-       "mark": "#2f2550"
-      },
-      "oklch": [
-       0.57,
-       0.262,
-       292.8
-      ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 3.11,
-       "ink": 4.52,
-       "mark": 12.62
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "pink",
-     "name": {
-      "zh": "粉",
-      "en": "Pink"
-     },
-     "palette": "pink",
-     "prism": {
-      "tokens": {
-       "signal": "#d9006e",
-       "on-signal": "#fdf2f8",
-       "signal-ink": "#d9006e",
-       "mark": "#f5e6ef"
-      },
-      "oklch": [
-       0.572,
-       0.231,
-       1.7
-      ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 4.11,
-       "ink": 4.65,
-       "mark": 15.15
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#d9006e",
-       "on-signal": "#fdf2f8",
-       "signal-ink": "#f22690",
-       "mark": "#45212b"
-      },
-      "oklch": [
-       0.572,
-       0.231,
-       1.7
-      ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 3.15,
-       "ink": 4.55,
-       "mark": 12.59
+       "mark": 14.15
       },
       "pass": {
        "on": true,
@@ -714,90 +635,184 @@
      }
     },
     {
-     "id": "amber",
+     "id": "dusk",
      "name": {
-      "zh": "杏",
-      "en": "Amber"
+      "prism": {
+       "zh": "靛蓝到薰衣草",
+       "en": "Indigo to lavender"
+      },
+      "aurora": {
+       "zh": "紫到天蓝",
+       "en": "Violet to sky"
+      }
      },
-     "palette": "amber",
      "prism": {
       "tokens": {
-       "signal": "#b85400",
-       "on-signal": "#fffbeb",
-       "signal-ink": "#b85400",
-       "mark": "#f6ecc1"
+       "signal": "#6276e0",
+       "signal-fill": "linear-gradient(135deg,#6276e0,#8979d0)",
+       "on-signal": "#14151a",
+       "signal-ink": "#5568d1",
+       "mark": "#dee2f7"
       },
-      "oklch": [
-       0.563,
-       0.15,
-       49.4
+      "sources": [
+       "c1",
+       "c5"
       ],
+      "original": [
+       "#5b6fd8",
+       "#8f7fd6"
+      ],
+      "fitted": [
+       "#6276e0",
+       "#8979d0"
+      ],
+      "shift": [
+       0.024,
+       -0.019
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.161,
+        0.161
+       ],
+       [
+        0.128,
+        0.129
+       ]
+      ],
+      "ink": {
+       "original": "#5b6fd8",
+       "value": "#5568d1",
+       "shift": -0.022
+      },
       "contrast": {
-       "on": 4.7,
-       "fill": 3.98,
+       "on": 4.5,
+       "fill": 3.0,
+       "ink": 4.53,
+       "mark": 14.17
+      },
+      "pass": {
+       "on": true,
+       "fill": true,
+       "ink": true,
+       "mark": true
+      },
+      "cobalt": false,
+      "nearBad": false
+     },
+     "aurora": {
+      "tokens": {
+       "signal": "#8b7bff",
+       "signal-fill": "linear-gradient(135deg,#8b7bff,#6fb7ff)",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#8b7bff",
+       "mark": "#292643"
+      },
+      "sources": [
+       "c1",
+       "c5"
+      ],
+      "original": [
+       "#8b7bff",
+       "#6fb7ff"
+      ],
+      "fitted": [
+       "#8b7bff",
+       "#6fb7ff"
+      ],
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.189,
+        0.189
+       ],
+       [
+        0.127,
+        0.127
+       ]
+      ],
+      "ink": {
+       "original": "#8b7bff",
+       "value": "#8b7bff",
+       "shift": 0.0
+      },
+      "contrast": {
+       "on": 5.97,
+       "fill": 4.81,
+       "ink": 5.32,
+       "mark": 13.05
+      },
+      "pass": {
+       "on": true,
+       "fill": true,
+       "ink": true,
+       "mark": true
+      },
+      "cobalt": false,
+      "nearBad": false
+     }
+    },
+    {
+     "id": "tide",
+     "name": {
+      "prism": {
+       "zh": "薄荷到薰衣草",
+       "en": "Mint to lavender"
+      },
+      "aurora": {
+       "zh": "薄荷到天蓝",
+       "en": "Mint to sky"
+      }
+     },
+     "prism": {
+      "tokens": {
+       "signal": "#259672",
+       "signal-fill": "linear-gradient(135deg,#259672,#8979d0)",
+       "on-signal": "#14151a",
+       "signal-ink": "#00815f",
+       "mark": "#dcf1e9"
+      },
+      "sources": [
+       "c4",
+       "c5"
+      ],
+      "original": [
+       "#4fb892",
+       "#8f7fd6"
+      ],
+      "fitted": [
+       "#259672",
+       "#8979d0"
+      ],
+      "shift": [
+       -0.107,
+       -0.019
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.113,
+        0.113
+       ],
+       [
+        0.128,
+        0.129
+       ]
+      ],
+      "ink": {
+       "original": "#4fb892",
+       "value": "#00815f",
+       "shift": -0.174
+      },
+      "contrast": {
+       "on": 4.69,
+       "fill": 3.0,
        "ink": 4.51,
-       "mark": 15.35
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#b95500",
-       "on-signal": "#fffbeb",
-       "signal-ink": "#ca6600",
-       "mark": "#3f271c"
-      },
-      "oklch": [
-       0.566,
-       0.15,
-       49.7
-      ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 3.29,
-       "ink": 4.52,
-       "mark": 12.48
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "emerald",
-     "name": {
-      "zh": "薄荷",
-      "en": "Emerald"
-     },
-     "palette": "emerald",
-     "prism": {
-      "tokens": {
-       "signal": "#00815c",
-       "on-signal": "#ecfdf5",
-       "signal-ink": "#00815c",
-       "mark": "#d6f3e4"
-      },
-      "oklch": [
-       0.534,
-       0.113,
-       164.7
-      ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 3.99,
-       "ink": 4.52,
        "mark": 15.45
       },
       "pass": {
@@ -811,56 +826,117 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#00815c",
-       "on-signal": "#ecfdf5",
-       "signal-ink": "#009468",
-       "mark": "#1e332c"
+       "signal": "#4fd6b0",
+       "signal-fill": "linear-gradient(135deg,#4fd6b0,#6fb7ff)",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#4fd6b0",
+       "mark": "#1d3833"
       },
-      "oklch": [
-       0.534,
-       0.113,
-       164.7
+      "sources": [
+       "c4",
+       "c5"
       ],
+      "original": [
+       "#4fd6b0",
+       "#6fb7ff"
+      ],
+      "fitted": [
+       "#4fd6b0",
+       "#6fb7ff"
+      ],
+      "shift": [
+       0.0,
+       0.0
+      ],
+      "text": "on-c",
+      "chroma": [
+       [
+        0.13,
+        0.13
+       ],
+       [
+        0.127,
+        0.127
+       ]
+      ],
+      "ink": {
+       "original": "#4fd6b0",
+       "value": "#4fd6b0",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.64,
-       "fill": 3.24,
+       "on": 9.26,
+       "fill": 7.46,
+       "ink": 9.66,
+       "mark": 11.38
+      },
+      "pass": {
+       "on": true,
+       "fill": true,
+       "ink": true,
+       "mark": true
+      },
+      "cobalt": false,
+      "nearBad": false
+     }
+    },
+    {
+     "id": "glow",
+     "name": {
+      "prism": {
+       "zh": "薰衣草到杏",
+       "en": "Lavender to apricot"
+      },
+      "aurora": {
+       "zh": "天蓝到杏",
+       "en": "Sky to apricot"
+      }
+     },
+     "prism": {
+      "tokens": {
+       "signal": "#8979d0",
+       "signal-fill": "linear-gradient(135deg,#8979d0,#ba7536)",
+       "on-signal": "#14151a",
+       "signal-ink": "#7564b9",
+       "mark": "#e9e5f7"
+      },
+      "sources": [
+       "c5",
+       "c3"
+      ],
+      "original": [
+       "#8f7fd6",
+       "#e0985a"
+      ],
+      "fitted": [
+       "#8979d0",
+       "#ba7536"
+      ],
+      "shift": [
+       -0.019,
+       -0.113
+      ],
+      "text": "ink",
+      "chroma": [
+       [
+        0.128,
+        0.129
+       ],
+       [
+        0.117,
+        0.117
+       ]
+      ],
+      "ink": {
+       "original": "#8f7fd6",
+       "value": "#7564b9",
+       "shift": -0.089
+      },
+      "contrast": {
+       "on": 4.76,
+       "fill": 3.0,
        "ink": 4.54,
-       "mark": 12.11
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "sky",
-     "name": {
-      "zh": "天青",
-      "en": "Sky"
-     },
-     "palette": "sky",
-     "prism": {
-      "tokens": {
-       "signal": "#0076b4",
-       "on-signal": "#f0f9ff",
-       "signal-ink": "#0076b4",
-       "mark": "#dfeef7"
-      },
-      "oklch": [
-       0.543,
-       0.13,
-       242.5
-      ],
-      "contrast": {
-       "on": 4.63,
-       "fill": 4.03,
-       "ink": 4.57,
-       "mark": 15.37
+       "mark": 14.77
       },
       "pass": {
        "on": true,
@@ -873,533 +949,49 @@
      },
      "aurora": {
       "tokens": {
-       "signal": "#0076b4",
-       "on-signal": "#f0f9ff",
-       "signal-ink": "#0088cc",
-       "mark": "#1f303e"
+       "signal": "#6fb7ff",
+       "signal-fill": "linear-gradient(135deg,#6fb7ff,#ffab5e)",
+       "on-signal": "#0b0b0d",
+       "signal-ink": "#6fb7ff",
+       "mark": "#243243"
       },
-      "oklch": [
-       0.543,
-       0.13,
-       242.5
+      "sources": [
+       "c5",
+       "c3"
       ],
-      "contrast": {
-       "on": 4.63,
-       "fill": 3.21,
-       "ink": 4.5,
-       "mark": 12.22
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "blue",
-     "name": {
-      "zh": "蓝",
-      "en": "Blue"
-     },
-     "palette": "blue",
-     "prism": {
-      "tokens": {
-       "signal": "#1761fd",
-       "on-signal": "#eff6ff",
-       "signal-ink": "#1761fd",
-       "mark": "#e4ecf7"
-      },
-      "oklch": [
-       0.555,
-       0.242,
-       262.6
+      "original": [
+       "#6fb7ff",
+       "#ffab5e"
       ],
-      "contrast": {
-       "on": 4.63,
-       "fill": 4.12,
-       "ink": 4.67,
-       "mark": 15.31
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#408fff",
-       "on-signal": "#162456",
-       "signal-ink": "#408fff",
-       "mark": "#232d47"
-      },
-      "oklch": [
-       0.658,
-       0.184,
-       257.8
+      "fitted": [
+       "#6fb7ff",
+       "#ffab5e"
       ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 4.97,
-       "ink": 5.5,
-       "mark": 12.32
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    }
-   ]
-  },
-  {
-   "id": "soft",
-   "name": {
-    "zh": "柔和本色",
-    "en": "Soft native"
-   },
-   "character": {
-    "zh": "与本色同一组色相、同一放法，饱和度降到 Tailwind 的七成，接近两套主题分类色的分量。",
-    "en": "The same hues and placement as Native with chroma at 70% of Tailwind's, close to the weight of the themes' category colours."
-   },
-   "method": "tailwind-ramp",
-   "chromaScale": 0.7,
-   "default": "violet",
-   "accents": [
-    {
-     "id": "indigo",
-     "name": {
-      "zh": "靛蓝",
-      "en": "Indigo"
-     },
-     "palette": "indigo",
-     "prism": {
-      "tokens": {
-       "signal": "#5b60d3",
-       "on-signal": "#eff2fb",
-       "signal-ink": "#5b60d3",
-       "mark": "#e8ebf4"
-      },
-      "oklch": [
-       0.547,
-       0.174,
-       277.1
+      "shift": [
+       0.0,
+       0.0
       ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 4.22,
-       "ink": 4.79,
-       "mark": 15.3
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#5b60d3",
-       "on-signal": "#eff2fb",
-       "signal-ink": "#6e78dd",
-       "mark": "#2a2c41"
-      },
-      "oklch": [
-       0.547,
-       0.174,
-       277.1
+      "text": "on-c",
+      "chroma": [
+       [
+        0.127,
+        0.127
+       ],
+       [
+        0.136,
+        0.136
+       ]
       ],
+      "ink": {
+       "original": "#6fb7ff",
+       "value": "#6fb7ff",
+       "shift": 0.0
+      },
       "contrast": {
-       "on": 4.62,
-       "fill": 3.06,
-       "ink": 4.5,
-       "mark": 12.34
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "violet",
-     "name": {
-      "zh": "紫",
-      "en": "Violet"
-     },
-     "palette": "violet",
-     "prism": {
-      "tokens": {
-       "signal": "#7c55d7",
-       "on-signal": "#f5f3fc",
-       "signal-ink": "#7c55d7",
-       "mark": "#ebeaf3"
-      },
-      "oklch": [
-       0.559,
-       0.19,
-       293.0
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 4.14,
-       "ink": 4.7,
-       "mark": 15.28
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#7c55d7",
-       "on-signal": "#f5f3fc",
-       "signal-ink": "#8c6ee1",
-       "mark": "#2e2946"
-      },
-      "oklch": [
-       0.559,
-       0.19,
-       293.0
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 3.12,
-       "ink": 4.53,
-       "mark": 12.45
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "pink",
-     "name": {
-      "zh": "粉",
-      "en": "Pink"
-     },
-     "palette": "pink",
-     "prism": {
-      "tokens": {
-       "signal": "#bf406e",
-       "on-signal": "#fbf3f7",
-       "signal-ink": "#bf406e",
-       "mark": "#f2e8ee"
-      },
-      "oklch": [
-       0.563,
-       0.167,
-       1.8
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 4.11,
-       "ink": 4.66,
-       "mark": 15.24
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#bf406e",
-       "on-signal": "#fbf3f7",
-       "signal-ink": "#d45389",
-       "mark": "#3f252c"
-      },
-      "oklch": [
-       0.563,
-       0.167,
-       1.8
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 3.15,
-       "ink": 4.51,
-       "mark": 12.53
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": true
-     }
-    },
-    {
-     "id": "amber",
-     "name": {
-      "zh": "杏",
-      "en": "Amber"
-     },
-     "palette": "amber",
-     "prism": {
-      "tokens": {
-       "signal": "#a85d31",
-       "on-signal": "#fefbef",
-       "signal-ink": "#a85d31",
-       "mark": "#f3ecce"
-      },
-      "oklch": [
-       0.557,
-       0.114,
-       49.1
-      ],
-      "contrast": {
-       "on": 4.74,
-       "fill": 4.01,
-       "ink": 4.55,
-       "mark": 15.37
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#aa5f31",
-       "on-signal": "#fefbef",
-       "signal-ink": "#bb6e37",
-       "mark": "#3a2922"
-      },
-      "oklch": [
-       0.563,
-       0.115,
-       50.1
-      ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 3.31,
-       "ink": 4.51,
-       "mark": 12.47
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "emerald",
-     "name": {
-      "zh": "薄荷",
-      "en": "Emerald"
-     },
-     "palette": "emerald",
-     "prism": {
-      "tokens": {
-       "signal": "#327e61",
-       "on-signal": "#effbf6",
-       "signal-ink": "#327e61",
-       "mark": "#ddf1e6"
-      },
-      "oklch": [
-       0.537,
-       0.089,
-       165.1
-      ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 3.99,
-       "ink": 4.53,
-       "mark": 15.45
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#327e61",
-       "on-signal": "#effbf6",
-       "signal-ink": "#3a916d",
-       "mark": "#23312c"
-      },
-      "oklch": [
-       0.537,
-       0.089,
-       165.1
-      ],
-      "contrast": {
-       "on": 4.61,
-       "fill": 3.24,
-       "ink": 4.55,
-       "mark": 12.25
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "sky",
-     "name": {
-      "zh": "天青",
-      "en": "Sky"
-     },
-     "palette": "sky",
-     "prism": {
-      "tokens": {
-       "signal": "#3176a6",
-       "on-signal": "#f2f9fd",
-       "signal-ink": "#3176a6",
-       "mark": "#e3edf3"
-      },
-      "oklch": [
-       0.544,
-       0.102,
-       242.4
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 4.01,
-       "ink": 4.55,
-       "mark": 15.34
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#3176a6",
-       "on-signal": "#f2f9fd",
-       "signal-ink": "#3888bc",
-       "mark": "#242f39"
-      },
-      "oklch": [
-       0.544,
-       0.102,
-       242.4
-      ],
-      "contrast": {
-       "on": 4.62,
-       "fill": 3.22,
-       "ink": 4.52,
-       "mark": 12.3
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     }
-    },
-    {
-     "id": "blue",
-     "name": {
-      "zh": "蓝",
-      "en": "Blue"
-     },
-     "palette": "blue",
-     "prism": {
-      "tokens": {
-       "signal": "#386ad3",
-       "on-signal": "#f1f6fc",
-       "signal-ink": "#386ad3",
-       "mark": "#e6ecf3"
-      },
-      "oklch": [
-       0.548,
-       0.171,
-       262.9
-      ],
-      "contrast": {
-       "on": 4.63,
-       "fill": 4.11,
-       "ink": 4.66,
-       "mark": 15.33
-      },
-      "pass": {
-       "on": true,
-       "fill": true,
-       "ink": true,
-       "mark": true
-      },
-      "cobalt": false,
-      "nearBad": false
-     },
-     "aurora": {
-      "tokens": {
-       "signal": "#5a92e3",
-       "on-signal": "#1c2749",
-       "signal-ink": "#5a92e3",
-       "mark": "#262d40"
-      },
-      "oklch": [
-       0.658,
-       0.135,
-       257.6
-      ],
-      "contrast": {
-       "on": 4.64,
-       "fill": 5.02,
-       "ink": 5.55,
-       "mark": 12.37
+       "on": 9.1,
+       "fill": 7.33,
+       "ink": 8.26,
+       "mark": 11.75
       },
       "pass": {
        "on": true,
@@ -1413,710 +1005,5 @@
     }
    ]
   }
- ],
- "reference": {
-  "id": "reference",
-  "name": {
-   "zh": "shadcn 原值",
-   "en": "shadcn as shipped"
-  },
-  "character": {
-   "zh": "shadcn/ui 现行主题的原始取值：亮色用 600 阶（蓝用 700），暗色用 500 阶，字色是同色板的 50 阶；高亮底色用中性灰。只作对照，不是候选。",
-   "en": "shadcn/ui's current theme values as shipped: step 600 in light (blue 700), step 500 in dark, text in the palette's step 50; highlight backgrounds neutral. For comparison only, not a candidate."
-  },
-  "method": "reference",
-  "default": "violet",
-  "accents": [
-   {
-    "id": "blue",
-    "name": {
-     "zh": "blue",
-     "en": "blue"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#1447e6",
-      "on-signal": "#eff6ff",
-      "signal-ink": "#1447e6",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.488,
-      0.243,
-      264.4
-     ],
-     "contrast": {
-      "on": 6.28,
-      "fill": 5.58,
-      "ink": 6.32,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": true,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "blue-700",
-      "primary-foreground": "blue-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#1447e6",
-      "on-signal": "#eff6ff",
-      "signal-ink": "#1447e6",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.488,
-      0.243,
-      264.4
-     ],
-     "contrast": {
-      "on": 6.28,
-      "fill": 2.32,
-      "ink": 2.57,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": true,
-      "fill": false,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": true,
-     "nearBad": false,
-     "steps": {
-      "primary": "blue-700",
-      "primary-foreground": "blue-50"
-     }
-    }
-   },
-   {
-    "id": "teal",
-    "name": {
-     "zh": "teal",
-     "en": "teal"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#009588",
-      "on-signal": "#f0fdfa",
-      "signal-ink": "#009588",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.602,
-      0.107,
-      184.1
-     ],
-     "contrast": {
-      "on": 3.56,
-      "fill": 3.03,
-      "ink": 3.44,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "teal-600",
-      "primary-foreground": "teal-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#00baa7",
-      "on-signal": "#f0fdfa",
-      "signal-ink": "#00baa7",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.708,
-      0.127,
-      182.2
-     ],
-     "contrast": {
-      "on": 2.35,
-      "fill": 6.47,
-      "ink": 7.16,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "teal-500",
-      "primary-foreground": "teal-50"
-     }
-    }
-   },
-   {
-    "id": "green",
-    "name": {
-     "zh": "green",
-     "en": "green"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#62a400",
-      "on-signal": "#f7fee7",
-      "signal-ink": "#62a400",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.649,
-      0.181,
-      132.3
-     ],
-     "contrast": {
-      "on": 2.97,
-      "fill": 2.51,
-      "ink": 2.85,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": false,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "lime-600",
-      "primary-foreground": "lime-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#62a400",
-      "on-signal": "#f7fee7",
-      "signal-ink": "#62a400",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.649,
-      0.181,
-      132.3
-     ],
-     "contrast": {
-      "on": 2.97,
-      "fill": 5.15,
-      "ink": 5.7,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "lime-600",
-      "primary-foreground": "lime-50"
-     }
-    }
-   },
-   {
-    "id": "amber",
-    "name": {
-     "zh": "amber",
-     "en": "amber"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#dd7400",
-      "on-signal": "#fffbeb",
-      "signal-ink": "#dd7400",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.666,
-      0.163,
-      55.9
-     ],
-     "contrast": {
-      "on": 3.08,
-      "fill": 2.61,
-      "ink": 2.96,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": false,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "amber-600",
-      "primary-foreground": "amber-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#f99c00",
-      "on-signal": "#fffbeb",
-      "signal-ink": "#f99c00",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.77,
-      0.169,
-      68.0
-     ],
-     "contrast": {
-      "on": 2.07,
-      "fill": 7.38,
-      "ink": 8.17,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "amber-500",
-      "primary-foreground": "amber-50"
-     }
-    }
-   },
-   {
-    "id": "orange",
-    "name": {
-     "zh": "orange",
-     "en": "orange"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#f05100",
-      "on-signal": "#fff7ed",
-      "signal-ink": "#f05100",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.647,
-      0.207,
-      39.2
-     ],
-     "contrast": {
-      "on": 3.36,
-      "fill": 2.91,
-      "ink": 3.3,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": false,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": true,
-     "steps": {
-      "primary": "orange-600",
-      "primary-foreground": "orange-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#fe6e00",
-      "on-signal": "#fff7ed",
-      "signal-ink": "#fe6e00",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.705,
-      0.197,
-      46.3
-     ],
-     "contrast": {
-      "on": 2.66,
-      "fill": 5.61,
-      "ink": 6.21,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "orange-500",
-      "primary-foreground": "orange-50"
-     }
-    }
-   },
-   {
-    "id": "rose",
-    "name": {
-     "zh": "rose",
-     "en": "rose"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#e70044",
-      "on-signal": "#fff1f2",
-      "signal-ink": "#e70044",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.588,
-      0.236,
-      17.9
-     ],
-     "contrast": {
-      "on": 4.27,
-      "fill": 3.83,
-      "ink": 4.34,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": true,
-     "steps": {
-      "primary": "rose-600",
-      "primary-foreground": "rose-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#ff2357",
-      "on-signal": "#fff1f2",
-      "signal-ink": "#ff2357",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.645,
-      0.244,
-      16.4
-     ],
-     "contrast": {
-      "on": 3.4,
-      "fill": 4.25,
-      "ink": 4.7,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": true,
-     "steps": {
-      "primary": "rose-500",
-      "primary-foreground": "rose-50"
-     }
-    }
-   },
-   {
-    "id": "red",
-    "name": {
-     "zh": "red",
-     "en": "red"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#e40014",
-      "on-signal": "#fef2f2",
-      "signal-ink": "#e40014",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.578,
-      0.236,
-      27.6
-     ],
-     "contrast": {
-      "on": 4.46,
-      "fill": 3.98,
-      "ink": 4.51,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": true,
-     "steps": {
-      "primary": "red-600",
-      "primary-foreground": "red-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#fb2c36",
-      "on-signal": "#fef2f2",
-      "signal-ink": "#fb2c36",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.638,
-      0.237,
-      25.4
-     ],
-     "contrast": {
-      "on": 3.48,
-      "fill": 4.16,
-      "ink": 4.6,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "red-500",
-      "primary-foreground": "red-50"
-     }
-    }
-   },
-   {
-    "id": "purple",
-    "name": {
-     "zh": "purple",
-     "en": "purple"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#9810fa",
-      "on-signal": "#faf5ff",
-      "signal-ink": "#9810fa",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.558,
-      0.288,
-      302.3
-     ],
-     "contrast": {
-      "on": 5.16,
-      "fill": 4.52,
-      "ink": 5.13,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": true,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "purple-600",
-      "primary-foreground": "purple-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#ac4bff",
-      "on-signal": "#faf5ff",
-      "signal-ink": "#ac4bff",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.626,
-      0.253,
-      304.6
-     ],
-     "contrast": {
-      "on": 3.76,
-      "fill": 3.92,
-      "ink": 4.34,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "purple-500",
-      "primary-foreground": "purple-50"
-     }
-    }
-   },
-   {
-    "id": "violet",
-    "name": {
-     "zh": "violet",
-     "en": "violet"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#7f22fe",
-      "on-signal": "#f5f3ff",
-      "signal-ink": "#7f22fe",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.54,
-      0.281,
-      292.9
-     ],
-     "contrast": {
-      "on": 5.37,
-      "fill": 4.81,
-      "ink": 5.45,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": true,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "violet-600",
-      "primary-foreground": "violet-50"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#8d54ff",
-      "on-signal": "#f5f3ff",
-      "signal-ink": "#8d54ff",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.603,
-      0.239,
-      293.2
-     ],
-     "contrast": {
-      "on": 3.95,
-      "fill": 3.65,
-      "ink": 4.04,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": false,
-      "fill": true,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "violet-500",
-      "primary-foreground": "violet-50"
-     }
-    }
-   },
-   {
-    "id": "yellow",
-    "name": {
-     "zh": "yellow",
-     "en": "yellow"
-    },
-    "prism": {
-     "tokens": {
-      "signal": "#fac800",
-      "on-signal": "#733e0a",
-      "signal-ink": "#fac800",
-      "mark": "#f5f5f5"
-     },
-     "oklch": [
-      0.852,
-      0.174,
-      90.4
-     ],
-     "contrast": {
-      "on": 5.5,
-      "fill": 1.29,
-      "ink": 1.46,
-      "mark": 16.72
-     },
-     "pass": {
-      "on": true,
-      "fill": false,
-      "ink": false,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "yellow-400",
-      "primary-foreground": "yellow-900"
-     }
-    },
-    "aurora": {
-     "tokens": {
-      "signal": "#edb200",
-      "on-signal": "#733e0a",
-      "signal-ink": "#edb200",
-      "mark": "#404040"
-     },
-     "oklch": [
-      0.796,
-      0.163,
-      84.5
-     ],
-     "contrast": {
-      "on": 4.53,
-      "fill": 8.27,
-      "ink": 9.16,
-      "mark": 9.36
-     },
-     "pass": {
-      "on": true,
-      "fill": true,
-      "ink": true,
-      "mark": true
-     },
-     "cobalt": false,
-     "nearBad": false,
-     "steps": {
-      "primary": "yellow-500",
-      "primary-foreground": "yellow-900"
-     }
-    }
-   }
-  ]
- }
+ ]
 }

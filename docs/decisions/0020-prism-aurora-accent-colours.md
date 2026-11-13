@@ -2,23 +2,25 @@
 
 Purpose: the Prism and Aurora themes read as coloured themes in the character they already have, and a person using a product built on this template can choose that product's accent from a set of colours, while every text and state the accent carries stays readable.
 
-Status: open. Missing: the owner's choice of variant. Application state: proposal only, round 2. The candidate values, the comparison page and its screenshots exist on branch `theme-accent-proposals`; `core/tokens/themes.json`, `core/dist/` and both templates are unchanged.
+Status: open. Missing: the owner's choice of variant. Application state: proposal only, round 3. The candidate values, the comparison page and its screenshots exist on branch `theme-accent-proposals`; `core/tokens/themes.json`, `core/dist/` and both templates are unchanged.
 
 ## Owner record
 
-Both entries were relayed by the calling session's briefs; the owner's own words were not passed on, so they are paraphrases.
+- 2026-11-12 (relayed as a paraphrase by the calling session's brief): the owner asked for several variants of a saturated, user-selectable accent for Prism and Aurora, because both themes use a black or white accent that contradicts their character.
+- 2026-11-13, after the round-1 screenshots (relayed as a paraphrase): the colours are far too vivid ("过于艳丽", gloss: "too gaudy") and do not match the original themes; take shadcn/ui as the reference for the feel of the colours. All three round-1 variants were rejected in their round-1 form.
+- 2026-11-13, after the round-2 screenshots, the owner's words: 「没什么改变啊 / 你能不能结合原来这两个主题上面的颜色来设计啊」 (gloss: "Nothing really changed. Can't you design it using the colours that are already on these two themes?"). All three round-2 variants are rejected.
 
-- 2026-11-12: the owner asked for several variants of a saturated, user-selectable accent for Prism and Aurora, because both themes use a black or white accent that contradicts their character.
-- 2026-11-13, after seeing the round-1 screenshots: the colours are far too vivid ("过于艳丽", gloss: "too gaudy") and do not match the original themes; take shadcn/ui as the reference for the feel of the colours. The calling session read this as: calm, slightly muted product-UI colours, a neutral base carrying the page, and the accent used sparingly as a confident but not loud colour. All three round-1 variants are rejected in their round-1 form.
+The operative reading of these records is the round-3 principle below; the quotations stay as records.
 
 ## Terms
 
 - **Accent** (主题色): the colour a theme gives to Signal, the small solid colour meaning "this is the current one" (`core/rules/TERMS.md`). In tokens it is `--signal`; the text drawn on it is `--on-signal`.
-- **Accent option**: one selectable accent, identified by an id shared by both themes of the pair, for example `violet`. Each theme gives the id its own values.
+- **Theme colours**: the colours a theme already carries in `core/tokens/themes.json`. For Prism and Aurora these are the **swatch** (the three-stop gradient that represents the theme in the theme picker), the **category colours** `c1`–`c5` (the muted colours UI rule 15 gives categories in coloured themes) and the **Volume colours** (the stops of the theme's Volume card gradient).
+- **Accent option**: one selectable accent. Its id is shared by both themes of the pair, and each theme gives it its own value and its own name; for example the option `c1` is Prism's indigo `c1` and Aurora's violet `c1`.
 - **signal-ink**: the shade of the accent used where the accent is itself text or a thin line on a surface (a link, a focus ring, an active input's line). It equals `--signal` whenever `--signal` already reads on the theme's surfaces.
-- **Tailwind palette, step**: Tailwind CSS's default colour palette has 22 hue families (blue, violet, …), each with eleven steps from 50 (lightest) to 950 (darkest). shadcn/ui's colour themes are named steps of this palette, for example `violet-600`.
-- **OKLCH**: a colour space in which equal lightness looks equally light across hues. L is lightness (0–1), C is chroma, the strength of colour (0 is grey; Tailwind's strongest steps reach about 0.29), h is hue in degrees.
-- **Contrast** is the WCAG 2 contrast ratio. "Text" means 13px body text, so 4.5:1 applies; "non-text" means a state shown by a fill or line, for which WCAG 1.4.11 asks 3:1.
+- **signal-fill**: the paint of the filled accent surfaces (primary button, selected segment and tag, switch on, checkbox on, slider thumb, progress). It equals `--signal` for a solid accent and holds a gradient only in variant B.
+- **OKLCH**: a colour space in which equal lightness looks equally light across hues. L is lightness (0–1), C is chroma, the strength of colour (0 is grey), h is hue in degrees. "Lightness change ΔL" below is a change of L alone, with C and h kept.
+- **Contrast** is the WCAG 2 contrast ratio. "Text" means 13px body text, so 4.5:1 applies, including button labels; "non-text" means a state shown by a fill or line, for which WCAG 1.4.11 asks 3:1.
 
 ## Current state
 
@@ -29,7 +31,17 @@ line 12  prism:  "signal":"#14151a","on-signal":"#fff","sel":"#e6e9f1","mark":"#
 line 17  aurora: "signal":"#f3f3f5","on-signal":"#0b0b0d","sel":"#2a2a31","mark":"#2a2442"
 ```
 
-`core/build.py` turns them into `[data-scheme=prism]{…--signal:#14151a;--on-signal:#fff;…}` in `core/dist/tokens.css`. The two themes' colour lives only in their swatches (`linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)` and `linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)`), their Volume gradients and their muted category colours `c1`–`c5`; everything that marks "current" is black in Prism and white in Aurora.
+`core/build.py` turns them into `[data-scheme=prism]{…--signal:#14151a;--on-signal:#fff;…}` in `core/dist/tokens.css`. The two themes' colour lives only in their theme colours:
+
+| | Prism (light) | Aurora (dark) |
+| --- | --- | --- |
+| Swatch | `linear-gradient(135deg,#5b6fd8,#d9779f,#e0985a)` | `linear-gradient(135deg,#7a4dff,#ff7ab8,#5ac8ff)` |
+| Category colours | `c1 #5b6fd8` `c2 #d9779f` `c3 #e0985a` `c4 #4fb892` `c5 #8f7fd6` | `c1 #8b7bff` `c2 #f06fb0` `c3 #ffab5e` `c4 #4fd6b0` `c5 #6fb7ff` |
+| Volume colours | `#3b3f9e`, `#c6e6f5`, `#a4c3e2` over `#7c8fc9` | `#7a4dff`, `#ff7ab8`, `#5ac8ff` over `#15151c` |
+| Text on category colour `on-c` | `#fff` | `#0b0b0d` |
+| Error colour `bad` | `#d9536f` | `#f06fb0` (equal to `c2`) |
+
+Everything that marks "current" is black in Prism and white in Aurora.
 
 37 lines in `core/styles/` read `var(--signal)` (base.css 11, scenes.css 8, more.css 7, data.css 5, sf.css 6), and further lines read `--on-signal`. They fall into four uses:
 
@@ -42,235 +54,151 @@ line 17  aurora: "signal":"#f3f3f5","on-signal":"#0b0b0d","sel":"#2a2a31","mark"
 
 Story Forge's watching mode (`sf.css` line 64) remaps `--signal` to `--strip-head` (white in both themes) over the black strip; this proposal leaves that remap and `strip-head` unchanged.
 
-## Round 1 and why it was rejected
+## Earlier rounds and why they were rejected
 
-Round 1 (commit `734a881`, screenshots in `/tmp/theme-accent-proposals/`) proposed three variants: Spectrum (eight hues around the colour wheel at one OKLCH lightness, Prism L 0.54 with white text, Aurora L 0.70 with black text), Electric (each hue at its sRGB peak chroma, up to C 0.30) and Iridescent (seven hues from the themes' swatches at one luminance, plus a three-colour wash on the page ground). The owner rejected all three as too vivid and foreign to the original themes. The analysis of the shadcn reference below locates what made them so: on Aurora, Spectrum and Iridescent used luminous colours (L 0.68–0.73) with black text, which glow on black, and Electric reused its peak-chroma values (L up to 0.89); Electric used peak chroma and neon hues (yellow, spring green, cyan); Electric and Iridescent offered hot magenta and orchid; the wash tinted the base; and `--mark` took 18–24% of the accent.
+**Round 1** (commit `734a881`, screenshots in `/tmp/theme-accent-proposals/`) proposed Spectrum (eight hues around the colour wheel at one OKLCH lightness), Electric (each hue at its sRGB peak chroma) and Iridescent (seven hues from the swatches at one luminance, plus a three-colour wash on the page ground). They were rejected as too vivid and foreign to the themes: luminous colours glowing on Aurora's black, neon hues, and a wash that tinted the neutral base.
 
-**The wash is withdrawn.** The owner's direction is to stay with the original themes, and UI rule 2 keeps the base neutral ("Only Signal, Volume and Pattern carry colour or material"). shadcn also keeps every surface neutral. No round-2 variant changes a surface token, so the principle question round 1 raised about rule 2 no longer arises.
+**The wash stays withdrawn.** UI rule 2 keeps the base neutral ("Only Signal, Volume and Pattern carry colour or material"); no variant of round 2 or 3 changes a surface token.
 
-## Reference: shadcn/ui's theme colours
+**Round 2** (commit `0a916fa`, screenshots in `/tmp/theme-accent-proposals-2/`) took shadcn/ui's colour themes as reference: shadcn uses one mid-tone Tailwind palette step as primary, near-white text of the same hue, and neutral surroundings. Its variants (shadcn steps, Native, Soft native) placed Tailwind hue families on their palette ramps at the lightest point that passed the checks. The values read from shadcn and Tailwind on 2026-11-13 stay in `core/proposals/0020-accents/reference.json` as background; no round-3 variant reads them.
 
-Retrieved 2026-11-13, read-only:
+**Why round 2 looked unchanged** (diagnosis by the calling session, confirmed against the round-2 values): every variant defaulted to violet, and every value was re-derived from a Tailwind ramp at one fixed lightness, so all variants rendered as near-identical mid-violet buttons, for example variant C's `#7c55d7` beside shadcn's `#7f22fe`. None of the themes' own colours reached the accent: Prism's indigo `#5b6fd8`, apricot `#e0985a` and mint `#4fb892`, and Aurora's periwinkle `#8b7bff` and sky `#6fb7ff`, appeared nowhere in round 2.
 
-- `https://ui.shadcn.com/themes` now redirects to `https://ui.shadcn.com/create`. Its colour themes are the `.theme-<name>` rules of the page's stylesheet `https://ui.shadcn.com/_next/static/immutable/chunks/3jrb0dof7ejty.css`, read in headless Chromium; each rule names Tailwind palette variables, and the sheet serves those variables as hex (with `lab()` values for wide-gamut screens).
-- `https://ui.shadcn.com/docs/theming` gives the default neutral theme in `oklch()`.
-- `https://tailwindcss.com/docs/colors` (Tailwind CSS v4.3) gives every palette step in `oklch()`. `https://ui.shadcn.com/colors` loads its values in the browser; its fetched text held no values.
+## Round-3 principle
 
-All of these values are stored verbatim in `core/proposals/0020-accents/reference.json`. The theme rules, with the Tailwind value of each primary and the hex the shadcn stylesheet serves:
+The accent options are the themes' own colours. Each option names a theme colour by its token (`c1`, `c3`, …) or by the swatch, and its value is that colour. A theme colour that fails a check is changed in OKLCH lightness only, by the smallest change that passes; chroma and hue are kept, and no colour passes through a Tailwind ramp, a common lightness or a chroma reduction. Where the text on the fill can be one of the theme's own text colours instead, the text colour is chosen so that the fill moves least. The page shows each original value beside its adjusted value.
 
-| Theme | Light primary | Light text | Light ring | Dark primary | Dark text | Dark ring |
-| --- | --- | --- | --- | --- | --- | --- |
-| blue | `blue-700` oklch(48.8% 0.243 264.376) `#1447e6` | `blue-50` `#eff6ff` | neutral | `blue-700` oklch(48.8% 0.243 264.376) `#1447e6` | `blue-50` `#eff6ff` | neutral |
-| teal | `teal-600` oklch(60% 0.118 184.704) `#009588` | `teal-50` `#f0fdfa` | neutral | `teal-500` oklch(70.4% 0.14 182.503) `#00baa7` | `teal-50` `#f0fdfa` | neutral |
-| green | `lime-600` oklch(64.8% 0.2 131.684) `#62a400` | `lime-50` `#f7fee7` | `lime-400` | `lime-600` oklch(64.8% 0.2 131.684) `#62a400` | `lime-50` `#f7fee7` | `lime-900` |
-| amber | `amber-600` oklch(66.6% 0.179 58.318) `#dd7400` | `amber-50` `#fffbeb` | `amber-400` | `amber-500` oklch(76.9% 0.188 70.08) `#f99c00` | `amber-50` `#fffbeb` | `amber-900` |
-| orange | `orange-600` oklch(64.6% 0.222 41.116) `#f05100` | `orange-50` `#fff7ed` | `orange-400` | `orange-500` oklch(70.5% 0.213 47.604) `#fe6e00` | `orange-50` `#fff7ed` | `orange-900` |
-| rose | `rose-600` oklch(58.6% 0.253 17.585) `#e70044` | `rose-50` `#fff1f2` | `rose-400` | `rose-500` oklch(64.5% 0.246 16.439) `#ff2357` | `rose-50` `#fff1f2` | `rose-900` |
-| red | `red-600` oklch(57.7% 0.245 27.325) `#e40014` | `red-50` `#fef2f2` | `red-400` | `red-500` oklch(63.7% 0.237 25.331) `#fb2c36` | `red-50` `#fef2f2` | `red-900` |
-| purple | `purple-600` oklch(55.8% 0.288 302.321) `#9810fa` | `purple-50` `#faf5ff` | `purple-400` | `purple-500` oklch(62.7% 0.265 303.9) `#ac4bff` | `purple-50` `#faf5ff` | `purple-900` |
-| violet | `violet-600` oklch(54.1% 0.281 293.009) `#7f22fe` | `violet-50` `#f5f3ff` | `violet-400` | `violet-500` oklch(60.6% 0.25 292.717) `#8d54ff` | `violet-50` `#f5f3ff` | `violet-900` |
-| yellow | `yellow-400` oklch(85.2% 0.199 91.936) `#fac800` | `yellow-900` `#733e0a` | `yellow-400` | `yellow-500` oklch(79.5% 0.184 86.047) `#edb200` | `yellow-900` `#733e0a` | `yellow-900` |
+Each part serves the purpose: taking the values from the theme makes the accent belong to the theme by construction (the owner's round-3 direction); moving lightness only keeps the colour's identity, its hue and strength, while making it readable; preferring a text-colour change keeps more fills at their original value.
 
-The neutral base the themes sit on (`:root` / `.dark` of the same stylesheet): background `#fff` / `#0a0a0a`, card `#fff` / `#171717`, accent (the hover and selected-row background) `#f5f5f5` / `#404040`, selection `#000` / `#e5e5e5`, ring `#a1a1a1` / `#737373`. All have chroma 0.
+## Checks every option passes
 
-### What makes the shadcn feel
+Each check states which part of the purpose it serves. `core/proposals/0020-accents/build.py` checks 1–5 for every value and reports any miss in its tables; all thresholds and bands are data in `variants.json`.
 
-1. **Only the primary and the ring carry hue.** Surfaces, hover and selected-row backgrounds and text selection are neutral. The accent is the one coloured note on a grey page.
-2. **Light: a mid-tone step with near-white text of the same hue.** Eight of ten themes use step 600 (blue uses 700, yellow uses 400 with dark text): OKLCH L 0.49–0.67, C 0.12 (teal) to 0.29 (purple). The text is the palette's step 50, for example `violet-50` `#f5f3ff` on `violet-600` `#7f22fe`.
-3. **Dark: one step lighter, same text.** Seven of ten themes move from step 600 to 500; blue and green keep their step, and yellow goes from 400 to 500. Dark primaries span L 0.49–0.80. Because the text stays step 50, its contrast falls: on our Aurora values it is 2.07:1 (amber) to 3.95:1 (violet); only blue (6.28:1) and yellow (4.53:1, dark text) reach 4.5:1. The dark primary is still a mid-tone, not a pale glow.
-4. **The ring is a softer shade:** step 400 in light, step 900 in dark; blue and teal leave the neutral ring.
-5. **The hue list is the familiar product set:** blue, teal, green (Tailwind lime), amber, orange, rose, red, purple, violet, yellow. No magenta, no neon cyan, no spring green.
+1. **Text on the fill reaches 4.5:1** (a button label is readable). For a gradient, the lowest contrast along the whole gradient counts, sampled at 21 points. The 3:1 large-text threshold is not used for button labels.
+2. **The fill reaches 3:1 against ground, app, card, sunk and raise** (a switch, checkbox, indicator or progress state is visible on every surface it sits on).
+3. **signal-ink reaches 4.5:1 against app and card** (a link and a focus line are readable). signal-ink is the option's colour (for a gradient, its first stop) moved by the smallest lightness change that passes.
+4. **The theme's ink on `--mark` reaches 7:1** (the script line being read stays comfortable to read). `--mark` is the option's colour mixed into the theme's app surface at 20%, the proportion production marks already use for `c1`.
+5. **No cobalt on black** (UI rule 1; decision 0001). On Aurora, no accent with OKLCH hue 245–275 may be darker than lightness 0.62.
+6. **Grey `--sel` still means selected** (UI rule 6): only Signal and `--mark` change.
+7. **The pair shares option ids** (UI rule 1), so switching Prism to Aurora keeps the chosen option.
 
-Comparison with round 1: shadcn's light primaries are as chromatic as round-1 Spectrum's Prism values (`violet-600` L 0.541 C 0.281; Spectrum violet L 0.54 C 0.26). shadcn's calm therefore comes from points 1, 3 and 5 (neutral surroundings, a mid-tone in dark, no neon hues), not from low chroma on a light page. A variant that only copies shadcn's chroma brings back round-1's Prism intensity, which the owner rejected; this is why variant C lowers chroma as well.
+## How a theme colour is fitted
 
-shadcn's own values on Prism and Aurora fail the checks below in many places, mostly text contrast (table "shadcn as shipped" at the end of the variants). Every round-2 variant therefore keeps shadcn's palette and placement idea but moves each accent along its Tailwind palette until all checks pass.
+For each option and theme, `build.py` tries each of the theme's own text colours (`on-c`, then `ink`). For each, it moves each fill colour by the smallest lightness change, in steps of 0.001 and at most 0.45, that passes checks 1, 2 and 5. The text colour whose largest move is smaller wins; a tie goes to `on-c`. A gradient must also pass between its stops, where sRGB mixing can darken it; if it does not, its stops are fitted again against a text threshold raised by 0.05 at a time until the whole gradient passes.
 
+Worked example 1, Prism `c3` apricot `#e0985a` (OKLCH L 0.739, C 0.117, h 60). As a fill it reaches only 1.95:1 against Prism's darkest surface `sunk` `#e6e8ee`, so it must darken whatever text it carries. With Prism's `on-c` `#fff` as text it would have to darken until white reaches 4.5:1; with Prism's `ink` `#14151a` it only has to reach the fill check. The `ink` route wins: L 0.739 → 0.624 (ΔL −0.113), value `#ba7536`, fill 3.01:1, `ink` text on it 4.94:1, C still 0.117. As link text on white `#ba7536` reaches only 3.42:1, so signal-ink moves further, to `#a4611e` (ΔL −0.181), 4.51:1.
 
-## Constraints each variant is checked against
+Worked example 2, Prism `c1` indigo `#5b6fd8`. White text on it reaches 4.46:1, just below 4.5. Darkening by ΔL −0.002 gives `#5a6ed7` with white text at 4.52:1 and fill 3.69:1; the colour is visibly unchanged. On the card `#f5f6f9` it reaches 4.18:1 as link text, so signal-ink is `#5568d1` (ΔL −0.022), 4.53:1.
 
-Each constraint states which part of the purpose it serves. `build.py` checks constraints 1–5 for every value and reports a miss in the tables.
+Worked example 3, Aurora `c1` violet `#8b7bff`. Aurora's `on-c` `#0b0b0d` on it reaches 5.97:1, the fill reaches 4.81:1 against Aurora's lightest surface `raise` `#222227`, and as link text 5.32:1. Nothing moves. All four Aurora category options pass unchanged in the same way.
 
-1. **Text on the accent reaches 4.5:1** (readable).
-2. **The accent as a fill reaches 3:1 against ground, app, card, sunk and raise** (a switch, checkbox, indicator or progress state is visible).
-3. **The accent as link text or focus line reaches 4.5:1 against app and card.** Where the fill does not, the option carries a lighter or darker `signal-ink` from the same palette.
-4. **The theme's ink on `--mark` reaches 7:1** (the script line being read stays comfortable to read).
-5. **No cobalt on black** (UI rule 1; decision 0001 decision 2: cobalt on black reads corporate). Operationalised in `variants.json`: on Aurora, no accent with OKLCH hue 245–275 is darker than lightness 0.62. This is why every Aurora "blue" below is a lighter blue with dark text; shadcn's own `blue-700` on Aurora is flagged.
-6. **Grey `--sel` still means selected** (UI rule 6); only Signal and `--mark` change, and `--mark` stays a faint tint, so UI rule 2's "one Signal per region" still limits how much accent appears.
-7. **The pair shares option ids** (UI rule 1), so switching Prism to Aurora keeps the chosen hue.
+Worked example 4, Aurora's swatch as a gradient. Its first stop `#7a4dff` carries `#0b0b0d` at only 4.06:1, so it lightens by ΔL +0.022 to `#7f5aff` (4.50:1). sRGB cannot hold its original chroma at that lightness, so C falls from 0.247 to 0.232, the only chroma change in round 3. The pink `#ff7ab8` and sky `#5ac8ff` stops pass unchanged.
 
-One conflict is reported rather than excluded: an accent within 30° of OKLCH hue of the theme's error colour `bad` (Prism `#d9536f`, hue 11; Aurora `#f06fb0`, hue 351) makes an input's focus line look like its error line. The tables mark these "near bad".
+## The error-colour clash
 
-## How an accent is placed on its palette (all round-2 variants)
+Aurora's `c2` `#f06fb0` is its error colour `bad`, and Prism's `c2` `#d9779f` (hue 355) is 16° from Prism's `bad` `#d9536f` (hue 11). With `c2` as accent, a confirm button and a delete action, or an input's focus line and its error line, would be the same colour.
 
-Each option names a Tailwind palette. The palette's eleven steps form a ramp of OKLCH lightness, chroma and hue; a point between two steps is interpolated linearly in lightness. A variant may scale the ramp's chroma. On each theme the accent is the **lightest point of the ramp** that carries the palette's step-50 text at 4.6:1 (4.5 plus a 0.1 margin), reaches 3:1 as a fill and is not cobalt; on Prism that point must also read as link text, so there `signal-ink` equals `signal`. On Aurora, if no point carries light text, the accent is the darkest point that carries the palette's step-950 text, and `signal-ink` is the darkest point at or above the accent that reads as text. `--mark` is the ramp point at L 0.94 on Prism and L 0.30 on Aurora, with chroma × 0.6 and × 0.5 of the variant's.
+Decision: **`c2` is offered in neither theme.** Aurora's case is an identity, not a resemblance, so `c2` cannot be an Aurora accent; because the pair shares option ids (check 7), an id offered only in Prism would leave Aurora without a value for it, so it is withdrawn from both. Keeping `c2` with the rule "an error state always shows its message text" was rejected for Aurora: that rule keeps the error readable but cannot stop a pink primary button from reading as a destructive one.
 
-This keeps shadcn's idea (a mid-tone of the palette with near-white text of its own hue in both themes, a separate lighter shade for text in dark, neutral surroundings) and places each colour exactly where the checks allow instead of on a fixed step.
+Variant B's default gradient keeps the swatch's pink middle stop, which the build flags "near bad". It is kept because the pink is the centre of each theme's signature gradient and appears only inside filled surfaces: every line and link uses signal-ink, which is the first stop's indigo or violet, so an input's focus line never looks like its error line. Acceptance criterion 8 makes the error message text mandatory as well.
 
-Worked example, violet in variant A (Tailwind chroma). The ramp's steps 500 and 600 are `oklch(60.6% 0.25 292.717)` and `oklch(54.1% 0.281 293.009)`. Scanning down from L 0.95, the first point where `violet-50` text reaches 4.6:1 is L 0.57, colour `#853eff`: text 4.64:1, fill 4.15:1 on Prism's darkest surface, link text 4.70:1. On Aurora the same point qualifies (fill 3.11:1 against `raise`), so the button is the same `#853eff`, but as link text on Aurora's card it reaches only 3.45:1, so `signal-ink` moves up the ramp to `#9262ff` (4.52:1). For comparison, shadcn ships `#7f22fe` (step 600, text 5.37:1) on light and `#8d54ff` (step 500, text 3.95:1) on dark.
+## Why there is no Volume variant
 
-Worked example, blue on Aurora. Every blue point that carries light text has L below 0.62 in hue 260–264, which is cobalt on black, so the accent falls back to dark text: `#408fff` (L 0.66) with `blue-950` `#162456` text, 4.64:1.
+Brief 3 allowed a variant drawn from the Volume colours if it gave a distinctly different character. It does not:
 
-## How the choice is exposed (common to all variants)
-
-1. **Data.** The Prism and Aurora entries in `core/tokens/themes.json` gain an `accents` object; the other four themes have none. Constructed example for variant C's default:
-
-   ```json
-   "accents":{"default":"violet","options":[
-     {"id":"violet","name":{"zh":"紫","en":"Violet"},
-      "tokens":{"signal":"#7c55d7","on-signal":"#f5f3fc","signal-ink":"#7c55d7","mark":"#ebeaf3"}}
-   ]}
-   ```
-
-   (Aurora's violet option: `"signal":"#7c55d7","on-signal":"#f5f3fc","signal-ink":"#8c6ee1","mark":"#2e2946"`.) The theme's own `tokens.signal`, `tokens.on-signal`, `tokens.signal-ink` and `tokens.mark` equal its default option's values, so a page without a choice shows the default accent.
-2. **Generated CSS.** `core/build.py` writes one rule per option after the theme rules: `[data-scheme=prism][data-accent=violet]{--signal:#7c55d7;--on-signal:#f5f3fc;--signal-ink:#7c55d7;--mark:#ebeaf3}`. Components keep reading the tokens; no component names an accent.
-3. **Selection.** The page sets `data-accent="<id>"` on `<html>` next to `data-scheme`. An unknown id, or a theme without `accents`, matches no rule and leaves the theme's default; the attribute is kept, so switching back to Prism restores the choice.
-4. **Persistence.** The handbook stores the id under `localStorage` key `accent` and accepts `#accent=<id>` in the URL, as it already does for `scheme`, `lang` and `device`, and passes it to the phone frame with the scheme. A product stores the id in its own user settings and writes the attribute.
-5. **Picker.** The handbook top bar shows the options as compact dots after the theme dots, only while the scheme has `accents`, with one sliding indicator (UI rule 19).
-6. **Names.** Option names enter the dictionary the way theme names do (`core/build.py` `dictionary()`).
-7. **signal-ink** is needed by every round-2 variant on Aurora. It becomes a token of every theme (equal to `signal` in the four themes without accents), and the line declarations listed under "Current state" read `var(--signal-ink)` instead of `var(--signal)`.
+- Prism's Volume colours are one blue family: `#3b3f9e` (h 276), `#7c8fc9` (h 270), `#a4c3e2` (h 249) and `#c6e6f5` (h 228). The deep indigo `#3b3f9e` is `c1`'s hue (h 272) at lower lightness, so as an accent it would read as a darker `c1`; the two light stops reach only 1.07:1 and 1.49:1 as fills and would have to darken into the same blue.
+- Aurora's Volume colours are exactly its swatch colours, so an Aurora Volume variant is variant B.
 
 ## Variants
 
-All values are derived by `core/proposals/0020-accents/build.py` from `variants.json`, `reference.json` and the production surfaces in `core/tokens/themes.json`; the tables are its `values.md` output at the time of writing. Columns per theme: `signal` with its OKLCH L, C and h; `on-signal` and its contrast; the fill's lowest contrast against ground, app, card, sunk and raise; `signal-ink` and its lowest contrast against app and card; `mark` and the theme's ink on it. Thresholds: on 4.5, fill 3.0, ink 4.5, mark 7.0; a miss is marked ✗.
+All values are derived by `core/proposals/0020-accents/build.py` from `variants.json` and the production values in `core/tokens/themes.json`; the tables below are its `values.md` output. Per theme: the theme colour; the fitted fill and its lightness change (0 = unchanged); the text colour on the fill, named by the theme token it comes from, and its lowest contrast; the fill's lowest contrast against ground, app, card, sunk and raise; signal-ink with its change and lowest contrast against app and card; `mark` and the theme's ink on it. Thresholds: text 4.5, fill 3.0, ink 4.5, mark 7.0. Every value passes; no value is cobalt.
 
-### Variant A: shadcn steps (shadcn 色阶)
+### Variant A: Category colours (分类色), recommended
 
-shadcn's own hue list without red (shadcn's and our error colour) and yellow (it only carries dark text, and amber covers the family): blue, teal, green (Tailwind lime, as shadcn uses), amber, orange, rose, purple, violet. Tailwind's own chroma.
+The theme's own category colours are the selectable accents, as solid fills; Prism and Aurora each use their own value. Options `c1`, `c3`, `c4`, `c5`; the default is `c1`, each theme's first category colour and the first stop of its swatch.
 
-| Accent | Theme | signal | OKLCH L C h | on-signal | on | fill | signal-ink | ink | mark | ink on mark | near bad |
+| Option | Theme | theme colour | fitted fill | ΔL | text | on | fill | signal-ink (ΔL) | ink | mark | ink on mark |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 蓝 Blue `blue` (blue) | prism | `#1761fd` | 0.56 0.242 263 | `#eff6ff` | 4.63 | 4.12 | `#1761fd` | 4.67 | `#e4ecf7` | 15.31 |  |
-| 蓝 Blue `blue` (blue) | aurora | `#408fff` | 0.66 0.184 258 | `#162456` | 4.64 | 4.97 | `#408fff` | 5.50 | `#232d47` | 12.32 |  |
-| 青 Teal `teal` (teal) | prism | `#007f76` | 0.54 0.094 186 | `#f0fdfa` | 4.69 | 3.99 | `#007f76` | 4.52 | `#d0f4ec` | 15.48 |  |
-| 青 Teal `teal` (teal) | aurora | `#008077` | 0.54 0.095 186 | `#f0fdfa` | 4.62 | 3.28 | `#009286` | 4.55 | `#1f3231` | 12.16 |  |
-| 绿 Green `green` (lime) | prism | `#4d7e00` | 0.54 0.148 131 | `#f7fee7` | 4.72 | 3.99 | `#4d7e00` | 4.52 | `#e0f4be` | 15.50 |  |
-| 绿 Green `green` (lime) | aurora | `#4d8000` | 0.54 0.150 132 | `#f7fee7` | 4.61 | 3.32 | `#579000` | 4.50 | `#27321d` | 12.15 |  |
-| 琥珀 Amber `amber` (amber) | prism | `#b85400` | 0.56 0.150 49 | `#fffbeb` | 4.70 | 3.98 | `#b85400` | 4.51 | `#f6ecc1` | 15.35 |  |
-| 琥珀 Amber `amber` (amber) | aurora | `#b95500` | 0.57 0.150 50 | `#fffbeb` | 4.64 | 3.29 | `#ca6600` | 4.52 | `#3f271c` | 12.48 |  |
-| 橙 Orange `orange` (orange) | prism | `#ca4200` | 0.57 0.182 39 | `#fff7ed` | 4.61 | 4.00 | `#ca4200` | 4.53 | `#f7e9d7` | 15.27 | yes |
-| 橙 Orange `orange` (orange) | aurora | `#ca4200` | 0.57 0.182 39 | `#fff7ed` | 4.61 | 3.24 | `#e35100` | 4.54 | `#41261e` | 12.46 |  |
-| 玫红 Rose `rose` (rose) | prism | `#dd0042` | 0.57 0.228 18 | `#fff1f2` | 4.60 | 4.13 | `#dd0042` | 4.68 | `#f7e6e8` | 15.14 | yes |
-| 玫红 Rose `rose` (rose) | aurora | `#dd0042` | 0.57 0.228 18 | `#fff1f2` | 4.60 | 3.13 | `#fd1753` | 4.53 | `#462026` | 12.68 | yes |
-| 紫红 Purple `purple` (purple) | prism | `#9f2afe` | 0.58 0.279 303 | `#faf5ff` | 4.62 | 4.05 | `#9f2afe` | 4.59 | `#efe8f7` | 15.24 |  |
-| 紫红 Purple `purple` (purple) | aurora | `#9f2afe` | 0.58 0.279 303 | `#faf5ff` | 4.62 | 3.19 | `#ac52ff` | 4.51 | `#36234d` | 12.60 |  |
-| 紫 Violet `violet` (violet) | prism | `#853eff` | 0.57 0.262 293 | `#f5f3ff` | 4.64 | 4.15 | `#853eff` | 4.70 | `#ece9f7` | 15.25 |  |
-| 紫 Violet `violet` (violet) | aurora | `#853eff` | 0.57 0.262 293 | `#f5f3ff` | 4.64 | 3.11 | `#9262ff` | 4.52 | `#2f2550` | 12.62 |  |
+| 靛蓝 Indigo `c1` | prism | `#5b6fd8` | `#5a6ed7` | -0.002 | `on-c` #fff | 4.52 | 3.69 | `#5568d1` (-0.022) | 4.53 | `#dee2f7` | 14.17 |
+| 紫 Violet `c1` | aurora | `#8b7bff` | `#8b7bff` | +0.000 | `on-c` #0b0b0d | 5.97 | 4.81 | `#8b7bff` (+0.000) | 5.32 | `#292643` | 13.05 |
+| 杏 Apricot `c3` | prism | `#e0985a` | `#ba7536` | -0.113 | `ink` #14151a | 4.94 | 3.01 | `#a4611e` (-0.181) | 4.51 | `#f9eade` | 15.50 |
+| 杏 Apricot `c3` | aurora | `#ffab5e` | `#ffab5e` | +0.000 | `on-c` #0b0b0d | 10.52 | 8.47 | `#ffab5e` (+0.000) | 9.38 | `#413023` | 11.33 |
+| 薄荷 Mint `c4` | prism | `#4fb892` | `#259672` | -0.107 | `ink` #14151a | 4.93 | 3.02 | `#00815f` (-0.174) | 4.51 | `#dcf1e9` | 15.45 |
+| 薄荷 Mint `c4` | aurora | `#4fd6b0` | `#4fd6b0` | +0.000 | `on-c` #0b0b0d | 10.84 | 8.73 | `#4fd6b0` (+0.000) | 9.66 | `#1d3833` | 11.38 |
+| 薰衣草 Lavender `c5` | prism | `#8f7fd6` | `#8979d0` | -0.019 | `ink` #14151a | 4.96 | 3.00 | `#7564b9` (-0.089) | 4.54 | `#e9e5f7` | 14.77 |
+| 天蓝 Sky `c5` | aurora | `#6fb7ff` | `#6fb7ff` | +0.000 | `on-c` #0b0b0d | 9.26 | 7.46 | `#6fb7ff` (+0.000) | 8.26 | `#243243` | 11.75 |
 
-Trade-offs. All 32 checks per theme pass. It is the closest to shadcn by numbers: on Prism the cool hues sit within one step of shadcn's (`#853eff` against `#7f22fe`), while the warm hues and teal move about one step darker to carry light text (amber `#b85400` against shadcn's `#dd7400`, orange `#ca4200` against `#f05100`). By the same numbers it keeps round-1's intensity on Prism (chroma up to 0.28). Amber and orange end close to each other; orange and rose sit near the error colour.
+Aurora uses all four colours exactly as the theme defines them, with the theme's own dark `on-c` text. Prism keeps `c1` and `c5` almost unchanged; `c3` and `c4` darken by about 0.11 because a pale fill on a white page cannot show a switch or checkbox state at 3:1. They read as a deeper apricot (caramel) and a deeper mint, with their hue and chroma unchanged.
 
-### Variant B: Native (本色)
+### Variant B: Signature gradient (色卡渐变)
 
-The hues of the themes' own swatches and category colours, each mapped to the nearest Tailwind palette, at Tailwind's own chroma:
+The theme's swatch gradient fills the solid primary surfaces (primary button, selected segment and tag, switch on, checkbox on, slider thumb, progress); lines, focus rings and link text use signal-ink, the solid colour of the gradient's first stop. Every selectable gradient is made only of the theme's own colours. Options `swatch`, `dusk` (`c1`→`c5`), `tide` (`c4`→`c5`), `glow` (`c5`→`c3`); the default is `swatch`, the theme's swatch itself, at the swatch's angle of 135°.
 
-| Option | Palette | Source in the themes |
-| --- | --- | --- |
-| `indigo` | indigo | Prism swatch and `c1` `#5b6fd8` (hue 272) |
-| `violet` | violet | Aurora swatch `#7a4dff` (hue 288), Prism `c5` `#8f7fd6` |
-| `pink` | pink | swatches `#d9779f` and `#ff7ab8` (hue 353–355) |
-| `amber` | amber | Prism swatch and `c3` `#e0985a` (hue 60) |
-| `emerald` | emerald | `c4` `#4fb892` and `#4fd6b0` (hue 167–171) |
-| `sky` | sky | Aurora swatch `#5ac8ff` (hue 233) |
-| `blue` | blue | Aurora `c5` `#6fb7ff` (hue 250) |
+| Option | Theme | theme colour | fitted fill | ΔL | text | on | fill | signal-ink (ΔL) | ink | mark | ink on mark | near bad |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 色卡 Swatch `swatch` | prism | `#5b6fd8` → `#d9779f` → `#e0985a` | `#6378e2` → `#c6668e` → `#ba7536` | +0.028 / -0.055 / -0.113 | `ink` #14151a | 4.52 | 3.01 | `#5568d1` (-0.022) | 4.53 | `#dee2f7` | 14.17 | yes |
+| 色卡 Swatch `swatch` | aurora | `#7a4dff` → `#ff7ab8` → `#5ac8ff` | `#7f5aff` → `#ff7ab8` → `#5ac8ff` | +0.022 / +0.000 / +0.000 | `on-c` #0b0b0d | 4.50 | 3.63 | `#8668ff` (+0.048) | 4.54 | `#261d43` | 14.15 | yes |
+| 靛蓝到薰衣草 Indigo to lavender `dusk` | prism | `#5b6fd8` → `#8f7fd6` | `#6276e0` → `#8979d0` | +0.024 / -0.019 | `ink` #14151a | 4.50 | 3.00 | `#5568d1` (-0.022) | 4.53 | `#dee2f7` | 14.17 | |
+| 紫到天蓝 Violet to sky `dusk` | aurora | `#8b7bff` → `#6fb7ff` | `#8b7bff` → `#6fb7ff` | +0.000 / +0.000 | `on-c` #0b0b0d | 5.97 | 4.81 | `#8b7bff` (+0.000) | 5.32 | `#292643` | 13.05 | |
+| 薄荷到薰衣草 Mint to lavender `tide` | prism | `#4fb892` → `#8f7fd6` | `#259672` → `#8979d0` | -0.107 / -0.019 | `ink` #14151a | 4.69 | 3.00 | `#00815f` (-0.174) | 4.51 | `#dcf1e9` | 15.45 | |
+| 薄荷到天蓝 Mint to sky `tide` | aurora | `#4fd6b0` → `#6fb7ff` | `#4fd6b0` → `#6fb7ff` | +0.000 / +0.000 | `on-c` #0b0b0d | 9.26 | 7.46 | `#4fd6b0` (+0.000) | 9.66 | `#1d3833` | 11.38 | |
+| 薰衣草到杏 Lavender to apricot `glow` | prism | `#8f7fd6` → `#e0985a` | `#8979d0` → `#ba7536` | -0.019 / -0.113 | `ink` #14151a | 4.76 | 3.00 | `#7564b9` (-0.089) | 4.54 | `#e9e5f7` | 14.77 | |
+| 天蓝到杏 Sky to apricot `glow` | aurora | `#6fb7ff` → `#ffab5e` | `#6fb7ff` → `#ffab5e` | +0.000 / +0.000 | `on-c` #0b0b0d | 9.10 | 7.33 | `#6fb7ff` (+0.000) | 8.26 | `#243243` | 11.75 | |
 
-| Accent | Theme | signal | OKLCH L C h | on-signal | on | fill | signal-ink | ink | mark | ink on mark | near bad |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 靛蓝 Indigo `indigo` (indigo) | prism | `#5a52fd` | 0.56 0.244 277 | `#eef2ff` | 4.63 | 4.22 | `#5a52fd` | 4.79 | `#e7ebf7` | 15.30 |  |
-| 靛蓝 Indigo `indigo` (indigo) | aurora | `#5a52fd` | 0.56 0.244 277 | `#eef2ff` | 4.63 | 3.06 | `#6c71ff` | 4.54 | `#292a49` | 12.45 |  |
-| 紫 Violet `violet` (violet) | prism | `#853eff` | 0.57 0.262 293 | `#f5f3ff` | 4.64 | 4.15 | `#853eff` | 4.70 | `#ece9f7` | 15.25 |  |
-| 紫 Violet `violet` (violet) | aurora | `#853eff` | 0.57 0.262 293 | `#f5f3ff` | 4.64 | 3.11 | `#9262ff` | 4.52 | `#2f2550` | 12.62 |  |
-| 粉 Pink `pink` (pink) | prism | `#d9006e` | 0.57 0.231 2 | `#fdf2f8` | 4.61 | 4.11 | `#d9006e` | 4.65 | `#f5e6ef` | 15.15 | yes |
-| 粉 Pink `pink` (pink) | aurora | `#d9006e` | 0.57 0.231 2 | `#fdf2f8` | 4.61 | 3.15 | `#f22690` | 4.55 | `#45212b` | 12.59 | yes |
-| 杏 Amber `amber` (amber) | prism | `#b85400` | 0.56 0.150 49 | `#fffbeb` | 4.70 | 3.98 | `#b85400` | 4.51 | `#f6ecc1` | 15.35 |  |
-| 杏 Amber `amber` (amber) | aurora | `#b95500` | 0.57 0.150 50 | `#fffbeb` | 4.64 | 3.29 | `#ca6600` | 4.52 | `#3f271c` | 12.48 |  |
-| 薄荷 Emerald `emerald` (emerald) | prism | `#00815c` | 0.53 0.113 165 | `#ecfdf5` | 4.64 | 3.99 | `#00815c` | 4.52 | `#d6f3e4` | 15.45 |  |
-| 薄荷 Emerald `emerald` (emerald) | aurora | `#00815c` | 0.53 0.113 165 | `#ecfdf5` | 4.64 | 3.24 | `#009468` | 4.54 | `#1e332c` | 12.11 |  |
-| 天青 Sky `sky` (sky) | prism | `#0076b4` | 0.54 0.130 242 | `#f0f9ff` | 4.63 | 4.03 | `#0076b4` | 4.57 | `#dfeef7` | 15.37 |  |
-| 天青 Sky `sky` (sky) | aurora | `#0076b4` | 0.54 0.130 242 | `#f0f9ff` | 4.63 | 3.21 | `#0088cc` | 4.50 | `#1f303e` | 12.22 |  |
-| 蓝 Blue `blue` (blue) | prism | `#1761fd` | 0.56 0.242 263 | `#eff6ff` | 4.63 | 4.12 | `#1761fd` | 4.67 | `#e4ecf7` | 15.31 |  |
-| 蓝 Blue `blue` (blue) | aurora | `#408fff` | 0.66 0.184 258 | `#162456` | 4.64 | 4.97 | `#408fff` | 5.50 | `#232d47` | 12.32 |  |
+On Prism one dark text colour has to serve the whole gradient, so the indigo end lightens slightly while the pink and apricot ends darken. Prism's primary button therefore carries dark text in this variant and white text in variant A.
 
-Trade-offs. All 28 checks per theme pass. The hues belong to the themes, so the accent agrees with the Volume card and the categories; the intensity is shadcn's (chroma up to 0.26). Pink sits near the error colour in both themes.
+## How the choice is exposed
 
-### Variant C: Soft native (柔和本色)
+1. **Data.** The Prism and Aurora entries in `core/tokens/themes.json` gain an `accents` object; the other four themes have none. An option names its theme colour, not a hex value, so the accent stays the theme's colour when the theme colour changes. Constructed example for variant A, Prism:
 
-Variant B's hues and placement with the ramp's chroma at 70%.
+   ```json
+   "accents":{"default":"c1","options":[
+     {"id":"c1","source":"c1","name":{"zh":"靛蓝","en":"Indigo"}},
+     {"id":"c3","source":"c3","name":{"zh":"杏","en":"Apricot"}},
+     {"id":"c4","source":"c4","name":{"zh":"薄荷","en":"Mint"}},
+     {"id":"c5","source":"c5","name":{"zh":"薰衣草","en":"Lavender"}}
+   ]}
+   ```
 
-| Accent | Theme | signal | OKLCH L C h | on-signal | on | fill | signal-ink | ink | mark | ink on mark | near bad |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 靛蓝 Indigo `indigo` (indigo) | prism | `#5b60d3` | 0.55 0.174 277 | `#eff2fb` | 4.62 | 4.22 | `#5b60d3` | 4.79 | `#e8ebf4` | 15.30 |  |
-| 靛蓝 Indigo `indigo` (indigo) | aurora | `#5b60d3` | 0.55 0.174 277 | `#eff2fb` | 4.62 | 3.06 | `#6e78dd` | 4.50 | `#2a2c41` | 12.34 |  |
-| 紫 Violet `violet` (violet) | prism | `#7c55d7` | 0.56 0.190 293 | `#f5f3fc` | 4.62 | 4.14 | `#7c55d7` | 4.70 | `#ebeaf3` | 15.28 |  |
-| 紫 Violet `violet` (violet) | aurora | `#7c55d7` | 0.56 0.190 293 | `#f5f3fc` | 4.62 | 3.12 | `#8c6ee1` | 4.53 | `#2e2946` | 12.45 |  |
-| 粉 Pink `pink` (pink) | prism | `#bf406e` | 0.56 0.167 2 | `#fbf3f7` | 4.62 | 4.11 | `#bf406e` | 4.66 | `#f2e8ee` | 15.24 | yes |
-| 粉 Pink `pink` (pink) | aurora | `#bf406e` | 0.56 0.167 2 | `#fbf3f7` | 4.62 | 3.15 | `#d45389` | 4.51 | `#3f252c` | 12.53 | yes |
-| 杏 Amber `amber` (amber) | prism | `#a85d31` | 0.56 0.114 49 | `#fefbef` | 4.74 | 4.01 | `#a85d31` | 4.55 | `#f3ecce` | 15.37 |  |
-| 杏 Amber `amber` (amber) | aurora | `#aa5f31` | 0.56 0.115 50 | `#fefbef` | 4.61 | 3.31 | `#bb6e37` | 4.51 | `#3a2922` | 12.47 |  |
-| 薄荷 Emerald `emerald` (emerald) | prism | `#327e61` | 0.54 0.089 165 | `#effbf6` | 4.61 | 3.99 | `#327e61` | 4.53 | `#ddf1e6` | 15.45 |  |
-| 薄荷 Emerald `emerald` (emerald) | aurora | `#327e61` | 0.54 0.089 165 | `#effbf6` | 4.61 | 3.24 | `#3a916d` | 4.55 | `#23312c` | 12.25 |  |
-| 天青 Sky `sky` (sky) | prism | `#3176a6` | 0.54 0.102 242 | `#f2f9fd` | 4.62 | 4.01 | `#3176a6` | 4.55 | `#e3edf3` | 15.34 |  |
-| 天青 Sky `sky` (sky) | aurora | `#3176a6` | 0.54 0.102 242 | `#f2f9fd` | 4.62 | 3.22 | `#3888bc` | 4.52 | `#242f39` | 12.30 |  |
-| 蓝 Blue `blue` (blue) | prism | `#386ad3` | 0.55 0.171 263 | `#f1f6fc` | 4.63 | 4.11 | `#386ad3` | 4.66 | `#e6ecf3` | 15.33 |  |
-| 蓝 Blue `blue` (blue) | aurora | `#5a92e3` | 0.66 0.135 258 | `#1c2749` | 4.64 | 5.02 | `#5a92e3` | 5.55 | `#262d40` | 12.37 |  |
-
-Trade-offs. All 28 checks per theme pass. Chroma is 0.09–0.19, the band of the themes' own category colours (Prism `c1`–`c5` 0.11–0.16, Aurora 0.13–0.19); indigo `#5b60d3` is nearly Prism's own `c1` `#5b6fd8`. The colours read as dusty rather than bright: amber becomes terracotta `#a85d31`, emerald and sky lean slate. Pink sits near the error colour.
-
-### shadcn as shipped (reference, not a candidate)
-
-shadcn's ten colour themes with the exact served values, placed on Prism and Aurora surfaces; `signal-ink` is the primary, as shadcn links use it, and `--mark` is shadcn's neutral accent background.
-
-| Accent | Theme | signal | OKLCH L C h | on-signal | on | fill | signal-ink | ink | mark | ink on mark | near bad |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `blue` | prism | `#1447e6` (blue-700) | 0.49 0.243 264 | `#eff6ff` | 6.28 | 5.58 | `#1447e6` | 6.32 | `#f5f5f5` | 16.72 |  |
-| `blue` | aurora | `#1447e6` (blue-700) | 0.49 0.243 264 | `#eff6ff` | 6.28 | 2.32 ✗ | `#1447e6` | 2.57 ✗ | `#404040` | 9.36 |  |
-| `teal` | prism | `#009588` (teal-600) | 0.60 0.107 184 | `#f0fdfa` | 3.56 ✗ | 3.03 | `#009588` | 3.44 ✗ | `#f5f5f5` | 16.72 |  |
-| `teal` | aurora | `#00baa7` (teal-500) | 0.71 0.127 182 | `#f0fdfa` | 2.35 ✗ | 6.47 | `#00baa7` | 7.16 | `#404040` | 9.36 |  |
-| `green` | prism | `#62a400` (lime-600) | 0.65 0.181 132 | `#f7fee7` | 2.97 ✗ | 2.51 ✗ | `#62a400` | 2.85 ✗ | `#f5f5f5` | 16.72 |  |
-| `green` | aurora | `#62a400` (lime-600) | 0.65 0.181 132 | `#f7fee7` | 2.97 ✗ | 5.15 | `#62a400` | 5.70 | `#404040` | 9.36 |  |
-| `amber` | prism | `#dd7400` (amber-600) | 0.67 0.163 56 | `#fffbeb` | 3.08 ✗ | 2.61 ✗ | `#dd7400` | 2.96 ✗ | `#f5f5f5` | 16.72 |  |
-| `amber` | aurora | `#f99c00` (amber-500) | 0.77 0.169 68 | `#fffbeb` | 2.07 ✗ | 7.38 | `#f99c00` | 8.17 | `#404040` | 9.36 |  |
-| `orange` | prism | `#f05100` (orange-600) | 0.65 0.207 39 | `#fff7ed` | 3.36 ✗ | 2.91 ✗ | `#f05100` | 3.30 ✗ | `#f5f5f5` | 16.72 | yes |
-| `orange` | aurora | `#fe6e00` (orange-500) | 0.70 0.197 46 | `#fff7ed` | 2.66 ✗ | 5.61 | `#fe6e00` | 6.21 | `#404040` | 9.36 |  |
-| `rose` | prism | `#e70044` (rose-600) | 0.59 0.236 18 | `#fff1f2` | 4.27 ✗ | 3.83 | `#e70044` | 4.34 ✗ | `#f5f5f5` | 16.72 | yes |
-| `rose` | aurora | `#ff2357` (rose-500) | 0.65 0.244 16 | `#fff1f2` | 3.40 ✗ | 4.25 | `#ff2357` | 4.70 | `#404040` | 9.36 | yes |
-| `red` | prism | `#e40014` (red-600) | 0.58 0.236 28 | `#fef2f2` | 4.46 ✗ | 3.98 | `#e40014` | 4.51 | `#f5f5f5` | 16.72 | yes |
-| `red` | aurora | `#fb2c36` (red-500) | 0.64 0.237 25 | `#fef2f2` | 3.48 ✗ | 4.16 | `#fb2c36` | 4.60 | `#404040` | 9.36 |  |
-| `purple` | prism | `#9810fa` (purple-600) | 0.56 0.288 302 | `#faf5ff` | 5.16 | 4.52 | `#9810fa` | 5.13 | `#f5f5f5` | 16.72 |  |
-| `purple` | aurora | `#ac4bff` (purple-500) | 0.63 0.253 305 | `#faf5ff` | 3.76 ✗ | 3.92 | `#ac4bff` | 4.34 ✗ | `#404040` | 9.36 |  |
-| `violet` | prism | `#7f22fe` (violet-600) | 0.54 0.281 293 | `#f5f3ff` | 5.37 | 4.81 | `#7f22fe` | 5.45 | `#f5f5f5` | 16.72 |  |
-| `violet` | aurora | `#8d54ff` (violet-500) | 0.60 0.239 293 | `#f5f3ff` | 3.95 ✗ | 3.65 | `#8d54ff` | 4.04 ✗ | `#404040` | 9.36 |  |
-| `yellow` | prism | `#fac800` (yellow-400) | 0.85 0.174 90 | `#733e0a` | 5.50 | 1.29 ✗ | `#fac800` | 1.46 ✗ | `#f5f5f5` | 16.72 |  |
-| `yellow` | aurora | `#edb200` (yellow-500) | 0.80 0.163 84 | `#733e0a` | 4.53 | 8.27 | `#edb200` | 9.16 | `#404040` | 9.36 |  |
-
-On Prism six of ten fail text contrast (teal, green, amber, orange, rose, red) and four fail fill contrast (green, amber, orange, yellow); on Aurora eight of ten fail text contrast, and blue is cobalt on black and fails fill contrast.
+   Aurora carries the same ids with its own names (紫 Violet, 杏 Apricot, 薄荷 Mint, 天蓝 Sky). The fitting rule's parameters (thresholds, step, largest change, text colours in order, mark proportion, cobalt band, error-collision band) move from `variants.json` into a versioned core data file with a schema.
+2. **Derived tokens.** `core/build.py` fits each option by the rule above and writes one rule per option after the theme rules, for example `[data-scheme=prism][data-accent=c3]{--signal:#ba7536;--on-signal:#14151a;--signal-ink:#a4611e;--mark:#f9eade}`. The theme's own `--signal`, `--on-signal`, `--signal-ink` and `--mark` equal its default option's derived values, so a page without a choice shows the default accent. Components keep reading tokens; no component names an accent.
+3. **Selection.** The page sets `data-accent="<id>"` on `<html>` next to `data-scheme`. An unknown id, or a theme without `accents`, matches no rule and leaves the theme's default; the attribute is kept, so switching back to Prism restores the choice.
+4. **Persistence.** The handbook stores the id under `localStorage` key `accent` and accepts `#accent=<id>` in the URL, as it already does for `scheme`, `lang` and `device`, and passes it to the phone frame with the scheme. A product stores the id in its own user settings and writes the attribute.
+5. **Picker.** The handbook top bar shows the options as compact dots after the theme dots, only while the scheme has `accents`, with one sliding indicator (UI rule 19). Each dot shows the current theme's value and name.
+6. **Names.** Option names enter the dictionary the way theme names do (`core/build.py` `dictionary()`), per theme.
+7. **signal-ink** is needed in both variants (Prism `c1`, `c3`, `c4`, `c5` and Aurora's swatch). It becomes a token of every theme, equal to `signal` in the four themes without accents, and the line declarations listed under "Current state" read `var(--signal-ink)` instead of `var(--signal)`.
+8. **signal-fill** is needed only by variant B. If B is chosen, it becomes a token of every theme (equal to `signal` elsewhere), the fill declarations listed under "Current state" read it, and TERMS' Signal ("a small solid colour") is redefined; the proposal page's `proposal.css` shows which declarations that is.
 
 ## Recommendation
 
-Variant C, Soft native. Reasons, each from the purpose:
+Variant A, Category colours. Reasons, each from the purpose:
 
-1. **It is calmer than round 1 where round 1 was too loud.** The owner rejected round 1 as too vivid, and shadcn's light primaries are as chromatic as round 1's Prism values; only lowering chroma makes the result calmer than what was rejected. C's chroma sits in the band of the themes' own category colours, the weight UI rule 15 gives colour in coloured themes ("muted category colours of equal weight"), so the accent reads as part of the theme rather than on top of it.
-2. **It keeps the original themes.** Its hues are the themes' own swatch and category hues, and no surface changes.
-3. **It keeps shadcn's way of using colour.** A mid-tone accent with near-white text of its own hue in both themes, a lighter shade of the same hue for links on dark, neutral surroundings and a barely tinted highlight.
-4. **Every option is readable.** All 28 checks per theme pass.
+1. **It is the themes' own colours with the least change.** Aurora's four options are exactly its category colours with its own text colour; Prism's `c1` changes by ΔL −0.002 and `c5` by −0.019. Only Prism's `c3` and `c4` move visibly, and only because a state on a white page must reach 3:1.
+2. **It keeps Signal's meaning.** Signal is defined as a small solid colour meaning "this is the current one" (TERMS), and UI rule 2 allows one Signal per region. A solid category colour fits that definition unchanged; variant B makes the most common component, the primary button, a three-colour gradient and needs Signal redefined and a new token.
+3. **The options are distinct at a glance.** Indigo or violet, apricot, mint and lavender or sky are four different hues of equal weight, which UI rule 15 already establishes for category colours; the screenshots per option show four different products, not four shades of violet.
+4. **No option is near the error colour.** Variant B's default carries the swatch's pink, flagged near `bad` in both themes.
 
-Against A: it is shadcn by numbers and the familiar shadcn colour list, and it carries round-1's Prism intensity and hues unrelated to the themes. Against B: it is C at shadcn's chroma; if the comparison page shows C as too grey, B is the step back toward shadcn with the same hues. The comparison section (`section-compare.png`) shows shadcn's own violet `#7f22fe` / `#8d54ff` directly above C's violet `#7c55d7`.
+Against B: it is the more distinctive of the two and carries each theme's full signature gradient into the interface. If the owner finds A too plain, B is the step toward stronger theme character, at the cost of points 2 and 4.
 
-The default option is `violet` in every variant: it is the option nearest Aurora's leading swatch colour (`#7a4dff`, hue 288) and Prism's `c5` (`#8f7fd6`, hue 291).
+The default is `c1` in A because `c1` is each theme's first category colour and the first stop of its swatch, the colour the theme leads with; in B it is the swatch itself. The two defaults differ visibly from each other and from round 2's violet `#7c55d7` (hue 293): Prism's `c1` is an indigo of hue 272 with white text, and Aurora's is a light periwinkle `#8b7bff` with dark text.
 
 ## Acceptance criteria for the adoption step
 
-The adoption step starts after the owner's choice and implements the common exposure above with the chosen variant.
+The adoption step starts after the owner's choice and implements the exposure above with the chosen variant. Criteria for variant A; criterion 7 adds to them if B is chosen.
 
-1. `core/tokens/themes.json`: Prism and Aurora carry `accents` with the chosen values; each theme's `tokens.signal`, `tokens.on-signal`, `tokens.signal-ink` and `tokens.mark` equal its default option. The other four themes gain only `signal-ink`, equal to their `signal`.
-2. `core/build.py` generates the per-option rules into `core/dist/tokens.css` and the option names into `core/dist/dictionary.json`, and fails when an option is below a threshold (4.5 text, 3 fill, 4.5 ink, 7 mark) or in the Aurora cobalt band. The thresholds and the band are data in a versioned file, not literals in code. `python3 core/build.py --check` passes.
+1. `core/tokens/themes.json`: Prism and Aurora carry `accents` naming their theme colours as above; `c2` is offered in neither. The other four themes gain only `signal-ink`, equal to their `signal`.
+2. `core/build.py` derives every option's tokens by the fitting rule from the versioned data file, writes the per-option rules into `core/dist/tokens.css` and the per-theme option names into `core/dist/dictionary.json`, and fails when an option has no fit within the largest change, misses a threshold, falls in the Aurora cobalt band, or (for a solid option) lies in the error-collision band. `python3 core/build.py --check` passes, and the derived values equal the variant A table above.
 3. With `data-accent` absent, unknown, or set on Pure, Neon, Paper or Ember, the computed `--signal` equals that theme's default (browser-checked).
 4. The handbook top bar shows the option dots only on Prism and Aurora, slides one indicator (UI rule 19), keeps the option across a Prism–Aurora switch, restores it from `localStorage` key `accent` and from `#accent=`, and passes it to the phone frame.
-5. `core/rules/UI-RULES.md` rules 1 and 2 and `core/rules/TERMS.md` (Signal; new term Accent) state the selectable accent; the handbook has its working sample (the scheme section). Surfaces stay neutral.
-6. The line declarations listed under "Current state" read `--signal-ink`, and a focused input and a keyboard focus ring on Aurora show the lighter ink shade.
-7. An input in error shows its message text, so an option marked "near bad" never leaves the error state shown by colour alone (checked in the handbook controls sample with that option selected).
-8. The React template renders the same picker through core; `npm run build` passes and `npm run parity` shows no new computed-style, structure or interaction differences, with the default option and one other option checked in both themes.
-9. `core/VERSION` is raised; `core/proposals/0020-accents/` and `templates/html/proposals/theme-accents.html` are deleted in the same change.
+5. `core/rules/UI-RULES.md` rules 1 and 2 and `core/rules/TERMS.md` (Signal; new term Accent) state the selectable accent and that it is one of the theme's own colours; the handbook has its working sample (the scheme section). Surfaces stay neutral.
+6. The line declarations listed under "Current state" read `--signal-ink`; a focused input and a keyboard focus ring on Prism with `c3` show `#a4611e`.
+7. (Variant B only.) `--signal-fill` exists in every theme, the fill declarations read it, and TERMS' Signal no longer says "solid".
+8. An input in error shows its message text, so no option leaves the error state shown by colour alone (checked in the handbook controls sample with each option selected).
+9. The React template renders the same picker through core; `npm run build` passes and `npm run parity` shows no new computed-style, structure or interaction differences, with the default option and one other option checked in both themes.
+10. `core/VERSION` is raised; `core/proposals/0020-accents/` and `templates/html/proposals/theme-accents.html` are deleted in the same change.
 
 ## Evidence
 
-- Comparison page: `templates/html/proposals/theme-accents.html`, served from the repository root, for example `python3 -m http.server 8793 --bind 127.0.0.1` and `http://127.0.0.1:8793/templates/html/proposals/theme-accents.html`. It renders the production Prism and Aurora first, then each variant in both themes with a live picker, then shadcn's own values above the recommended variant, all on core components and core tokens.
-- Round-2 screenshots, 2026-11-13, Playwright Chromium 156.0.8078.4 (`chromium-1248`, decision 0018), 1440×1080, in `/tmp/theme-accent-proposals-2/` (not kept in git): `section-intro.png`, `section-shadcn.png`, `section-native.png`, `section-soft.png`, `section-compare.png`, and one per option of each variant in both themes. The page logged no console errors and has no horizontal overflow at 390 wide. Round-1 screenshots stay in `/tmp/theme-accent-proposals/`.
+- Comparison page: `templates/html/proposals/theme-accents.html`, served from the repository root, for example `python3 -m http.server 8793 --bind 127.0.0.1` and `http://127.0.0.1:8793/templates/html/proposals/theme-accents.html`. For each variant it shows Prism and Aurora side by side, each with its Volume card, its swatch, its category colours and error colour, a sentence naming the theme colour the accent comes from and how far it moved, and then the components (buttons, segmented control and tags, inputs with focus and error, switch, checkbox, slider, link, keyboard focus, progress and the script highlight), followed by each option's original and adjusted values. A last section shows production (black and white accent) directly above the recommended variant.
+- Round-3 screenshots, 2026-11-13, Playwright Chromium 156.0.8078.4 (`chromium-1248`, decision 0018), 1440×1080, in `/tmp/theme-accent-proposals-3/` (not kept in git): `section-intro.png`, `section-categories.png`, `section-gradient.png` (each variant at its default), `categories-c1.png`, `categories-c3.png`, `categories-c4.png`, `categories-c5.png` (each option of the recommended variant), and `section-compare.png` (production and recommended on the same components with the Volume card). The page logged no console errors and has no horizontal overflow at 390 wide.
+- Earlier rounds: `/tmp/theme-accent-proposals/` (round 1) and `/tmp/theme-accent-proposals-2/` (round 2); their full analysis is in this file at commits `734a881` and `0a916fa`.

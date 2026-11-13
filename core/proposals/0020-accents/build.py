@@ -1,18 +1,17 @@
-# Derives the accent values of proposal 0020 (docs/decisions/0020-prism-aurora-accent-colours.md)
-# from variants.json, the shadcn/ui and Tailwind CSS reference values in reference.json,
-# and the production surfaces in core/tokens/themes.json.
+# Derives the accent values of proposal 0020 (docs/decisions/0020-prism-aurora-accent-colours.md), round 3,
+# from variants.json and the colours and surfaces the Prism and Aurora themes carry in core/tokens/themes.json.
 # Proposal only: core/build.py and the template builds do not read this folder.
 #   python3 -I core/proposals/0020-accents/build.py          write accents.css, values.json, values.md
 #   python3 -I core/proposals/0020-accents/build.py --check  fail if those files are stale
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
 CORE = HERE.parents[1]
 SPEC = json.loads((HERE / "variants.json").read_text(encoding="utf-8"))
-REF = json.loads((HERE / "reference.json").read_text(encoding="utf-8"))
 THEMES = {t["id"]: t for t in json.loads((CORE / "tokens" / "themes.json").read_text(encoding="utf-8"))["themes"]}
 
 
@@ -88,41 +87,41 @@ def mix(a, b, t):
     return hexa(x * t + y * (1 - t) for x, y in zip(rgb(a), rgb(b)))
 
 
-# ---------- Tailwind palettes as lightness ramps ----------
-def _parse(ok):
-    L, C, h = ok[len("oklch("):-1].split()
-    return float(L.rstrip("%")) / 100, float(C), float(h)
+# ---------- the theme's own colours ----------
+def swatch_stops(theme):
+    return re.findall(r"#[0-9a-fA-F]{6}", theme["swatch"])
 
 
-def ramp(palette):
-    """The palette's steps as (L, C, h) sorted by lightness, hue unwrapped so it can be interpolated."""
-    pts = sorted((_parse(v) for v in REF["tailwind"][palette].values()), key=lambda p: p[0])
-    out, prev = [], None
-    for L, C, h in pts:
-        if prev is not None:
-            while h - prev > 180:
-                h -= 360
-            while prev - h > 180:
-                h += 360
-        out.append((L, C, h))
-        prev = h
+def source(theme, ref):
+    """A colour the theme carries: a token name such as c1, or the stops of its swatch."""
+    return swatch_stops(theme) if ref == "swatch" else theme["tokens"][ref]
+
+
+def shift(hx, dL):
+    """The same colour with OKLCH lightness moved by dL; chroma and hue stay unless sRGB forbids."""
+    L, C, h = oklch(hx)
+    return from_oklch(L + dL, C, h)
+
+
+def nearest(hx, ok):
+    """The smallest lightness change of hx that satisfies ok, as (colour, change)."""
+    a = SPEC["adjust"]
+    for i in range(int(round(a["maxShift"] / a["step"])) + 1):
+        for d in ((0.0,) if i == 0 else (-i * a["step"], i * a["step"])):
+            x = shift(hx, d) if d else hx
+            if ok(x):
+                return x, round(d, 3)
+    return None, None
+
+
+def samples(stops):
+    """Colours along a CSS gradient of legacy sRGB colours, which browsers interpolate in gamma-encoded sRGB."""
+    n, out = SPEC["adjust"]["gradientSamples"], []
+    for i in range(n):
+        t = i / (n - 1) * (len(stops) - 1)
+        k = min(int(t), len(stops) - 2)
+        out.append(mix(stops[k + 1], stops[k], t - k))
     return out
-
-
-def at(palette, L, scale=1.0):
-    """The ramp point at lightness L, chroma scaled, as sRGB hex."""
-    pts = ramp(palette)
-    L = min(max(L, pts[0][0]), pts[-1][0])
-    for (l0, c0, h0), (l1, c1, h1) in zip(pts, pts[1:]):
-        if l0 <= L <= l1:
-            t = 0 if l1 == l0 else (L - l0) / (l1 - l0)
-            return from_oklch(L, (c0 + t * (c1 - c0)) * scale, (h0 + t * (h1 - h0)) % 360)
-    raise AssertionError(L)
-
-
-def step(palette, n, scale=1.0):
-    L, C, h = _parse(REF["tailwind"][palette][n])
-    return from_oklch(L, C * scale, h)
 
 
 # ---------- checks ----------
@@ -148,100 +147,83 @@ def near_bad(theme, hx):
     return cb >= rule["minChroma"] and c >= rule["minChroma"] and d <= rule["maxHueDistance"]
 
 
-# ---------- placement (variants.json "placement") ----------
-def place(palette, scale, theme):
-    th, m = SPEC["thresholds"], SPEC["margin"]
-    lo, hi, inc = SPEC["placement"]["scan"]
-    fgs = SPEC["placement"]["fg"]
-    light_fg, dark_fg = step(palette, fgs["light"], scale), step(palette, fgs["dark"], scale)
-    grid = [round(hi - i * inc, 4) for i in range(int(round((hi - lo) / inc)) + 1)]
-    dark = theme["mode"] == "dark"
-    for L in grid:  # lightest first
-        x = at(palette, L, scale)
-        if (contrast(x, light_fg) >= th["on"] + m and fill_ratio(x, theme) >= th["fill"]
-                and not is_cobalt(theme["id"], x) and (dark or ink_ratio(x, theme) >= th["ink"])):
-            return x, light_fg, L
-    if dark:
-        for L in reversed(grid):  # darkest first
-            x = at(palette, L, scale)
-            if contrast(x, dark_fg) >= th["on"] + m and fill_ratio(x, theme) >= th["fill"] and not is_cobalt(theme["id"], x):
-                return x, dark_fg, L
-    raise SystemExit("no placement for %s on %s" % (palette, theme["id"]))
+# ---------- derivation ----------
+def fit(originals, theme):
+    """Fit fill colours and the text on them: every colour moves only in lightness, by the least that passes,
+    and the theme text colour needing the smaller largest move wins (ties go to the first listed).
+    A gradient also has to pass between its stops, where sRGB mixing can darken it; if it does not,
+    the stops are fitted again against a text contrast raised in steps of 0.05 until the whole span passes."""
+    th, best = SPEC["thresholds"], None
+    for name in SPEC["adjust"]["textColours"][theme["id"]]:
+        tc = theme["tokens"][name]
+        moved = None
+        for extra in [i * 0.05 for i in range(21)]:
+            ok = lambda x: (contrast(x, tc) >= th["on"] + extra and fill_ratio(x, theme) >= th["fill"]
+                            and not is_cobalt(theme["id"], x))
+            moved = [nearest(o, ok) for o in originals]
+            if any(x is None for x, _ in moved):
+                moved = None
+                break
+            span = samples([x for x, _ in moved]) if len(moved) > 1 else [moved[0][0]]
+            if all(contrast(x, tc) >= th["on"] and fill_ratio(x, theme) >= th["fill"] for x in span):
+                break
+        else:
+            moved = None
+        if moved is None:
+            continue
+        cost = max(abs(d) for _, d in moved)
+        if best is None or cost < best[0]:
+            best = (cost, name, tc, moved)
+    if best is None:
+        raise SystemExit("no fit for %s on %s" % (originals, theme["id"]))
+    return best[1], best[2], [x for x, _ in best[3]], [d for _, d in best[3]]
 
 
-def ink_for(palette, scale, theme, signal, L):
-    """signal itself when it reads as text on the text surfaces, else the darkest lighter ramp point that does."""
-    if ink_ratio(signal, theme) >= SPEC["thresholds"]["ink"]:
-        return signal
-    lo, hi, inc = SPEC["placement"]["scan"]
-    x = L
-    while x <= hi:
-        c = at(palette, x, scale)
-        if ink_ratio(c, theme) >= SPEC["thresholds"]["ink"]:
-            return c
-        x = round(x + inc, 4)
-    raise SystemExit("no readable ink for %s on %s" % (palette, theme["id"]))
-
-
-def report(tid, tokens):
+def derive_option(v, a, tid):
     theme, th = THEMES[tid], SPEC["thresholds"]
-    sig = tokens["signal"]
-    L, C, h = oklch(sig)
-    ratios = {"on": contrast(sig, tokens["on-signal"]), "fill": fill_ratio(sig, theme),
-              "ink": ink_ratio(tokens["signal-ink"], theme), "mark": contrast(tokens["mark"], theme["tokens"]["ink"])}
-    return {"tokens": tokens, "oklch": [round(L, 3), round(C, 3), round(h, 1)],
-            "contrast": {k: round(r, 2) for k, r in ratios.items()},
-            "pass": {k: r >= th[k] for k, r in ratios.items()},
-            "cobalt": is_cobalt(tid, sig), "nearBad": near_bad(theme, sig)}
-
-
-def derive_variant(v):
-    if v["method"] != "tailwind-ramp":
-        raise SystemExit("variants.json: unknown method %r" % v["method"])
-    s, accents = v["chromaScale"], []
-    for a in v["accents"]:
-        row = {"id": a["id"], "name": a["name"], "palette": a["palette"]}
-        for tid in SPEC["themes"]:
-            theme, mk = THEMES[tid], v["params"][tid]["mark"]
-            sig, fg, L = place(a["palette"], s, theme)
-            tokens = {"signal": sig, "on-signal": fg, "signal-ink": ink_for(a["palette"], s, theme, sig, L),
-                      "mark": at(a["palette"], mk["L"], s * mk["chroma"])}
-            row[tid] = report(tid, tokens)
-        accents.append(row)
-    return {"id": v["id"], "name": v["name"], "character": v["character"], "method": v["method"],
-            "chromaScale": s, "default": v["default"], "accents": accents}
-
-
-def derive_reference():
-    """shadcn's own values on Prism and Aurora surfaces: the comparison, not a candidate."""
-    r, sh = SPEC["reference"], REF["shadcn"]
-    hexof = lambda ref: sh["servedHex"][ref]
-    accents = []
-    for name in r["accents"]:
-        row = {"id": name, "name": {"zh": name, "en": name}}
-        for tid, mode in zip(SPEC["themes"], ("light", "dark")):
-            t = sh["themes"][name][mode]
-            tokens = {"signal": hexof(t["primary"]), "on-signal": hexof(t["primary-foreground"]),
-                      "signal-ink": hexof(t["primary"]), "mark": sh["base"][mode][r["mark"][mode]]}
-            row[tid] = dict(report(tid, tokens), steps={k: t[k] for k in ("primary", "primary-foreground") if k in t})
-        accents.append(row)
-    return {"id": r["id"], "name": r["name"], "character": r["character"], "method": "reference",
-            "default": "violet", "accents": accents}
+    if v["kind"] == "solid":
+        originals, refs = [source(theme, a["source"])], [a["source"]]
+    else:
+        refs = ["swatch"] * 3 if a["stops"] == "swatch" else a["stops"]
+        originals = source(theme, "swatch") if a["stops"] == "swatch" else [source(theme, r) for r in a["stops"]]
+    text_name, text, fitted, shifts = fit(originals, theme)
+    line = originals[0]
+    ink, ink_shift = nearest(line, lambda x: ink_ratio(x, theme) >= th["ink"])
+    mark = mix(line, theme["tokens"]["app"], SPEC["adjust"]["markMix"])
+    fill = fitted[0] if len(fitted) == 1 else "linear-gradient(%s,%s)" % (v["angle"], ",".join(fitted))
+    span = samples(fitted) if len(fitted) > 1 else fitted
+    ratios = {"on": min(contrast(x, text) for x in span), "fill": min(fill_ratio(x, theme) for x in span),
+              "ink": ink_ratio(ink, theme), "mark": contrast(mark, theme["tokens"]["ink"])}
+    return {
+        "tokens": {"signal": fitted[0], "signal-fill": fill, "on-signal": text, "signal-ink": ink, "mark": mark},
+        "sources": refs if a.get("stops") != "swatch" else ["swatch"],
+        "original": originals, "fitted": fitted, "shift": shifts, "text": text_name,
+        "chroma": [[round(oklch(o)[1], 3), round(oklch(f)[1], 3)] for o, f in zip(originals, fitted)],
+        "ink": {"original": line, "value": ink, "shift": ink_shift},
+        "contrast": {k: round(r, 2) for k, r in ratios.items()},
+        "pass": {k: r >= th[k] for k, r in ratios.items()},
+        "cobalt": any(is_cobalt(tid, x) for x in fitted),
+        "nearBad": any(near_bad(theme, x) for x in fitted),
+    }
 
 
 def derive():
-    return [derive_variant(v) for v in SPEC["variants"]] + [derive_reference()]
+    variants = []
+    for v in SPEC["variants"]:
+        accents = [dict({"id": a["id"], "name": a["name"]}, **{tid: derive_option(v, a, tid) for tid in SPEC["themes"]})
+                   for a in v["accents"]]
+        variants.append({"id": v["id"], "name": v["name"], "character": v["character"], "kind": v["kind"],
+                         "default": v["default"], "accents": accents})
+    themes = {tid: {"swatch": THEMES[tid]["swatch"], "name": THEMES[tid]["name"],
+                    "colours": {k: THEMES[tid]["tokens"][k] for k in ("c1", "c2", "c3", "c4", "c5", "bad")}}
+              for tid in SPEC["themes"]}
+    return {"round": SPEC["round"], "recommended": SPEC["recommended"], "excluded": SPEC["excluded"],
+            "themes": themes, "variants": variants}
 
 
-def page_data(values):
-    """What the comparison page reads: the variants, the reference and the recommended variant."""
-    return {"recommended": SPEC["recommended"], "variants": [v for v in values if v["method"] != "reference"],
-            "reference": next(v for v in values if v["method"] == "reference")}
-
-
-def css(values):
-    lines = ["/* Generated by core/proposals/0020-accents/build.py from variants.json and reference.json. Proposal only; do not edit. */"]
-    for v in values:
+def css(data):
+    lines = ["/* Generated by core/proposals/0020-accents/build.py from variants.json and core/tokens/themes.json. Proposal only; do not edit. */"]
+    for v in data["variants"]:
         for tid in SPEC["themes"]:
             for a in v["accents"]:
                 tokens = ";".join("--%s:%s" % kv for kv in a[tid]["tokens"].items())
@@ -249,40 +231,36 @@ def css(values):
     return "\n".join(lines) + "\n"
 
 
-def markdown(values):
+def markdown(data):
     th = SPEC["thresholds"]
-    md = ["<!-- Generated by core/proposals/0020-accents/build.py from variants.json and reference.json. Do not edit. -->",
-          "Columns per theme: `signal` (fill) with its OKLCH lightness, chroma and hue; `on-signal` (text on the fill) and its contrast;",
-          "the lowest contrast of the fill against the theme's ground, app, card, sunk and raise; `signal-ink` (the accent as link",
-          "text or focus line) and its lowest contrast against app and card; `mark` (the being-read background) and the contrast",
-          "of the theme's ink on it. Thresholds: on %.1f, fill %.1f, ink %.1f, mark %.1f; a value below its threshold is marked ✗."
-          % (th["on"], th["fill"], th["ink"], th["mark"]),
-          "`near bad` marks an accent within %d° of OKLCH hue of the theme's `bad` (error) colour." % SPEC["collide"]["maxHueDistance"]]
-    for v in values:
-        md += ["", "### %s %s (`%s`)%s" % (v["name"]["zh"], v["name"]["en"], v["id"],
-                                         ", default `%s`" % v["default"] if v["method"] != "reference" else ", reference only"), "",
-               "| Accent | Theme | signal | OKLCH L C h | on-signal | on | fill | signal-ink | ink | mark | ink on mark | near bad |",
-               "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    md = ["<!-- Generated by core/proposals/0020-accents/build.py from variants.json and core/tokens/themes.json. Do not edit. -->",
+          "Columns per theme: the theme's own colour(s); the fitted fill colour(s) and the OKLCH lightness change (0 = unchanged);",
+          "the text colour on the fill (the theme token it comes from) and its lowest contrast along the fill; the fill's lowest",
+          "contrast against ground, app, card, sunk and raise; `signal-ink` (link text and focus line) with its lightness change",
+          "and lowest contrast against app and card; `mark` and the theme's ink on it. Thresholds: on %.1f, fill %.1f, ink %.1f,"
+          " mark %.1f; a miss is marked ✗." % (th["on"], th["fill"], th["ink"], th["mark"])]
+    for v in data["variants"]:
+        md += ["", "### %s %s (`%s`), default `%s`" % (v["name"]["zh"], v["name"]["en"], v["id"], v["default"]), "",
+               "| Option | Theme | theme colour | fitted fill | ΔL | text | on | fill | signal-ink (ΔL) | ink | mark | ink on mark | near bad |",
+               "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for a in v["accents"]:
-            label = "%s %s `%s`" % (a["name"]["zh"], a["name"]["en"], a["id"]) if a["name"]["zh"] != a["id"] else "`%s`" % a["id"]
-            if "palette" in a:
-                label += " (%s)" % a["palette"]
             for tid in SPEC["themes"]:
-                r = a[tid]
-                t, c, ok = r["tokens"], r["contrast"], r["pass"]
+                r, n = a[tid], a["name"][tid]
+                c, ok = r["contrast"], r["pass"]
                 f = lambda k: "%.2f%s" % (c[k], "" if ok[k] else " ✗")
-                steps = " (%s)" % r["steps"]["primary"] if "steps" in r else ""
-                md.append("| %s | %s | `%s`%s | %.2f %.3f %.0f | `%s` | %s | %s | `%s` | %s | `%s` | %s | %s |" % (
-                    label, tid, t["signal"], steps, *r["oklch"], t["on-signal"], f("on"), f("fill"),
-                    t["signal-ink"], f("ink"), t["mark"], f("mark"), "yes" if r["nearBad"] else ""))
+                col = lambda xs: " → ".join("`%s`" % x for x in xs)
+                md.append("| %s %s `%s` | %s | %s | %s | %s | `%s` %s | %s | %s | `%s` (%+.3f) | %s | `%s` | %s | %s |" % (
+                    n["zh"], n["en"], a["id"], tid, col(r["original"]), col(r["fitted"]),
+                    " / ".join("%+.3f" % d for d in r["shift"]), r["text"], r["tokens"]["on-signal"], f("on"), f("fill"),
+                    r["ink"]["value"], r["ink"]["shift"], f("ink"), r["tokens"]["mark"], f("mark"), "yes" if r["nearBad"] else ""))
     return "\n".join(md) + "\n"
 
 
 def outputs():
-    values = derive()
-    return {"accents.css": css(values),
-            "values.json": json.dumps(page_data(values), ensure_ascii=False, indent=1) + "\n",
-            "values.md": markdown(values)}
+    data = derive()
+    return {"accents.css": css(data),
+            "values.json": json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+            "values.md": markdown(data)}
 
 
 if __name__ == "__main__":
@@ -296,7 +274,8 @@ if __name__ == "__main__":
         for n, v in out.items():
             (HERE / n).write_text(v, encoding="utf-8")
         data = json.loads(out["values.json"])
-        vals = data["variants"] + [data["reference"]]
-        flag = lambda k: [(v["id"], a["id"], t) for v in vals for a in v["accents"] for t in SPEC["themes"] if a[t][k]]
-        fails = [(v["id"], a["id"], t, k) for v in vals for a in v["accents"] for t in SPEC["themes"] for k, ok in a[t]["pass"].items() if not ok]
-        print("wrote", ", ".join(out), "| cobalt:", flag("cobalt") or "none", "| near bad:", flag("nearBad") or "none", "| below threshold:", fails or "none")
+        rows = [(v["id"], a["id"], t, a[t]) for v in data["variants"] for a in v["accents"] for t in SPEC["themes"]]
+        fails = [(v, a, t, k) for v, a, t, r in rows for k, ok in r["pass"].items() if not ok]
+        print("wrote", ", ".join(out), "| below threshold:", fails or "none",
+              "| near bad:", [(v, a, t) for v, a, t, r in rows if r["nearBad"]] or "none",
+              "| cobalt:", [(v, a, t) for v, a, t, r in rows if r["cobalt"]] or "none")

@@ -6,6 +6,14 @@
 .p-frame{background:var(--ground);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
 .p-frame>.between .label{color:var(--ink2)}
 
+/* Filled primary surfaces paint --signal-fill: a solid colour, or the theme's own gradient in the gradient variant.
+   --signal stays a solid colour, so every non-background use (outline, border, inset line) remains valid.
+   Adoption makes these declarations in core/styles read --signal-fill; inside a frame this shows what that does. */
+[data-variant] .btn:not(.sec2):not(.ghost):not(.danger),[data-variant] .raised,[data-variant] .seg-ind,[data-variant] .tag.on,
+[data-variant] .switch[aria-checked=true],[data-variant] .check[aria-checked=true],[data-variant] .check[aria-checked=mixed],
+[data-variant] .p-bar i{background:var(--signal-fill,var(--signal))}
+[data-variant] input[type=range].slider::-webkit-slider-thumb{background:var(--signal-fill,var(--signal))}
+
 /* Lines drawn in the accent use signal-ink, the accent shade that reads on the theme's surfaces.
    This is the core change the adoption step makes; inside a frame it shows what that change does. */
 [data-variant] :focus-visible:focus-visible{outline-color:var(--signal-ink,var(--signal))}
@@ -29,12 +37,20 @@
 .p-pick{flex-wrap:wrap}
 .p-pick button{display:inline-flex;align-items:center;gap:6px}
 .p-dot{width:11px;height:11px;border-radius:50%;display:flex;overflow:hidden;flex:none;box-shadow:var(--e1)}
-.p-dot i{flex:1;background:var(--signal)}
+.p-dot i{flex:1;background:var(--signal-fill,var(--signal))}
 
 /* Value chips: the fill, its text colour and the measured contrast. */
-.p-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px}
-.p-chip{border-radius:var(--r-ctl);padding:calc(6px*var(--y)) 8px;background:var(--signal);color:var(--on-signal);font-size:11.5px;line-height:1.35;cursor:pointer}
+.p-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.p-chip{border-radius:var(--r-ctl);padding:calc(6px*var(--y)) 8px;background:var(--signal-fill,var(--signal));color:var(--on-signal);font-size:11.5px;line-height:1.35;cursor:pointer}
 .p-chip b{display:block;font-size:12.5px}
 .p-chip .mono{font-size:10.5px;opacity:.85}
 .p-chip.on{box-shadow:var(--e3)}
 .p-chip .p-fail{font-weight:700}
+
+/* The theme's own colours beside the components: the swatch, the categories and the error colour.
+   The colours the current accent comes from take the Selected background (UI rule 6), never a ring (rule 4). */
+.p-swatch{height:22px;border-radius:var(--r-ctl);box-shadow:var(--e1)}
+.p-swatch.on{box-shadow:var(--e3)}
+.p-cat{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:9px;color:var(--ink2)}
+.p-cat.on{background:var(--sel);color:var(--ink);font-weight:600;box-shadow:var(--e1)}
+.p-from{min-height:3.2em}
