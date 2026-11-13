@@ -1,6 +1,7 @@
 {
  "decision": "docs/decisions/0020-prism-aurora-accent-colours.md",
  "status": "Proposal only, status open. No core build, template build or product reads this folder; only templates/html/proposals/theme-accents.html does. Adoption copies the chosen variant into core/tokens/themes.json and deletes this folder.",
+ "round": 2,
  "themes": ["prism", "aurora"],
  "accentTokens": ["signal", "on-signal", "signal-ink", "mark"],
  "surfaces": {
@@ -13,6 +14,7 @@
   "ink": 4.5,
   "mark": 7.0
  },
+ "margin": 0.1,
  "cobalt": {
   "themes": ["aurora"],
   "hue": [245, 275],
@@ -25,69 +27,82 @@
   "minChroma": 0.08,
   "note": "Flags an accent whose OKLCH hue lies within 30 degrees of the theme's bad (error) colour: an input's accent focus line and its error line then differ by little more than lightness."
  },
+ "placement": {
+  "note": "How every variant places an accent on its Tailwind palette (method tailwind-ramp). The palette's steps are a ramp of OKLCH lightness, chroma and hue; a point between two steps is interpolated linearly in lightness. On each theme the accent is the lightest point of the ramp whose text, in the palette's step-50 colour, reaches the on threshold plus the margin, whose fill reaches the fill threshold on every fill surface, and which is not cobalt. On the light theme that point must also read as link text on the text surfaces, so signal-ink equals signal. On the dark theme, if no point qualifies, the accent is the darkest point that carries the palette's step-950 text, and signal-ink is the darkest point at or above the accent that reads as text on the text surfaces. --mark is the ramp point at the theme's mark lightness, with its chroma scaled by the theme's mark chroma factor.",
+  "scan": [0.30, 0.95, 0.002],
+  "fg": {"light": "50", "dark": "950"}
+ },
+ "reference": {
+  "id": "reference",
+  "name": {"zh": "shadcn 原值", "en": "shadcn as shipped"},
+  "character": {"zh": "shadcn/ui 现行主题的原始取值：亮色用 600 阶（蓝用 700），暗色用 500 阶，字色是同色板的 50 阶；高亮底色用中性灰。只作对照，不是候选。", "en": "shadcn/ui's current theme values as shipped: step 600 in light (blue 700), step 500 in dark, text in the palette's step 50; highlight backgrounds neutral. For comparison only, not a candidate."},
+  "accents": ["blue", "teal", "green", "amber", "orange", "rose", "red", "purple", "violet", "yellow"],
+  "mark": {"light": "accent", "dark": "accent"}
+ },
+ "recommended": "soft",
  "variants": [
   {
-   "id": "spectrum",
-   "name": {"zh": "光谱", "en": "Spectrum"},
-   "character": {"zh": "整圈光谱，八个色相同一明度：哪一个都一样重，一个主题只用一种字色。", "en": "The whole spectrum, eight hues at one lightness: every choice weighs the same, and each theme uses one text colour."},
-   "method": "equal-lightness",
+   "id": "shadcn",
+   "name": {"zh": "shadcn 色阶", "en": "shadcn steps"},
+   "character": {"zh": "shadcn 自己的色相（去掉与错误色重合的红，和只能配黑字的黄），Tailwind 原饱和度；放在色板上能配白字的最亮一点。", "en": "shadcn's own hues (without red, which is the error colour, and yellow, which only carries dark text) at Tailwind's own chroma, placed at the lightest point of each palette that still carries light text."},
+   "method": "tailwind-ramp",
+   "chromaScale": 1.0,
    "default": "violet",
    "params": {
-    "prism": {"L": 0.54, "cmax": 0.26, "on": "#ffffff", "mark": 0.18, "wash": "none"},
-    "aurora": {"L": 0.70, "cmax": 0.26, "on": "#0b0b0d", "mark": 0.24, "wash": "none"}
+    "prism": {"mark": {"L": 0.94, "chroma": 0.6}},
+    "aurora": {"mark": {"L": 0.30, "chroma": 0.5}}
    },
    "accents": [
-    {"id": "red", "hue": 27, "name": {"zh": "红", "en": "Red"}},
-    {"id": "orange", "hue": 52, "name": {"zh": "橙", "en": "Orange"}},
-    {"id": "amber", "hue": 78, "name": {"zh": "琥珀", "en": "Amber"}},
-    {"id": "green", "hue": 150, "name": {"zh": "绿", "en": "Green"}},
-    {"id": "teal", "hue": 195, "name": {"zh": "青", "en": "Teal"}},
-    {"id": "blue", "hue": 255, "name": {"zh": "蓝", "en": "Blue"}},
-    {"id": "violet", "hue": 293, "name": {"zh": "紫", "en": "Violet"}},
-    {"id": "magenta", "hue": 335, "name": {"zh": "品红", "en": "Magenta"}}
+    {"id": "blue", "palette": "blue", "name": {"zh": "蓝", "en": "Blue"}},
+    {"id": "teal", "palette": "teal", "name": {"zh": "青", "en": "Teal"}},
+    {"id": "green", "palette": "lime", "name": {"zh": "绿", "en": "Green"}},
+    {"id": "amber", "palette": "amber", "name": {"zh": "琥珀", "en": "Amber"}},
+    {"id": "orange", "palette": "orange", "name": {"zh": "橙", "en": "Orange"}},
+    {"id": "rose", "palette": "rose", "name": {"zh": "玫红", "en": "Rose"}},
+    {"id": "purple", "palette": "purple", "name": {"zh": "紫红", "en": "Purple"}},
+    {"id": "violet", "palette": "violet", "name": {"zh": "紫", "en": "Violet"}}
    ]
   },
   {
-   "id": "electric",
-   "name": {"zh": "电光", "en": "Electric"},
-   "character": {"zh": "每个色相取屏幕能显示的最高饱和度，亮暗两套用同一管霓虹；字色随颜色换黑白。", "en": "Each hue at the highest saturation a screen can show, the same neon tube in light and dark; text switches between black and white per colour."},
-   "method": "peak-chroma",
+   "id": "native",
+   "name": {"zh": "本色", "en": "Native"},
+   "character": {"zh": "色相取两套主题自己的色卡与分类色，各对应最接近的 Tailwind 色板，Tailwind 原饱和度；放法与 shadcn 色阶相同。", "en": "Hues from the two themes' own swatches and category colours, each mapped to the nearest Tailwind palette at Tailwind's own chroma; placed as in shadcn steps."},
+   "method": "tailwind-ramp",
+   "chromaScale": 1.0,
    "default": "violet",
    "params": {
-    "prism": {"on": ["#ffffff", "#0b0b0d"], "mark": 0.18, "wash": "none"},
-    "aurora": {"on": ["#ffffff", "#0b0b0d"], "mark": 0.24, "wash": "none"}
+    "prism": {"mark": {"L": 0.94, "chroma": 0.6}},
+    "aurora": {"mark": {"L": 0.30, "chroma": 0.5}}
    },
    "accents": [
-    {"id": "red", "hue": 22, "name": {"zh": "红", "en": "Red"}},
-    {"id": "orange", "hue": 45, "name": {"zh": "橙", "en": "Orange"}},
-    {"id": "yellow", "hue": 95, "name": {"zh": "黄", "en": "Yellow"}},
-    {"id": "green", "hue": 150, "name": {"zh": "绿", "en": "Green"}},
-    {"id": "cyan", "hue": 210, "name": {"zh": "青", "en": "Cyan"}},
-    {"id": "azure", "hue": 240, "name": {"zh": "天蓝", "en": "Azure"}},
-    {"id": "violet", "hue": 292, "name": {"zh": "紫", "en": "Violet"}},
-    {"id": "magenta", "hue": 335, "name": {"zh": "品红", "en": "Magenta"}}
+    {"id": "indigo", "palette": "indigo", "from": "Prism swatch and c1 #5b6fd8 (hue 272)", "name": {"zh": "靛蓝", "en": "Indigo"}},
+    {"id": "violet", "palette": "violet", "from": "Aurora swatch #7a4dff (hue 288), Prism c5 #8f7fd6", "name": {"zh": "紫", "en": "Violet"}},
+    {"id": "pink", "palette": "pink", "from": "swatches #d9779f and #ff7ab8 (hue 353-355)", "name": {"zh": "粉", "en": "Pink"}},
+    {"id": "amber", "palette": "amber", "from": "Prism swatch and c3 #e0985a (hue 60)", "name": {"zh": "杏", "en": "Amber"}},
+    {"id": "emerald", "palette": "emerald", "from": "c4 #4fb892 and #4fd6b0 (hue 167-171)", "name": {"zh": "薄荷", "en": "Emerald"}},
+    {"id": "sky", "palette": "sky", "from": "Aurora swatch #5ac8ff (hue 233)", "name": {"zh": "天青", "en": "Sky"}},
+    {"id": "blue", "palette": "blue", "from": "Aurora c5 #6fb7ff (hue 250)", "name": {"zh": "蓝", "en": "Blue"}}
    ]
   },
   {
-   "id": "iridescent",
-   "name": {"zh": "虹彩", "en": "Iridescent"},
-   "character": {"zh": "只取两套主题色板里已有的色相（蓝紫、粉、杏、青绿、天青），亮主题像宝石、暗主题像发光；页面底色加一层很淡的三色微光。", "en": "Only the hues the two themes already show (iris-violet, pink, apricot, mint, sky); jewel-like in light, glowing in dark; the page ground gains a faint three-colour wash."},
-   "method": "equal-luminance",
+   "id": "soft",
+   "name": {"zh": "柔和本色", "en": "Soft native"},
+   "character": {"zh": "与本色同一组色相、同一放法，饱和度降到 Tailwind 的七成，接近两套主题分类色的分量。", "en": "The same hues and placement as Native with chroma at 70% of Tailwind's, close to the weight of the themes' category colours."},
+   "method": "tailwind-ramp",
+   "chromaScale": 0.7,
    "default": "violet",
    "params": {
-    "prism": {"Y": 0.16, "cmax": 0.30, "on": "#ffffff", "mark": 0.18,
-     "wash": "radial-gradient(55% 45% at 0 0,rgba(91,111,216,.16),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(217,119,159,.14),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(224,152,90,.12),transparent 72%)"},
-    "aurora": {"Y": 0.34, "cmax": 0.30, "on": "#0b0b0d", "mark": 0.24,
-     "wash": "radial-gradient(55% 45% at 0 0,rgba(122,77,255,.20),transparent 70%),radial-gradient(50% 40% at 100% 0,rgba(255,122,184,.13),transparent 70%),radial-gradient(60% 45% at 60% 100%,rgba(90,200,255,.12),transparent 72%)"}
+    "prism": {"mark": {"L": 0.94, "chroma": 0.6}},
+    "aurora": {"mark": {"L": 0.30, "chroma": 0.5}}
    },
    "accents": [
-    {"id": "mint", "hue": 166, "name": {"zh": "薄荷", "en": "Mint"}},
-    {"id": "sky", "hue": 233, "name": {"zh": "天青", "en": "Sky"}},
-    {"id": "iris", "hue": 272, "name": {"zh": "鸢尾", "en": "Iris"}},
-    {"id": "violet", "hue": 290, "name": {"zh": "紫", "en": "Violet"}},
-    {"id": "orchid", "hue": 322, "name": {"zh": "兰紫", "en": "Orchid"}},
-    {"id": "rose", "hue": 354, "name": {"zh": "玫红", "en": "Rose"}},
-    {"id": "apricot", "hue": 58, "name": {"zh": "杏", "en": "Apricot"}}
+    {"id": "indigo", "palette": "indigo", "name": {"zh": "靛蓝", "en": "Indigo"}},
+    {"id": "violet", "palette": "violet", "name": {"zh": "紫", "en": "Violet"}},
+    {"id": "pink", "palette": "pink", "name": {"zh": "粉", "en": "Pink"}},
+    {"id": "amber", "palette": "amber", "name": {"zh": "杏", "en": "Amber"}},
+    {"id": "emerald", "palette": "emerald", "name": {"zh": "薄荷", "en": "Emerald"}},
+    {"id": "sky", "palette": "sky", "name": {"zh": "天青", "en": "Sky"}},
+    {"id": "blue", "palette": "blue", "name": {"zh": "蓝", "en": "Blue"}}
    ]
   }
  ]

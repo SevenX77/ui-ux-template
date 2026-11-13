@@ -2,9 +2,8 @@
    beyond core/styles. Not read by any build or product. Adoption moves the parts of the chosen variant that
    survive into core/styles and deletes this file. */
 
-/* A theme frame: one theme's ground, with the variant's wash when it has one. */
-.p-frame{background-color:var(--ground);background-image:var(--wash,none);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
-[data-variant][data-scheme][data-wash=off]{--wash:none}
+/* A theme frame: one theme's ground, neutral as in production (no wash since round 2). */
+.p-frame{background:var(--ground);color:var(--ink);border-radius:var(--r-panel);padding:calc(14px*var(--y)) 14px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:calc(10px*var(--y))}
 .p-frame>.between .label{color:var(--ink2)}
 
 /* Lines drawn in the accent use signal-ink, the accent shade that reads on the theme's surfaces.
