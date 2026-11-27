@@ -57,6 +57,14 @@ $('#radii').innerHTML=CONTENT.shape.radii.map(([n,t,u,r])=>`<div class="card" st
 function dial(svg){svg.innerHTML=CONTENT.schemes.dial.map(dot=>`<circle cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}" fill="${dot.fill}"/>`).join('')}
 $$('[data-dial]').forEach(dial);
 let stv=CONTENT.controls.stepper;$('[id="st-"]').onclick=()=>{stv=Math.max(0,stv-1);$('#stv').textContent=stv};$('[id="st+"]').onclick=()=>{stv++;$('#stv').textContent=stv};
+/* Badges and tags (decision 0019): counts and picked/removed state are application state; shapes and motion are core. */
+{const B=CONTENT.controls.badges,T=CONTENT.controls.tags,bell=$('#bdBell');let n=B.bell;
+const show=(el,v)=>{el.textContent=v>B.cap?B.cap+'+':v;el.classList.toggle('zero',!v)},bump=el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+show(bell,n);show($('#bdInbox'),B.inbox);
+$('#bdAdd').onclick=()=>{n++;show(bell,n);bump(bell)};$('#bd-bell').onclick=()=>{n=0;show(bell,n)};
+const picked=[...T.picked];$$('[data-pick]').forEach((b,i)=>{const set=()=>{b.classList.toggle('on',picked[i]);b.setAttribute('aria-pressed',picked[i])};set();b.onclick=()=>{picked[i]=!picked[i];set()}});
+const gone=[],add=$('#tagAdd');$$('[data-rem]').forEach(tag=>{tag.querySelector('.tag-x').onclick=()=>{tag.hidden=true;gone.push(tag);add.disabled=false}});
+add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone.length}}
 
 /* ========== 动效卡 ========== */
 const MO=CONTENT.workspace.motion;

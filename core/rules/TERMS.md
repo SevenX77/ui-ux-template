@@ -11,6 +11,8 @@ Status: established by default consent unless the owner objects (2026-10-30). Th
 | 工作台 | Workspace | The whole interface of one application, on which components sit. | Section 05 of the handbook. |
 | 组件 | Component | One functional unit with its own panel and state; it can be opened and hidden. | Chat, timeline, context panel. |
 | 控件 | Control | The smallest operable part inside a component. | Send button, segmented switch. |
+| 徽标 | Badge | A small mark on the corner of another object that reports how many new things it holds, or only whether it holds any. | The 3 on the bell's top-right corner. |
+| 标签 | Tag | A short label that states a property of the object it sits in; pickable and removable labels are tags too. | "Published", "4K". |
 | 触发核 | Core | The minimal part a component keeps at rest; touching it expands the component. | The chat at rest is one line of grey text. |
 
 ## Component states

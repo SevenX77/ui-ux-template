@@ -138,6 +138,15 @@
     },
     "s21": {
       "margin": "calc(4px*var(--y)) 0 calc(10px*var(--y))"
+    },
+    "s22": {
+      "marginTop": "calc(12px*var(--y))"
+    },
+    "s23": {
+      "gap": "14px"
+    },
+    "s24": {
+      "marginTop": "calc(10px*var(--y))"
     }
   },
   "attrs": {
@@ -180,5 +189,53 @@
   "segments": [
     0,
     0
-  ]
+  ],
+  "badges": {
+    "label": "徽标",
+    "bell": 3,
+    "inbox": 128,
+    "cap": 99,
+    "review": 4,
+    "avatar": "林",
+    "labels": {
+      "bell": "通知铃",
+      "chat": "消息",
+      "inbox": "收件箱",
+      "avatar": "在线成员",
+      "add": "收到一条",
+      "hint": "点铃铛清零",
+      "review": "待审"
+    },
+    "icons": {
+      "bell": "M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11L4 11ZM6.5 14a1.5 1.5 0 0 0 3 0",
+      "chat": "M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2Z",
+      "inbox": "M2.5 9.5 4.5 3h7l2 6.5V13h-11ZM2.5 9.5H6l.5 1.5h3l.5-1.5h3.5"
+    }
+  },
+  "tags": {
+    "label": "标签 · 筛选与移除",
+    "pickLabel": "可筛选 · 点击切换",
+    "removeLabel": "可移除",
+    "picks": [
+      "4K",
+      "HDR",
+      "带字幕",
+      "竖屏"
+    ],
+    "picked": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "removable": [
+      "科幻",
+      "悬疑",
+      "短片"
+    ],
+    "add": "＋ 添加",
+    "remove": "移除标签",
+    "x": "×",
+    "note": "徽标贴在别的东西上报告数量；标签说明对象本身。"
+  }
 }
