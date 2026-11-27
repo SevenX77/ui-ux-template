@@ -355,7 +355,7 @@
 
 /* Handbook integration. Source dimensions above stay intact unless this block names an adaptation. */
 .sf{container-type:size;container-name:sf-workspace;min-width:0;color:var(--ink);font-size:13px;line-height:var(--lh);letter-spacing:var(--ls);}
-.sf button:focus-visible,.sf [tabindex]:focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
+.sf button:focus-visible,.sf [tabindex]:focus-visible{outline:2px solid var(--signal-ink);outline-offset:2px;}
 .sf .script,.sf .panel,.sf .screen{display:block;}
 .sf .script p.selel,.sf .script div.selel,.sf .ci-h{display:block;}
 .sf .screen{display:flex;}
