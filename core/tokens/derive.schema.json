@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core theme derivation policy",
+  "type": "object",
+  "required": ["thresholds", "surfaces", "mark", "tags", "muddy", "themes"],
+  "properties": {
+    "thresholds": {
+      "type": "object",
+      "required": ["note", "on", "fill", "link", "mark", "tag"],
+      "properties": {
+        "note": {"type": "string"},
+        "on": {"type": "number", "minimum": 1, "maximum": 21},
+        "fill": {"type": "number", "minimum": 1, "maximum": 21},
+        "link": {"type": "number", "minimum": 1, "maximum": 21},
+        "mark": {"type": "number", "minimum": 1, "maximum": 21},
+        "tag": {"type": "number", "minimum": 1, "maximum": 21}
+      },
+      "additionalProperties": false
+    },
+    "surfaces": {
+      "type": "object",
+      "required": ["fill", "text"],
+      "properties": {
+        "fill": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "text": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "mark": {
+      "type": "object",
+      "required": ["note", "mix"],
+      "properties": {
+        "note": {"type": "string"},
+        "mix": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "object",
+      "required": ["note", "count", "step", "maxShift", "text"],
+      "properties": {
+        "note": {"type": "string"},
+        "count": {"type": "integer", "minimum": 2},
+        "step": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "maxShift": {"type": "number", "minimum": 0, "maximum": 1},
+        "text": {
+          "type": "object",
+          "required": ["prism", "aurora"],
+          "properties": {
+            "prism": {"type": "string"},
+            "aurora": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "muddy": {
+      "type": "object",
+      "required": ["note", "minChroma", "dark", "darkBelowL", "dullHue", "relChroma", "relBelowL", "olive"],
+      "properties": {
+        "note": {"type": "string"},
+        "minChroma": {"type": "number", "minimum": 0},
+        "dark": {"type": "array", "minItems": 1, "items": {
+          "type": "object",
+          "required": ["hue", "cusp"],
+          "properties": {
+            "hue": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 360}},
+            "cusp": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "additionalProperties": false
+        }},
+        "darkBelowL": {"type": "number", "minimum": 0, "maximum": 1},
+        "dullHue": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 360}},
+        "relChroma": {"type": "number", "minimum": 0, "maximum": 1},
+        "relBelowL": {"type": "number", "minimum": 0, "maximum": 1},
+        "olive": {
+          "type": "object",
+          "required": ["hue", "minChroma", "allow"],
+          "properties": {
+            "hue": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0, "maximum": 360}},
+            "minChroma": {"type": "number", "minimum": 0},
+            "allow": {
+              "type": "object",
+              "required": ["minL", "minRel", "maxDeltaE", "from"],
+              "properties": {
+                "minL": {"type": "number", "minimum": 0, "maximum": 1},
+                "minRel": {"type": "number", "minimum": 0, "maximum": 1},
+                "maxDeltaE": {"type": "number", "minimum": 0},
+                "from": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "themes": {
+      "type": "object",
+      "required": ["prism", "aurora"],
+      "properties": {
+        "prism": {
+          "type": "object",
+          "required": ["mark", "tags"],
+          "properties": {
+            "mark": {"type": "boolean"},
+            "tags": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        },
+        "aurora": {
+          "type": "object",
+          "required": ["mark", "tags"],
+          "properties": {
+            "mark": {"type": "boolean"},
+            "tags": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

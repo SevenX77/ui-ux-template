@@ -20,7 +20,6 @@ Purpose: every stack and consuming project uses the same interface design and be
 | `content/assets/gallery/`, `content/assets/sf/` | Reference images and their source data. |
 | `rules/UI-RULES.md`, `rules/TERMS.md` | Design rules and the vocabulary used by the owner and agents. |
 | `build.py` | Stack-neutral generation of the outputs below. |
-| `proposals/NNNN-*/` | Candidate values of an open decision, with the script that derives them. Only that decision's proposal page reads them; no build or product does. Adoption moves the chosen values into their owner and deletes the folder. |
 
 ## Generated outputs
 

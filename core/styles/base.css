@@ -11,7 +11,7 @@ html[lang=zh]{--font:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-s
 html[lang=en]{--font:Inter,-apple-system,"Segoe UI",sans-serif;--lh:1.45;--lh-t:1.35;--ls:0;--y:1;--h-w:680;--h-ls:-.022em;--h-lh:1.12;--lab-ls:.06em;--lab-tt:uppercase;--lab-s:10.5px}
 .big,.huge,.num-t{font-family:Inter,-apple-system,"Segoe UI",sans-serif}
 .num-t{font-variant-numeric:tabular-nums}
-html body :focus-visible:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+html body :focus-visible:focus-visible{outline:2px solid var(--signal-ink);outline-offset:2px}
 /* 暂停是画出来的两条竖线，不随字体变化 */
 .ic-pause{display:inline-block;box-sizing:border-box;width:.75em;height:.85em;border-inline:.26em solid currentColor;vertical-align:-.06em}
 .ic-pause:not(:last-child){margin-right:.4em}
@@ -119,7 +119,7 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.seg-ind{transition:opacity .2s}}
 .input{all:unset;box-sizing:border-box;width:100%;font-size:13px;padding:8px 12px;border-radius:var(--r-ctl);background:var(--sunk);color:var(--ink);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
 .input::placeholder{color:var(--ink3)}
-.input:focus{box-shadow:inset 0 0 0 1.5px var(--signal)}
+.input:focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink)}
 .input.err{box-shadow:inset 0 0 0 1.5px var(--bad)}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9px;background:var(--sel);color:var(--ink2)}
 .tag.on{background:var(--signal);color:var(--on-signal)}
@@ -130,6 +130,12 @@ p{text-wrap:pretty}
 .tag.pick:disabled{opacity:.4;cursor:default}.tag.pick:disabled:hover{color:var(--ink2)}
 .tag-x{all:unset;cursor:pointer;width:14px;height:14px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;color:var(--ink3);transition:color .15s,background .15s}
 .tag-x:hover{color:var(--ink);background:var(--app)}
+.tag.g1{background:var(--g1,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g2{background:var(--g2,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g3{background:var(--g3,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g4{background:var(--g4,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g5{background:var(--g5,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g6{background:var(--g6,var(--sel));color:var(--on-g,var(--ink2))}
 .badge-host{position:relative;display:inline-flex;flex:none}
 .badge{position:absolute;top:-5px;right:-5px;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--signal);color:var(--on-signal);font-size:10px;line-height:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:none;transition:transform .25s var(--ease),visibility 0s}
 .badge.dot{min-width:8px;width:8px;height:8px;padding:0;top:-2px;right:-2px}
