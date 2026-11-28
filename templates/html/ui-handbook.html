@@ -2046,7 +2046,8 @@ const UX=(()=>{
     d.c=g;draw(i,g);follow(s,d);
   }
   const ro=new ResizeObserver(es=>es.forEach(e=>place(e.target)));
-  const init=s=>{if(s.querySelector(':scope>.seg-ind'))return;const i=document.createElement('i');i.className='seg-ind';s.prepend(i);place(s);ro.observe(s)};
+  const inited=new WeakSet();
+  const init=s=>{if(inited.has(s))return;inited.add(s);if(!s.querySelector(':scope>.seg-ind')){const i=document.createElement('i');i.className='seg-ind';s.prepend(i)}place(s);ro.observe(s)};
   const scan=r=>r.querySelectorAll&&r.querySelectorAll(HOST).forEach(init);
   new MutationObserver(ms=>ms.forEach(m=>{
     if(m.type==='attributes'){const p=m.target.parentElement;if(p&&p.matches(HOST))place(p)}
