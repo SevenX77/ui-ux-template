@@ -37,21 +37,33 @@
     },
     "tags": {
       "type": "object",
-      "required": ["note", "count", "step", "maxShift", "text"],
+      "required": ["note", "count", "step", "maxShift", "dark", "soft", "chromaStep", "maxTurn", "minDeltaE"],
       "properties": {
         "note": {"type": "string"},
         "count": {"type": "integer", "minimum": 2},
         "step": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
         "maxShift": {"type": "number", "minimum": 0, "maximum": 1},
-        "text": {
+        "dark": {
           "type": "object",
-          "required": ["prism", "aurora"],
+          "required": ["text"],
           "properties": {
-            "prism": {"type": "string"},
-            "aurora": {"type": "string"}
+            "text": {"type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"}
           },
           "additionalProperties": false
-        }
+        },
+        "soft": {
+          "type": "object",
+          "required": ["fillL", "fillChroma", "textL"],
+          "properties": {
+            "fillL": {"type": "number", "minimum": 0, "maximum": 1},
+            "fillChroma": {"type": "number", "minimum": 0, "maximum": 1},
+            "textL": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "additionalProperties": false
+        },
+        "chromaStep": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.5},
+        "maxTurn": {"type": "integer", "minimum": 0, "maximum": 180},
+        "minDeltaE": {"type": "number", "minimum": 0}
       },
       "additionalProperties": false
     },

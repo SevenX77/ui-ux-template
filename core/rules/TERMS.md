@@ -13,7 +13,7 @@ Status: established by default consent unless the owner objects (2026-10-30). Th
 | 控件 | Control | The smallest operable part inside a component. | Send button, segmented switch. |
 | 徽标 | Badge | A small mark on the corner of another object that reports how many new things it holds, or only whether it holds any. | The 3 on the bell's top-right corner. |
 | 标签 | Tag | A short label that states a property of the object it sits in; pickable and removable labels are tags too. | "Published", "4K". |
-| 渐变标签 | Gradient tag | A tag filled with one of six colours sampled from its theme's swatch gradient; it labels a property, and in a theme without a gradient swatch it renders as a plain tag. | The gradient tag row in Controls. |
+| 渐变标签 | Gradient tag | A tag filled from its theme's swatch gradient. A dark gradient tag has a fill dark enough for white text; a light gradient tag has a pale fill with a dark text of the same hue. In a theme without a gradient swatch both render as a plain tag. | The gradient tag row in Controls. |
 | 触发核 | Core | The minimal part a component keeps at rest; touching it expands the component. | The chat at rest is one line of grey text. |
 
 ## Component states

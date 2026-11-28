@@ -136,6 +136,12 @@ p{text-wrap:pretty}
 .tag.g4{background:var(--g4,var(--sel));color:var(--on-g,var(--ink2))}
 .tag.g5{background:var(--g5,var(--sel));color:var(--on-g,var(--ink2))}
 .tag.g6{background:var(--g6,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.soft.g1{background:var(--g1-soft,var(--sel));color:var(--g1-ink,var(--ink2))}
+.tag.soft.g2{background:var(--g2-soft,var(--sel));color:var(--g2-ink,var(--ink2))}
+.tag.soft.g3{background:var(--g3-soft,var(--sel));color:var(--g3-ink,var(--ink2))}
+.tag.soft.g4{background:var(--g4-soft,var(--sel));color:var(--g4-ink,var(--ink2))}
+.tag.soft.g5{background:var(--g5-soft,var(--sel));color:var(--g5-ink,var(--ink2))}
+.tag.soft.g6{background:var(--g6-soft,var(--sel));color:var(--g6-ink,var(--ink2))}
 .badge-host{position:relative;display:inline-flex;flex:none}
 .badge{position:absolute;top:-5px;right:-5px;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--signal);color:var(--on-signal);font-size:10px;line-height:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:none;transition:transform .25s var(--ease),visibility 0s}
 .badge.dot{min-width:8px;width:8px;height:8px;padding:0;top:-2px;right:-2px}

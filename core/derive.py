@@ -1,4 +1,4 @@
-"""Colour arithmetic and theme derivation for decision 0020."""
+"""Colour arithmetic and theme derivation for decisions 0020 and 0021."""
 import math
 import re
 
@@ -179,8 +179,10 @@ def require_keys(data, schema, path="derive"):
             require_keys(item, schema["items"], f"{path}[{i}]")
 
 
-def derive_tokens(theme, policy, flags):
-    """Derive a theme's extra tokens and validate its declared and derived accent."""
+def derive_tokens(theme, policy, flags, report=None):
+    """Derive a theme's extra tokens and validate its declared and derived accent.
+
+    report, when given, is a list that receives one record per derived gradient tag (decision 0021)."""
     tid, tok = theme["id"], theme["tokens"]
     th, surfaces = policy["thresholds"], policy["surfaces"]
     derived = {}
@@ -206,24 +208,145 @@ def derive_tokens(theme, policy, flags):
         derived["mark"] = mix(tok["signal"], tok["app"], policy["mark"]["mix"])
         check("mark", derived["mark"], "ink", tok["ink"], th["mark"])
     if flags["tags"]:
-        tags = policy["tags"]
-        text_name = tags["text"][tid]
-        text = tok[text_name]
-        stops = swatch_stops(theme)
-        if len(stops) < 3:
-            raise DerivationError(f"{tid} swatch {theme['swatch']}: expected at least three hex stops for gradient tags")
-        for i in range(tags["count"]):
-            name = f"g{i + 1}"
-            sample = along(stops, i / (tags["count"] - 1))
-            value = nearest(sample, lambda x: contrast(x, text) >= th["tag"], tags["step"], tags["maxShift"])
-            if value is None:
-                ratio = contrast(sample, text)
-                raise DerivationError(
-                    f"{tid} {name} {sample} against {text_name} {text} (ratio {ratio:.4f}:1): "
-                    f"contrast below {th['tag']:g}:1; no passing lightness adjustment"
-                )
-            check(name, value, "on-g", text, th["tag"])
-            check("on-g", text, name, value, th["tag"])
-            derived[name] = value
-        derived["on-g"] = text
+        derived.update(derive_tags(theme, policy, check, report))
     return derived
+
+
+# ---------- gradient tags (decision 0021) ----------
+def _lightness_fit(L, C, h, ok, step):
+    """The colour at chroma C and hue h whose lightness is nearest L (in steps of step), inside sRGB and passing ok.
+
+    Returns (hex or None, inside): inside is False when chroma C fits sRGB at no lightness, i.e. it is above
+    the sRGB maximum of hue h."""
+    inside = False
+    for i in range(math.ceil(1 / step) + 1):
+        for d in ((0.0,) if i == 0 else (-i * step, i * step)):
+            x = L + d
+            if 0 <= x <= 1 and _inside(_oklch_lin(x, C, h)):
+                inside = True
+                hx = hexa(_gam(min(1, max(0, v))) for v in _oklch_lin(x, C, h))
+                if ok(hx):
+                    return hx, True
+    return None, inside
+
+
+def raise_chroma(hx, h, ok, accept, step, chroma_step):
+    """Raise chroma from the colour's own at hue h in chroma_step steps, refitting lightness to keep ok,
+    until accept holds. Returns (hex, chroma raise), or None once the chroma is above the sRGB maximum."""
+    L, c0, _ = oklch(hx)
+    k = 0
+    while True:
+        x, inside = _lightness_fit(L, c0 + k * chroma_step, h, ok, step)
+        if not inside:
+            return None
+        if x is not None and accept(x):
+            return x, k * chroma_step
+        k += 1
+
+
+def unmuddy(theme, hx, ok, policy):
+    """Correct a muddy colour: raise chroma; only if still muddy at the sRGB maximum, turn hue toward red
+    one degree at a time, chroma again raised from the colour's own.
+    Returns (hex or None, chroma raise, turn in degrees, muddy kind before correction or None)."""
+    rule, tags = policy["muddy"], policy["tags"]
+    kind = muddy_kind(theme, hx, rule)
+    if kind is None:
+        return hx, 0.0, 0, None
+    h = oklch(hx)[2]
+    for turn in range(tags["maxTurn"] + 1):
+        got = raise_chroma(hx, (h - turn) % 360, ok, lambda x: muddy_kind(theme, x, rule) is None,
+                           tags["step"], tags["chromaStep"])
+        if got:
+            return got[0], got[1], turn, kind
+    return None, 0.0, tags["maxTurn"], kind
+
+
+def derive_tags(theme, policy, check, report=None):
+    """The dark and light gradient tag rows of a theme with tags (decision 0021), checked.
+
+    report, when given, receives one record per tag: the sample, both rows' values and contrasts, and the
+    corrections that fired (muddy kind, chroma raise, hue turn, chroma raise for distinctness on the dark fill or the light text)."""
+    tid, th, tags, rule = theme["id"], policy["thresholds"], policy["tags"], policy["muddy"]
+    stops = swatch_stops(theme)
+    if len(stops) < 3:
+        raise DerivationError(f"{tid} swatch {theme['swatch']}: expected at least three hex stops for gradient tags")
+    white, soft, tag, n = tags["dark"]["text"], tags["soft"], th["tag"], tags["count"]
+    dark, fills, inks, records = [], [], [], []
+
+    def fail(name, value, against, other, why):
+        ratio = contrast(value, other)
+        raise DerivationError(f"{tid} {name} {value} against {against} {other} (ratio {ratio:.4f}:1): {why}")
+
+    def correct(name, value, ok, against, other, fired):
+        fixed, chroma, turn, kind = unmuddy(theme, value, ok, policy)
+        if fixed is None:
+            fail(name, value, against, other, f"muddy ({kind}); no correction within {tags['maxTurn']} degrees")
+        if kind:
+            fired.update({"muddy": kind, "from": value, "chroma": chroma, "turn": turn})
+        return fixed
+
+    def separate(name, value, prev, ok, against, other, fired):
+        if delta_e(value, prev) >= tags["minDeltaE"]:
+            return value
+        got = raise_chroma(value, oklch(value)[2], ok,
+                           lambda x: delta_e(x, prev) >= tags["minDeltaE"] and muddy_kind(theme, x, rule) is None,
+                           tags["step"], tags["chromaStep"])
+        if got is None:
+            fail(name, value, against, other,
+                 f"closer than {tags['minDeltaE']:g} (OKLab) to its neighbour {prev}; no separation within the sRGB maximum")
+        fired.update({"separated_from": value, "separation_chroma": got[1]})
+        return got[0]
+
+    for i in range(n):
+        name = f"g{i + 1}"
+        sample = along(stops, i / (n - 1))
+        C, h = oklch(sample)[1:]
+        fired = {"dark": {}, "ink": {}, "soft": {}}
+
+        # Dark row: the sample moved in lightness until white text passes.
+        ok_dark = lambda x: contrast(white, x) >= tag
+        g = nearest(sample, ok_dark, tags["step"], tags["maxShift"])
+        if g is None:
+            fail(name, sample, "on-g", white, f"contrast below {tag:g}:1; no passing lightness adjustment")
+        g = correct(name, g, ok_dark, "on-g", white, fired["dark"])
+        if dark:
+            g = separate(name, g, dark[-1], ok_dark, "on-g", white, fired["dark"])
+        dark.append(g)
+
+        # Light row: a pale tint of the sample, with a dark text of the sample's hue.
+        f = from_oklch(soft["fillL"], min(C * soft["fillChroma"], cmax(soft["fillL"], h)), h)
+        t0 = from_oklch(soft["textL"], min(C, cmax(soft["textL"], h)), h)
+        ok_ink = lambda x: contrast(x, f) >= tag
+        t = nearest(t0, ok_ink, tags["step"], tags["maxShift"])
+        if t is None:
+            fail(f"{name}-ink", t0, f"{name}-soft", f, f"contrast below {tag:g}:1; no passing lightness adjustment")
+        t = correct(f"{name}-ink", t, ok_ink, f"{name}-soft", f, fired["ink"])
+        # The light row's distinctness is measured on its texts: its pale fills sit too close together for it.
+        if inks:
+            t = separate(f"{name}-ink", t, inks[-1], ok_ink, f"{name}-soft", f, fired["ink"])
+        ok_fill = lambda x: contrast(t, x) >= tag
+        f = correct(f"{name}-soft", f, ok_fill, f"{name}-ink", t, fired["soft"])
+        fills.append(f)
+        inks.append(t)
+        records.append({"theme": tid, "k": i + 1, "sample": sample, "g": g, "on-g": white,
+                        "dark_ratio": contrast(white, g), "soft": f, "ink": t, "soft_ratio": contrast(t, f),
+                        "fired": fired})
+
+    # Every pair passes contrast and is not muddy; neighbours are distinct (dark row: fills; light row: texts).
+    for i in range(n):
+        name = f"g{i + 1}"
+        check(name, dark[i], "on-g", white, tag)
+        check(f"{name}-ink", inks[i], f"{name}-soft", fills[i], tag)
+        check(f"{name}-soft", fills[i], f"{name}-ink", inks[i], tag)
+        for row, suffix in ((dark, ""), (inks, "-ink")):
+            if i and delta_e(row[i], row[i - 1]) < tags["minDeltaE"]:
+                ratio = delta_e(row[i], row[i - 1])
+                raise DerivationError(f"{tid} g{i + 1}{suffix} {row[i]} against g{i}{suffix} {row[i - 1]} "
+                                      f"(delta E {ratio:.4f}): closer than {tags['minDeltaE']:g} (OKLab)")
+    if report is not None:
+        report.extend(records)
+    out = {f"g{i + 1}": dark[i] for i in range(n)}
+    out["on-g"] = white
+    out.update({f"g{i + 1}-soft": fills[i] for i in range(n)})
+    out.update({f"g{i + 1}-ink": inks[i] for i in range(n)})
+    return out
