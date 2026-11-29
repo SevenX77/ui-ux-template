@@ -1,5 +1,5 @@
 /* Measures one loading indicator drawn in several techniques, in the pinned parity Chromium.
-   Design, metrics and thresholds: registration.md. Run from anywhere:
+   Design, metrics and thresholds: registration-2.md. Run from anywhere:
      node bench.mjs --out qualification.json --qualify     short live check of every element
      node bench.mjs --out results.json                      the registered run
    Writes raw per-run numbers only; summary.mjs derives every reported figure from them. */
@@ -26,7 +26,7 @@ const spin = `@keyframes spin{to{transform:rotate(1turn)}}`;
 /* Every arm draws the same 28px, 3px-stroke, 270-degree arc in the same colour, one turn per 1.2s. */
 const ARMS = {
   'control-static': {item: svg(''), css: ''},
-  'control-heavy': {item: svg(''), css: '', js: `(function f(){const e=performance.now()+${S.heavyMs};while(performance.now()<e);requestAnimationFrame(f)})()`},
+  'control-heavy': {item: svg(''), css: '', js: `window.__n=0;(function f(){window.__n++;const e=performance.now()+${S.heavyMs};while(performance.now()<e);requestAnimationFrame(f)})()`},
   'css-transform': {item: '<i class="b ring"></i>', css: `${spin}.ring{display:block;border-radius:50%;background:conic-gradient(${S.colour} 75%,transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - ${S.stroke}px),#000 calc(100% - ${S.stroke}px));animation:spin ${S.durationMs}ms linear infinite}`},
   'svg-css-transform': {item: svg(''), css: `${spin}svg{animation:spin ${S.durationMs}ms linear infinite}`},
   'svg-css-paint': {item: svg(''), css: `@keyframes dash{to{stroke-dashoffset:${-C}}}circle{animation:dash ${S.durationMs}ms linear infinite}`},
@@ -52,9 +52,10 @@ async function open(arm) {
 }
 async function steady(arm) {
   const s = await open(arm), get = async () => Object.fromEntries((await s.cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
-  const a = await get(), ca = await cpu(); await wait(S.steadyMs); const b = await get(), cb = await cpu(); await s.close();
+  const count = () => s.p.evaluate(() => window.__n ?? null);
+  const na = await count(), a = await get(), ca = await cpu(); await wait(S.steadyMs); const b = await get(), cb = await cpu(), nb = await count(); await s.close();
   const d = k => (b[k] - a[k]) * 1000, secs = b.Timestamp - a.Timestamp;
-  return {arm, kind: 'steady', seconds: secs, taskMs: d('TaskDuration'), scriptMs: d('ScriptDuration'), styleMs: d('RecalcStyleDuration'), layoutMs: d('LayoutDuration'),
+  return {arm, kind: 'steady', heavyFrames: na === null ? null : nb - na, seconds: secs, taskMs: d('TaskDuration'), scriptMs: d('ScriptDuration'), styleMs: d('RecalcStyleDuration'), layoutMs: d('LayoutDuration'),
     rendererCpuMs: (cb.renderer - ca.renderer) * 1000, gpuCpuMs: (cb.gpu - ca.gpu) * 1000, errors: s.errors};
 }
 async function busy(arm, load) {
@@ -69,7 +70,9 @@ async function busy(arm, load) {
   /* Longest time inside each busy window during which the picture did not change, window edges included. */
   const gaps = windows.map(([a, b]) => {const ts = [a, ...seen.map(f => f.t).filter(t => t > a && t < b), b]; return Math.max(...ts.slice(1).map((t, i) => t - ts[i]))});
   const inside = windows.map(([a, b]) => seen.filter(f => f.t > a && f.t < b).length);
-  return {arm, kind: load ? 'busy' : 'unloaded', windows: windows.length, frames: frames.length, changed: seen.length, gaps, inside, errors: s.errors};
+  /* Changed pictures in the second half of each window: nothing submitted before the block can still arrive there. */
+  const late = windows.map(([a, b]) => seen.filter(f => f.t >= (a + b) / 2 && f.t < b).length).reduce((x, y) => x + y, 0);
+  return {arm, kind: load ? 'busy' : 'unloaded', windows: windows.length, frames: frames.length, changed: seen.length, gaps, inside, late, errors: s.errors};
 }
 const runs = [];
 for (let r = 0; r < S.replicates; r++) for (const arm of shuffle(Object.keys(ARMS))) for (const f of [() => steady(arm), () => busy(arm, true), () => busy(arm, false)]) {

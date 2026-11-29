@@ -1,0 +1,560 @@
+{
+ "startedFor": "qualification",
+ "finishedAt": "2026-11-29T05:14:03.155Z",
+ "benchSha256": "3f9ec775deda971fbefb9affd71ce3259ee6bbb9fcb94c26ec693d2349d0166e",
+ "spec": {
+  "seed": 22,
+  "copies": 20,
+  "size": 28,
+  "stroke": 3,
+  "colour": "#4d71d7",
+  "durationMs": 1200,
+  "viewport": {
+   "width": 240,
+   "height": 200
+  },
+  "steadyMs": 3000,
+  "busyMs": 3000,
+  "warmMs": 1000,
+  "replicates": 1,
+  "busyFor": 200,
+  "busyEvery": 500,
+  "heavyMs": 8
+ },
+ "browserVersion": "156.0.8078.4",
+ "gpu": {
+  "devices": [
+   {
+    "vendorId": 32902,
+    "deviceId": 16027,
+    "vendorString": "",
+    "deviceString": "",
+    "driverVendor": "Intel",
+    "driverVersion": "14.8.9"
+   },
+   {
+    "vendorId": 4098,
+    "deviceId": 26607,
+    "vendorString": "",
+    "deviceString": "",
+    "driverVendor": "",
+    "driverVersion": ""
+   }
+  ],
+  "featureStatus": {
+   "2d_canvas": "enabled",
+   "direct_rendering_display_compositor": "disabled_off_ok",
+   "gpu_compositing": "enabled",
+   "multiple_raster_threads": "enabled_on",
+   "opengl": "enabled_on",
+   "rasterization": "enabled",
+   "raw_draw": "disabled_off_ok",
+   "skia_graphite": "enabled_on",
+   "trees_in_viz": "disabled_off",
+   "video_decode": "enabled",
+   "video_encode": "enabled",
+   "webgl": "enabled",
+   "webgpu": "enabled",
+   "webnn": "disabled_off"
+  }
+ },
+ "model": "MacBookPro",
+ "runs": [
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.003923000069335,
+   "taskMs": 43.029,
+   "scriptMs": 0,
+   "styleMs": 13.461,
+   "layoutMs": 0,
+   "rendererCpuMs": 99.93200000000002,
+   "gpuCpuMs": 134.38400000000007,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 55,
+   "changed": 55,
+   "gaps": [
+    99.99609375,
+    124.672119140625,
+    182.384765625,
+    183.6669921875,
+    116.6640625
+   ],
+   "inside": [
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "late": 2,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 126,
+   "changed": 126,
+   "gaps": [
+    33.332275390625,
+    49.998046875,
+    49.998779296875,
+    66.6650390625,
+    33.333251953125
+   ],
+   "inside": [
+    9,
+    8,
+    8,
+    6,
+    9
+   ],
+   "late": 17,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.003293000161648,
+   "taskMs": 35.856,
+   "scriptMs": 4.937,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 84.94599999999997,
+   "gpuCpuMs": 410.304,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 56,
+   "changed": 56,
+   "gaps": [
+    183.59912109375,
+    134.48095703125,
+    125.26611328125,
+    142.5458984375,
+    126.327880859375
+   ],
+   "inside": [
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "late": 0,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 60,
+   "changed": 60,
+   "gaps": [
+    83.330810546875,
+    116.6630859375,
+    90.44384765625,
+    83.3310546875,
+    99.996826171875
+   ],
+   "inside": [
+    3,
+    4,
+    3,
+    4,
+    4
+   ],
+   "late": 8,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.0018170000985265,
+   "taskMs": 2.0109999999999997,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 90.5459999999999,
+   "gpuCpuMs": 162.86300000000065,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 101,
+   "changed": 101,
+   "gaps": [
+    66.664794921875,
+    66.6650390625,
+    66.665283203125,
+    66.665283203125,
+    66.663818359375
+   ],
+   "inside": [
+    7,
+    6,
+    6,
+    6,
+    6
+   ],
+   "late": 14,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 101,
+   "changed": 101,
+   "gaps": [
+    66.665283203125,
+    67.971923828125,
+    59.65673828125,
+    83.330078125,
+    83.3310546875
+   ],
+   "inside": [
+    6,
+    7,
+    5,
+    3,
+    6
+   ],
+   "late": 17,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.0027300000656396,
+   "taskMs": 0.371,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 9.362000000000092,
+   "gpuCpuMs": 21.488000000000618,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "late": 0,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "late": 0,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.0028510000556707,
+   "taskMs": 1.084,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 30.97099999999997,
+   "gpuCpuMs": 66.82200000000016,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 57,
+   "changed": 57,
+   "gaps": [
+    116.662109375,
+    148.180908203125,
+    171.032958984375,
+    116.663330078125,
+    90.73193359375
+   ],
+   "inside": [
+    4,
+    1,
+    2,
+    5,
+    3
+   ],
+   "late": 4,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 101,
+   "changed": 101,
+   "gaps": [
+    66.6640625,
+    49.9990234375,
+    33.3330078125,
+    83.3310546875,
+    33.332763671875
+   ],
+   "inside": [
+    5,
+    6,
+    9,
+    4,
+    8
+   ],
+   "late": 17,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.0015140001196414,
+   "taskMs": 43.795,
+   "scriptMs": 4.782,
+   "styleMs": 8.342,
+   "layoutMs": 8.453999999999999,
+   "rendererCpuMs": 94.82299999999988,
+   "gpuCpuMs": 114.63200000000029,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 57,
+   "changed": 57,
+   "gaps": [
+    184.014892578125,
+    116.6640625,
+    116.661865234375,
+    116.6640625,
+    99.998046875
+   ],
+   "inside": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "late": 4,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 75,
+   "changed": 75,
+   "gaps": [
+    99.9970703125,
+    83.33203125,
+    70.570068359375,
+    60.453857421875,
+    66.662841796875
+   ],
+   "inside": [
+    3,
+    2,
+    4,
+    4,
+    9
+   ],
+   "late": 12,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "steady",
+   "heavyFrames": null,
+   "seconds": 3.0032359999604523,
+   "taskMs": 10.040000000000001,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 278.1110000000001,
+   "gpuCpuMs": 748.8030000000006,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 56,
+   "changed": 56,
+   "gaps": [
+    83.330810546875,
+    116.661865234375,
+    99.9990234375,
+    116.663330078125,
+    99.996826171875
+   ],
+   "inside": [
+    5,
+    4,
+    2,
+    4,
+    4
+   ],
+   "late": 9,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 55,
+   "changed": 55,
+   "gaps": [
+    99.996826171875,
+    116.6630859375,
+    101.6689453125,
+    83.330810546875,
+    66.665771484375
+   ],
+   "inside": [
+    5,
+    5,
+    3,
+    4,
+    4
+   ],
+   "late": 11,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "steady",
+   "heavyFrames": 50,
+   "seconds": 3.004162000026554,
+   "taskMs": 410.449,
+   "scriptMs": 399.997,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 432.8620000000001,
+   "gpuCpuMs": 24.481999999999005,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "late": 0,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "late": 0,
+   "errors": []
+  }
+ ]
+}
