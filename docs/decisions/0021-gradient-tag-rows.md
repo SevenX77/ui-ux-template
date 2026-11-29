@@ -49,3 +49,5 @@ Neighbour distances (OKLab), k = 2..6. Dark fills: Prism 0.076 0.081 0.056 0.056
 2026-11-28: applied together with a fix of the segmented-control indicator in `core/behavior/ux.js`, whose first-load placement failed for hosts whose indicator a template renders itself (Story Forge in React).
 
 2026-11-28: the first application stopped at Prism's sixth light fill under a distinctness rule on the light fills; the rule was moved to the light row's texts.
+
+2026-11-28: verified on the ThinkBook before the merge: `npm run parity -- --sections terms,controls,workspace,values` (run 2026-11-29T00-45-27-750Z) showed zero style, structure and DOM differences, 48/48 interaction checks and 864/864 workspace motion checks; 12 workspace screenshot pairs differed by at most 0.0038% of pixels and one channel step. On a fresh load the five Story Forge indicators equal their selected buttons (83, 34, 44, 27, 44 px). The full runs on Mac Intel were stopped by hover-timing and screenshot timeouts that the unchanged base 9cfc3af also showed; they are not evidence about this change.
