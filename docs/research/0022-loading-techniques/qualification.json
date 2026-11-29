@@ -1,0 +1,536 @@
+{
+ "startedFor": "qualification",
+ "finishedAt": "2026-11-29T04:48:48.112Z",
+ "benchSha256": "b90043207e31c0bdc9f1670e8dbbf38c5b58e4f808252b5e8046238421dee7b5",
+ "spec": {
+  "seed": 22,
+  "copies": 20,
+  "size": 28,
+  "stroke": 3,
+  "colour": "#4d71d7",
+  "durationMs": 1200,
+  "viewport": {
+   "width": 240,
+   "height": 200
+  },
+  "steadyMs": 3000,
+  "busyMs": 3000,
+  "warmMs": 1000,
+  "replicates": 1,
+  "busyFor": 200,
+  "busyEvery": 500,
+  "heavyMs": 8
+ },
+ "browserVersion": "156.0.8078.4",
+ "gpu": {
+  "devices": [
+   {
+    "vendorId": 32902,
+    "deviceId": 16027,
+    "vendorString": "",
+    "deviceString": "",
+    "driverVendor": "Intel",
+    "driverVersion": "14.8.9"
+   },
+   {
+    "vendorId": 4098,
+    "deviceId": 26607,
+    "vendorString": "",
+    "deviceString": "",
+    "driverVendor": "",
+    "driverVersion": ""
+   }
+  ],
+  "featureStatus": {
+   "2d_canvas": "enabled",
+   "direct_rendering_display_compositor": "disabled_off_ok",
+   "gpu_compositing": "enabled",
+   "multiple_raster_threads": "enabled_on",
+   "opengl": "enabled_on",
+   "rasterization": "enabled",
+   "raw_draw": "disabled_off_ok",
+   "skia_graphite": "enabled_on",
+   "trees_in_viz": "disabled_off",
+   "video_decode": "enabled",
+   "video_encode": "enabled",
+   "webgl": "enabled",
+   "webgpu": "enabled",
+   "webnn": "disabled_off"
+  }
+ },
+ "model": "MacBookPro",
+ "runs": [
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "steady",
+   "seconds": 3.0034150001592934,
+   "taskMs": 52.239,
+   "scriptMs": 0,
+   "styleMs": 16.812,
+   "layoutMs": 0,
+   "rendererCpuMs": 117.85299999999998,
+   "gpuCpuMs": 168.14399999999995,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 79,
+   "changed": 79,
+   "gaps": [
+    182.7080078125,
+    175.658203125,
+    146.7099609375,
+    139.5927734375,
+    159.14306640625
+   ],
+   "inside": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-paint",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 109,
+   "changed": 109,
+   "gaps": [
+    49.998046875,
+    49.9990234375,
+    49.9990234375,
+    49.9990234375,
+    33.3330078125
+   ],
+   "inside": [
+    6,
+    6,
+    5,
+    5,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "steady",
+   "seconds": 3.0019040000624955,
+   "taskMs": 62.57,
+   "scriptMs": 9.442,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 145.64500000000004,
+   "gpuCpuMs": 710.9309999999999,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 72,
+   "changed": 72,
+   "gaps": [
+    138.257080078125,
+    153.47216796875,
+    182.123046875,
+    180.406005859375,
+    182.05517578125
+   ],
+   "inside": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-js",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 100,
+   "changed": 100,
+   "gaps": [
+    66.6650390625,
+    49.9990234375,
+    49.998046875,
+    50,
+    49.9990234375
+   ],
+   "inside": [
+    4,
+    7,
+    7,
+    6,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "steady",
+   "seconds": 3.0032659999560565,
+   "taskMs": 1.9410000000000003,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 73.49300000000002,
+   "gpuCpuMs": 134.42799999999977,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 119,
+   "changed": 119,
+   "gaps": [
+    49.9990234375,
+    49.9990234375,
+    49.9990234375,
+    49.9990234375,
+    49.9990234375
+   ],
+   "inside": [
+    9,
+    8,
+    7,
+    7,
+    6
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-css-transform",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 97,
+   "changed": 97,
+   "gaps": [
+    49.999755859375,
+    49.998046875,
+    66.664794921875,
+    49.9990234375,
+    49.9990234375
+   ],
+   "inside": [
+    6,
+    6,
+    5,
+    6,
+    5
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "steady",
+   "seconds": 3.0025100000202656,
+   "taskMs": 0.332,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 16.374,
+   "gpuCpuMs": 26.220999999999606,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-static",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "steady",
+   "seconds": 3.0028920001350343,
+   "taskMs": 1.5510000000000002,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 62.792999999999985,
+   "gpuCpuMs": 108.3470000000002,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 93,
+   "changed": 93,
+   "gaps": [
+    49.9990234375,
+    49.998046875,
+    49.998046875,
+    66.663818359375,
+    49.997802734375
+   ],
+   "inside": [
+    4,
+    6,
+    6,
+    5,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "css-transform",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 97,
+   "changed": 97,
+   "gaps": [
+    49.997802734375,
+    49.9970703125,
+    49.9990234375,
+    49.998046875,
+    49.998046875
+   ],
+   "inside": [
+    5,
+    6,
+    4,
+    6,
+    6
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "steady",
+   "seconds": 3.0029370000120252,
+   "taskMs": 112.193,
+   "scriptMs": 10.487,
+   "styleMs": 21.075,
+   "layoutMs": 23.237000000000002,
+   "rendererCpuMs": 232.727,
+   "gpuCpuMs": 300.0119999999988,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 79,
+   "changed": 79,
+   "gaps": [
+    178.783935546875,
+    154.8349609375,
+    170.81787109375,
+    153.735107421875,
+    168.850830078125
+   ],
+   "inside": [
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "svg-js",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 113,
+   "changed": 113,
+   "gaps": [
+    49.9990234375,
+    49.997802734375,
+    49.997802734375,
+    49.998046875,
+    49.998046875
+   ],
+   "inside": [
+    6,
+    6,
+    8,
+    6,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "steady",
+   "seconds": 3.0044399998150766,
+   "taskMs": 20.286,
+   "scriptMs": 0,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 554.241,
+   "gpuCpuMs": 1540.5620000000013,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 97,
+   "changed": 97,
+   "gaps": [
+    33.332763671875,
+    66.6650390625,
+    49.998046875,
+    40.498046875,
+    50
+   ],
+   "inside": [
+    8,
+    5,
+    5,
+    7,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "canvas-worker",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 104,
+   "changed": 104,
+   "gaps": [
+    39.576904296875,
+    66.6650390625,
+    49.9990234375,
+    49.9990234375,
+    49.9990234375
+   ],
+   "inside": [
+    7,
+    5,
+    5,
+    5,
+    7
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "steady",
+   "seconds": 3.0032290001399815,
+   "taskMs": 808.947,
+   "scriptMs": 791.61,
+   "styleMs": 0,
+   "layoutMs": 0,
+   "rendererCpuMs": 836.1540000000003,
+   "gpuCpuMs": 40.75200000000123,
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "busy",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": []
+  },
+  {
+   "replicate": 0,
+   "arm": "control-heavy",
+   "kind": "unloaded",
+   "windows": 5,
+   "frames": 1,
+   "changed": 1,
+   "gaps": [
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "inside": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": []
+  }
+ ]
+}
