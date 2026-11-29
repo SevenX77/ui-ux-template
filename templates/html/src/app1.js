@@ -66,6 +66,15 @@ const picked=[...T.picked];$$('[data-pick]').forEach((b,i)=>{const set=()=>{b.cl
 const gone=[],add=$('#tagAdd');$$('[data-rem]').forEach(tag=>{tag.querySelector('.tag-x').onclick=()=>{tag.hidden=true;gone.push(tag);add.disabled=false}});
 add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone.length}}
 
+/* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
+{const L=CONTENT.controls.loading,S=L.shapes;
+const traced=(tag,shape)=>`<svg viewBox="${S.viewBox}" aria-hidden="true">${['ld-t','ld-a'].map(c=>`<${tag} class="${c}" ${shape} pathLength="1"></${tag}>`).join('')}</svg>`;
+const body={ring:()=>traced('circle',`cx="${S.ring.cx}" cy="${S.ring.cy}" r="${S.ring.r}"`),draw:()=>traced('path',`d="${S.draw}"`),field:()=>'<canvas></canvas>'};
+const ld=(kind,sm)=>`<span class="ld ld-${kind}${sm?' sm':''}" role="progressbar" aria-label="${L.name}">${(body[kind]||(()=>'<i></i>'.repeat(S.parts[kind])))()}</span>`;
+$('#ldSet').innerHTML=L.items.map(m=>`<div class="ld-cell"><div class="ld-stage">${ld(m.kind)}</div><div class="between"><b class="sm">${m.title}</b><span class="tag">${m.tech}</span></div><p class="xs mute">${m.job}</p></div>`).join('');
+$$('.ld-slot').forEach(s=>{s.outerHTML=ld(s.dataset.ld,!('full' in s.dataset))});
+loadingField($('#ldSet canvas'),L.field)}
+
 /* ========== 动效卡 ========== */
 const MO=CONTENT.workspace.motion;
 function motionNode(node){if(typeof node==='string')return node;return `<${node.tag}${Object.entries(node.attrs).map(([key,value])=>` ${key}="${key==='style'?sampleStyle(value):value}"`).join('')}>${node.children.map(motionNode).join('')}</${node.tag}>`;}

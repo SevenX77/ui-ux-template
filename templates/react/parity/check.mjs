@@ -181,12 +181,15 @@ async function settle(page, selector, scroll=true) {
     while(performance.now()<deadline){
       await frame();
       const nodes=[root,...root.querySelectorAll('*')];
-      // The phone tap repeats a transform forever. Its painted bounds cannot
-      // settle, but its actual layout can. Keep every node in snapshots and
-      // screenshots; use the natural layout box only for this repeating marker.
+      // An element under an endless animation never settles in painted bounds (the phone tap, a loading
+      // indicator); its layout does. Keep every node in snapshots and screenshots; use the natural layout
+      // box only for such an element, and only when the animation is on it or on an ancestor in this section.
+      const endless=root.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&a.effect?.getComputedTiming().endTime===Infinity&&!a.effect.pseudoElement).map(a=>a.effect.target);
       const geometry=nodes.map(e=>{
-        const repeatingTap=e.matches('#agents .ph-tap')&&e.getAnimations().some(a=>a.playState==='running'&&a.effect?.getComputedTiming().endTime===Infinity);
-        if(repeatingTap)return [e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight,e.textContent?.length].join(',');
+        if(endless.some(target=>target.contains(e))){
+          const box=e instanceof HTMLElement?e:e.closest('svg')?.parentElement;
+          return [box?.offsetLeft,box?.offsetTop,box?.offsetWidth,box?.offsetHeight,e.textContent?.length].join(',');
+        }
         const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height,e.textContent?.length].join(',');
       }).join('|');
       const animations=[...root.getAnimations({subtree:true})];

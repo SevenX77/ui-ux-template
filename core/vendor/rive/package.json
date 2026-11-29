@@ -1,0 +1,14 @@
+{
+  "note": "Unmodified files of the npm package named here, read by every template (decision 0022). core/tests/test_assistant.py checks the hashes.",
+  "name": "@rive-app/canvas-advanced-lite",
+  "version": "2.50.0",
+  "published": "2026-11-09",
+  "license": "MIT",
+  "repository": "https://github.com/rive-app/rive-wasm",
+  "integrity": "sha512-2ZTY66LVmb3gjkX8JoCf2vlmTqOCGwtcI/6toYlLDj3VmPsPwxzEoc/saqjEAiHhwj611PqH9oT2wpfBSFoBPQ==",
+  "type": "module",
+  "sha256": {
+    "canvas_advanced.mjs": "7121bdd19c33db8f21f6cbf7cddcbd3a7fa8aa8e40c1eb787dab7c84c989a3bd",
+    "rive.wasm": "7c53d12daa558e441ce38b74e7b955d4623988b30d407ac99f9d71e212c13f24"
+  }
+}

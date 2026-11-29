@@ -49,7 +49,7 @@ export default function App() {
 
 Configure the consuming Vite project so `@core` resolves to `vendor/ui-ux-template/core`. Allow that repository path in `server.fs.allow`. Its TypeScript configuration must also map `@core/*` to that core path, enable JSON imports and allow the JavaScript core modules. Use this template's `vite.config.ts` and `tsconfig.json` as the reference. Run the referenced `core/build.py --check` before your own dev/build commands.
 
-Importing `src/ui` loads the generated tokens, all five original stylesheets and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, and `ToastHost`. Mount the two hosts if your project uses those overlays.
+Importing `src/ui` loads the generated tokens, all five original stylesheets and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, `ToastHost`, `Loading` (`kind`, `small`), `AssistantAvatar` (`mode`, `label`) and `AssistantStill`. Mount the two hosts if your project uses those overlays.
 
 `Segmented` renders its own first `.seg-ind`. It accepts either `options`/`value`/`onChange`, or native div props with button children. The core engine, not React code, moves the indicator.
 

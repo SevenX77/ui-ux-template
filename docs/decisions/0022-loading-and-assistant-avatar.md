@@ -23,7 +23,7 @@ Measured with one indicator (28px, 3px stroke, 270° arc, one turn per 1.2s), 20
 
 Median of five replicates, range in brackets; a still picture costs 0.7 ms of main thread and 27 ms of GPU process CPU. The blocked condition is 200 ms of busy loop every 500 ms; the count covers the second half of each block, where a picture submitted before the block can no longer arrive.
 
-- **Cheapest: CSS keyframes on `transform`, on an HTML element or an `svg` root.** Both take about 1/45 of the main-thread time of every technique drawn on the main thread; between the two there is no difference beyond the range. It is the compositor's work, so what decides is the property animated, not whether the thing is HTML or SVG.
+- **Cheapest: CSS keyframes on `transform`, on an HTML element or an `svg` root.** Both take 1/45 to 1/56 of the main-thread time of the three techniques drawn on the main thread; between the two there is no difference beyond the range. It is the compositor's work, so what decides is the property animated, not whether the thing is HTML or SVG.
 - **Survives a busy main thread: CSS `transform`, and Canvas in a worker.** Everything that needs the main thread for a frame stops, CSS included when it animates a paint property.
 - **Richest: Canvas.** This is a comparison of what each can express, not a measurement. CSS moves, scales and fades whole boxes. SVG adds shapes that draw, bend and morph, tens of them. Canvas draws any picture each frame, hundreds of parts with depth, trails and physics; it pays about 7 times the GPU process CPU of CSS for the same ring, and in a worker it pays the most processor time of all.
 - **No conclusion** is drawn between SVG paint, SVG by JS and Canvas on the main thread in main-thread time: their ranges overlap.

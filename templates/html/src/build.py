@@ -33,8 +33,8 @@ def read(name):
         return html.escape(str(value), quote=True)
     text = re.sub(r"\{\{style:([\w.-]+)\}\}", style, text)
     return re.sub(r"\{\{content:([\w.-]+)\}\}", content, text)
-# Core modules end with an ES export line; an inlined classic script drops it.
-core_js = lambda rel: re.sub(r"^export \{.*\};\s*$", "", (CORE / rel).read_text(encoding="utf-8"), flags=re.M)
+# A core module ends with an ES export line and may import a sibling; an inlined classic script drops both lines.
+core_js = lambda rel: re.sub(r"^(?:export \{.*\}|import \{.*\} from '\./.*');\s*$", "", (CORE / rel).read_text(encoding="utf-8"), flags=re.M)
 core_css = lambda name: (CORE / "styles" / name).read_text(encoding="utf-8")
 
 themes = core.themes()
@@ -49,6 +49,9 @@ web = core.gallery()
 images = {**{"--sf-" + p.stem: b64(p) for p in sorted((ASSETS / "sf").glob("*.webp"))},
           **{"--w%d" % i: b64(ASSETS / "gallery" / m["f"]) for i, m in enumerate(web)}}
 image_js = "const I=%s,R=document.documentElement.style;for(const k in I){const s=atob(I[k]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);R.setProperty(k,`url(${URL.createObjectURL(new Blob([a],{type:'image/webp'}))})`)}" % json.dumps(images)
+# The assistant avatar's runtime and file travel inside the page; they are decoded when the avatar first loads.
+rive_data = json.dumps({"module": b64(CORE / "vendor/rive/canvas_advanced.mjs"), "wasm": b64(CORE / "vendor/rive/rive.wasm"), "riv": b64(CORE / "dist/assistant.riv")})
+assistant_data = json.dumps(core.assistant(core.assistant_scene()), ensure_ascii=False)
 web_data = json.dumps([{k: m[k] for k in ("t", "c", "r")} for m in web], ensure_ascii=False)
 
 page = f"""<!doctype html>
@@ -91,9 +94,13 @@ const CONTENT={json.dumps(CONTENT, ensure_ascii=False)};
 const THEMES={theme_data};
 const I18N={i18n_data};
 const WEB={web_data};
+const ASSISTANT={assistant_data};
+const RIVE={rive_data};
 {core_js("i18n/i18n.js")}
 useDictionary(I18N);
 {core_js("behavior/ux.js")}
+{core_js("behavior/loading.js")}
+{core_js("behavior/assistant.js")}
 {read("app1.js")}
 {core_js("behavior/story-forge.js")}
 {core_js("behavior/canvas.js")}

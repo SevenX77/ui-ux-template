@@ -105,3 +105,13 @@
 .sq:focus,.sq:not(:placeholder-shown){width:180px!important}
 .sq::placeholder{opacity:0;transition:opacity .2s}.sq:focus::placeholder{opacity:1}
 @media (max-width:900px){.th-row{display:grid;grid-template-columns:1fr 1fr}.cmd{width:100%}.sq:not(:focus):placeholder-shown{width:30px!important}}
+/* Assistant avatar (decision 0022, rule 31): the still pose until the runtime draws */
+.asst{--av-body:color-mix(in srgb,var(--signal) 86%,#fff);--av-shade:color-mix(in srgb,var(--signal) 72%,#000);--av-ink:var(--on-signal);--av-glow:rgb(from var(--signal) r g b / .42);--av-clear:rgb(from var(--signal) r g b / 0);position:relative;flex:none;width:var(--av-s);height:var(--av-s)}
+.asst.av-s{--av-s:52px}.asst.av-l{--av-s:200px}
+.av-still,.av-still svg,.av-live{position:absolute;inset:0;display:block;width:100%;height:100%}
+.av-live{opacity:0}
+.asst.on .av-live{opacity:1}.asst.on .av-still{opacity:0}
+.av-probe{display:none}
+.av-card{display:flex;flex-direction:column;align-items:center;gap:calc(10px*var(--y))}
+.av-card>.between{align-self:stretch}
+.av-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:calc(6px*var(--y)) 0}

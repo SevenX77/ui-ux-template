@@ -14,11 +14,14 @@ Purpose: every stack and consuming project uses the same interface design and be
 | `styles/base.css` | Shared base styles and design tokens common to themes. |
 | `styles/scenes.css`, `styles/more.css`, `styles/sf.css`, `styles/data.css` | Shared sample and pattern styles, including Story Forge and data views. These are design, not stack adapters. |
 | `behavior/ux.js` | The shared UX engine and its ES module exports, including `UX`, `whenSeen`, `countUp` and `revealAll`. |
+| `behavior/loading.js`, `behavior/assistant.js` | The Canvas loading indicator and the assistant avatar: `loadingField(canvas, config)` and `Assistant.mount(host, {data, load, mode})`. |
 | `i18n/i18n.js` | Language state and translation functions; `useDictionary(d)` supplies its dictionary. |
 | `i18n/i18n.json` | The source language dictionary. |
 | `content/` | Shared reference-sample JSON, extracted when a second template first renders the sample. |
 | `content/assets/gallery/`, `content/assets/sf/` | Reference images and their source data. |
 | `rules/UI-RULES.md`, `rules/TERMS.md` | Design rules and the vocabulary used by the owner and agents. |
+| `content/assets/assistant/scene.json` | The assistant avatar's shapes, colours, states and keys; `rive.py` writes the Rive file from it. |
+| `vendor/rive/` | Rive's web runtime from npm, unmodified; package, version, licence and hashes in its `package.json`. |
 | `build.py` | Stack-neutral generation of the outputs below. |
 
 ## Generated outputs
@@ -28,6 +31,8 @@ Generate `dist/` with `build.py` and commit the resulting files with core source
 - `dist/tokens.css`: a `[data-scheme=<id>]` rule per theme, generated from `tokens/themes.json`.
 - `dist/dictionary.json`: `i18n/i18n.json` plus each theme's translated name and note.
 - `dist/gallery.json`: gallery items derived from `content/assets/gallery/manifest.json`, including their title, category, height/width ratio and file.
+
+- `dist/assistant.riv` and `dist/assistant.json`: the assistant avatar as a Rive file with a state machine, and its state names, still poses, blend time and colour names, from `content/assets/assistant/scene.json`.
 
 Run from the repository root:
 
