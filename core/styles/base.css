@@ -1,7 +1,7 @@
 /* ============ 不随方案变的结构值 ============ */
 [data-scheme]{--e1:0 1px 2px var(--shadow-2);--e2:0 1px 2px var(--shadow-2),0 4px 12px var(--shadow-2);--e3:0 1px 3px var(--shadow-2),0 8px 24px var(--shadow);--e4:0 2px 6px var(--shadow-2),0 20px 48px -12px var(--shadow)}
 #rim feFlood,.bctl-bg feFlood{flood-color:#000;flood-opacity:var(--rim-o)}
-:root{--r-ctl:9px;--r-card:16px;--r-panel:22px;--ease:cubic-bezier(.16,1,.3,1);--t-float:.25s;--t-lift:.35s;--t-block:.2s;--lift:0 3px 8px var(--shadow-2),0 10px 26px var(--shadow);--fade-b:linear-gradient(to bottom,#000 calc(100% - 20px),transparent);--fade-t:linear-gradient(to top,#000 calc(100% - 24px),transparent);--intent:.15s;--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);--font:Inter,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{--r-ctl:9px;--r-card:16px;--r-panel:22px;--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.45,0,.55,1);--t-float:.25s;--t-lift:.35s;--t-block:.2s;--lift:0 3px 8px var(--shadow-2),0 10px 26px var(--shadow);--fade-b:linear-gradient(to bottom,#000 calc(100% - 20px),transparent);--fade-t:linear-gradient(to top,#000 calc(100% - 24px),transparent);--intent:.15s;--t-load:1.2s;--t-load-draw:2.4s;--t-load-field:4.8s;--ld-s:28px;--ld-s-sm:16px;--ld-w:3px;--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);--font:Inter,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{background:var(--ground);color:var(--ink);font:13px/var(--lh) var(--font);letter-spacing:var(--ls);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
@@ -11,7 +11,7 @@ html[lang=zh]{--font:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-s
 html[lang=en]{--font:Inter,-apple-system,"Segoe UI",sans-serif;--lh:1.45;--lh-t:1.35;--ls:0;--y:1;--h-w:680;--h-ls:-.022em;--h-lh:1.12;--lab-ls:.06em;--lab-tt:uppercase;--lab-s:10.5px}
 .big,.huge,.num-t{font-family:Inter,-apple-system,"Segoe UI",sans-serif}
 .num-t{font-variant-numeric:tabular-nums}
-html body :focus-visible:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+html body :focus-visible:focus-visible{outline:2px solid var(--signal-ink);outline-offset:2px}
 /* 暂停是画出来的两条竖线，不随字体变化 */
 .ic-pause{display:inline-block;box-sizing:border-box;width:.75em;height:.85em;border-inline:.26em solid currentColor;vertical-align:-.06em}
 .ic-pause:not(:last-child){margin-right:.4em}
@@ -119,10 +119,71 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.seg-ind{transition:opacity .2s}}
 .input{all:unset;box-sizing:border-box;width:100%;font-size:13px;padding:8px 12px;border-radius:var(--r-ctl);background:var(--sunk);color:var(--ink);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
 .input::placeholder{color:var(--ink3)}
-.input:focus{box-shadow:inset 0 0 0 1.5px var(--signal)}
+.input:focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink)}
 .input.err{box-shadow:inset 0 0 0 1.5px var(--bad)}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9px;background:var(--sel);color:var(--ink2)}
 .tag.on{background:var(--signal);color:var(--on-signal)}
+/* Badge and pickable or removable tag (decision 0019, rule 28) */
+.tag[hidden]{display:none}
+.tag.pick{border:0;margin:0;font-family:inherit;cursor:pointer;background:var(--app);transition:background .15s,color .15s}
+.tag.pick:hover{color:var(--ink)}.tag.pick.on{background:var(--signal);color:var(--on-signal)}
+.tag.pick:disabled{opacity:.4;cursor:default}.tag.pick:disabled:hover{color:var(--ink2)}
+.tag-x{all:unset;cursor:pointer;width:14px;height:14px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;color:var(--ink3);transition:color .15s,background .15s}
+.tag-x:hover{color:var(--ink);background:var(--app)}
+.tag.g1{background:var(--g1,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g2{background:var(--g2,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g3{background:var(--g3,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g4{background:var(--g4,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g5{background:var(--g5,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.g6{background:var(--g6,var(--sel));color:var(--on-g,var(--ink2))}
+.tag.soft.g1{background:var(--g1-soft,var(--sel));color:var(--g1-ink,var(--ink2))}
+.tag.soft.g2{background:var(--g2-soft,var(--sel));color:var(--g2-ink,var(--ink2))}
+.tag.soft.g3{background:var(--g3-soft,var(--sel));color:var(--g3-ink,var(--ink2))}
+.tag.soft.g4{background:var(--g4-soft,var(--sel));color:var(--g4-ink,var(--ink2))}
+.tag.soft.g5{background:var(--g5-soft,var(--sel));color:var(--g5-ink,var(--ink2))}
+.tag.soft.g6{background:var(--g6-soft,var(--sel));color:var(--g6-ink,var(--ink2))}
+.badge-host{position:relative;display:inline-flex;flex:none}
+.badge{position:absolute;top:-5px;right:-5px;box-sizing:border-box;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--signal);color:var(--on-signal);font-size:10px;line-height:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0;pointer-events:none;transition:transform .25s var(--ease),visibility 0s}
+.badge.dot{min-width:8px;width:8px;height:8px;padding:0;top:-2px;right:-2px}
+.badge.dot.st{top:auto;bottom:0;right:0;background:var(--good)}
+.badge.inline{position:static;display:inline-block;background:var(--sunk);color:var(--ink2)}
+.badge.zero{transform:scale(0);visibility:hidden;transition:transform .25s var(--ease),visibility 0s .25s}
+.badge.bump{animation:bump .35s var(--spring)}
+@keyframes bump{from{scale:.6}}
+.ico-s{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+/* Loading indicators (decision 0022, rule 30): the moving part is Signal, the track is Recess */
+.ld{display:inline-block;flex:none;width:var(--ld-s);height:var(--ld-s);color:var(--signal);position:relative}
+/* Out of view the browser skips the indicator whole, its animations included: an endless animation of a paint property or of a clock would otherwise restyle every frame */
+.ld,.asst{content-visibility:auto}
+.ld svg,.ld canvas{display:block;width:100%;height:100%}
+.ld circle,.ld path{fill:none;stroke:currentColor;stroke-width:var(--ld-w);stroke-linecap:round}
+.ld .ld-t{stroke:var(--sunk)}
+.ld-ring svg{animation:ld-turn var(--t-load) linear infinite}
+.ld-ring .ld-a{stroke-dasharray:.28 1}
+.ld-dots,.ld-bars{display:inline-flex;align-items:center;justify-content:space-between}
+.ld-dots i{width:22%;height:22%;border-radius:50%;background:currentColor;animation:ld-hop var(--t-load) ease-in-out infinite}
+.ld-bars i{width:12%;height:70%;border-radius:9px;background:currentColor;animation:ld-bar var(--t-load) ease-in-out infinite}
+.ld i:nth-child(2){animation-delay:calc(var(--t-load)*-.88)}.ld i:nth-child(3){animation-delay:calc(var(--t-load)*-.76)}.ld i:nth-child(4){animation-delay:calc(var(--t-load)*-.64)}.ld i:nth-child(5){animation-delay:calc(var(--t-load)*-.52)}
+.ld-line{display:block;width:100%;height:var(--ld-w);border-radius:9px;background:var(--sunk);overflow:hidden}
+.ld-line i{display:block;width:40%;height:100%;border-radius:9px;background:currentColor;animation:ld-run var(--t-load) var(--ease-io) infinite}
+.ld-draw .ld-a{stroke-dasharray:1 1;animation:ld-draw var(--t-load-draw) var(--ease-io) infinite}
+.ld-field{width:calc(var(--ld-s)*2.5);height:calc(var(--ld-s)*2.5)}
+.ld-field canvas,.av-live{animation:ld-clock 1s linear infinite}
+.ld.sm{width:var(--ld-s-sm);height:var(--ld-s-sm);color:inherit}
+.ld.sm .ld-t{stroke:color-mix(in srgb,currentColor 25%,transparent)}
+@keyframes ld-turn{to{transform:rotate(1turn)}}
+@keyframes ld-hop{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-55%);opacity:1}}
+@keyframes ld-bar{0%,60%,100%{transform:scaleY(.4)}30%{transform:none}}
+@keyframes ld-run{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes ld-draw{0%{stroke-dashoffset:1}45%,55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+/* A clock changes nothing visible: a canvas loop reads its time, so pausing the animation pauses the drawing */
+@keyframes ld-clock{to{--clock:1}}
+@media (prefers-reduced-motion:reduce){.ld *,.av-live{animation:none!important}}
+.ld-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10px*var(--y)) 10px}
+.ld-cell{display:flex;flex-direction:column;gap:calc(8px*var(--y))}
+.ld-stage{display:grid;place-items:center;height:96px;padding:0 14px;border-radius:9px;background:var(--app)}
+.ld-panel{border-radius:9px;background:var(--app);padding:0 12px calc(10px*var(--y));overflow:hidden}
+.ld-panel .ld-line{width:auto;margin:0 -12px calc(9px*var(--y))}
 .dotc{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .switch{all:unset;cursor:pointer;width:36px;height:21px;border-radius:999px;background:var(--sunk);position:relative;transition:background .2s;box-shadow:var(--e1);flex:none}
 .switch::after{content:'';position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:var(--e1);transition:transform .45s var(--spring),width .2s}

@@ -57,6 +57,23 @@ $('#radii').innerHTML=CONTENT.shape.radii.map(([n,t,u,r])=>`<div class="card" st
 function dial(svg){svg.innerHTML=CONTENT.schemes.dial.map(dot=>`<circle cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}" fill="${dot.fill}"/>`).join('')}
 $$('[data-dial]').forEach(dial);
 let stv=CONTENT.controls.stepper;$('[id="st-"]').onclick=()=>{stv=Math.max(0,stv-1);$('#stv').textContent=stv};$('[id="st+"]').onclick=()=>{stv++;$('#stv').textContent=stv};
+/* Badges and tags (decision 0019): counts and picked/removed state are application state; shapes and motion are core. */
+{const B=CONTENT.controls.badges,T=CONTENT.controls.tags,bell=$('#bdBell');let n=B.bell;
+const show=(el,v)=>{el.textContent=v>B.cap?B.cap+'+':v;el.classList.toggle('zero',!v)},bump=el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+show(bell,n);show($('#bdInbox'),B.inbox);
+$('#bdAdd').onclick=()=>{n++;show(bell,n);bump(bell)};$('#bd-bell').onclick=()=>{n=0;show(bell,n)};
+const picked=[...T.picked];$$('[data-pick]').forEach((b,i)=>{const set=()=>{b.classList.toggle('on',picked[i]);b.setAttribute('aria-pressed',picked[i])};set();b.onclick=()=>{picked[i]=!picked[i];set()}});
+const gone=[],add=$('#tagAdd');$$('[data-rem]').forEach(tag=>{tag.querySelector('.tag-x').onclick=()=>{tag.hidden=true;gone.push(tag);add.disabled=false}});
+add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone.length}}
+
+/* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
+{const L=CONTENT.controls.loading,S=L.shapes;
+const traced=(tag,shape)=>`<svg viewBox="${S.viewBox}" aria-hidden="true">${['ld-t','ld-a'].map(c=>`<${tag} class="${c}" ${shape} pathLength="1"></${tag}>`).join('')}</svg>`;
+const body={ring:()=>traced('circle',`cx="${S.ring.cx}" cy="${S.ring.cy}" r="${S.ring.r}"`),draw:()=>traced('path',`d="${S.draw}"`),field:()=>'<canvas></canvas>'};
+const ld=(kind,sm)=>`<span class="ld ld-${kind}${sm?' sm':''}" role="progressbar" aria-label="${L.name}">${(body[kind]||(()=>'<i></i>'.repeat(S.parts[kind])))()}</span>`;
+$('#ldSet').innerHTML=L.items.map(m=>`<div class="ld-cell"><div class="ld-stage">${ld(m.kind)}</div><div class="between"><b class="sm">${m.title}</b><span class="tag">${m.tech}</span></div><p class="xs mute">${m.job}</p></div>`).join('');
+$$('.ld-slot').forEach(s=>{s.outerHTML=ld(s.dataset.ld,!('full' in s.dataset))});
+loadingField($('#ldSet canvas'),L.field)}
 
 /* ========== 动效卡 ========== */
 const MO=CONTENT.workspace.motion;

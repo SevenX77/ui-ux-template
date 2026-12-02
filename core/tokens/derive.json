@@ -1,0 +1,102 @@
+{
+  "thresholds": {
+    "note": "WCAG 2 contrast ratios. on: text on the accent fill. fill: the accent fill against every fill surface (a state shown by a fill, 3:1). link: the link and line colour against every text surface. mark: the ink colour on the reading highlight. tag: tag text on a gradient tag fill.",
+    "on": 4.5,
+    "fill": 3.0,
+    "link": 4.5,
+    "mark": 7.0,
+    "tag": 4.5
+  },
+  "surfaces": {
+    "fill": [
+      "ground",
+      "app",
+      "card",
+      "sunk",
+      "raise"
+    ],
+    "text": [
+      "app",
+      "card"
+    ]
+  },
+  "mark": {
+    "note": "The reading highlight is the accent mixed into the app surface at mix, the proportion production highlights use (color-mix in srgb). sel, the selected-row tint, stays today's token: it is a neutral tint that the Volume recipe of rounds 5 and 6 reproduced unchanged.",
+    "mix": 0.2
+  },
+  "tags": {
+    "note": "Gradient tags label a property. Each theme that derives tags has two rows sampled from its swatch at count evenly spaced points in gamma-encoded sRGB. Dark row: the sample, moved in OKLCH lightness only (step, up to maxShift) until white text reaches the tag threshold; text white. Light row: a pale tint of the sample (soft.fillL, chroma soft.fillChroma times the sample's, capped at the sRGB maximum) with a dark text of the sample's hue (soft.textL, the sample's chroma capped at the sRGB maximum), the text's lightness moved until it reaches the tag threshold on its fill. A muddy result is corrected by raising chroma in chromaStep steps (lightness refitted to keep the contrast), then, only if still muddy at the sRGB maximum, by turning hue toward red by 1 degree at a time up to maxTurn, with chroma again raised from the sample's. Neighbouring tags of a row must differ by at least minDeltaE (OKLab), measured on the fills in the dark row and on the texts in the light row, whose pale fills sit too close together for it; the later colour of a failing pair raises its chroma the same way until they do. Any failure left after maxTurn or at the sRGB maximum fails the build.",
+    "count": 6,
+    "step": 0.001,
+    "maxShift": 0.45,
+    "dark": {
+      "text": "#fff"
+    },
+    "soft": {
+      "fillL": 0.93,
+      "fillChroma": 0.35,
+      "textL": 0.45
+    },
+    "chromaStep": 0.002,
+    "maxTurn": 60,
+    "minDeltaE": 0.04
+  },
+  "muddy": {
+    "note": "No colour of the design may be muddy (the owner's 「不要有屎黄色」, gloss: 'no shit-yellow'). Olive: hue in olive.hue with chroma from olive.minChroma, at any lightness, unless within olive.allow.maxDeltaE of one of the theme's own colours that is itself light (from olive.allow.minL) and saturated (from olive.allow.minRel of the sRGB maximum). Dark brown: chroma from minChroma, L below darkBelowL and below a band's cusp factor times the lightness at which the hue holds the most chroma in sRGB (0.75 for orange, 0.92 for yellow-orange). Dull brown: chroma from minChroma, hue in dullHue, L below relBelowL and chroma below relChroma of the most sRGB holds there. Calibrated in rounds 4 to 6: #ba7536, amber-700 #b45309, #832f00, orange-900 #7e2a0c and the tan #c17e67 are brown; #c7c379, #829d5b, #c4c26a, #dae446 and #639233 are olive; Prism's apricot #e0985a, orange-500 #fe6e00, yellow-500 #edb200 and orange-700 #c43e00 are clean.",
+    "minChroma": 0.03,
+    "dark": [
+      {
+        "hue": [
+          30,
+          45
+        ],
+        "cusp": 0.75
+      },
+      {
+        "hue": [
+          45,
+          85
+        ],
+        "cusp": 0.92
+      }
+    ],
+    "darkBelowL": 0.8,
+    "dullHue": [
+      30,
+      85
+    ],
+    "relChroma": 0.55,
+    "relBelowL": 0.85,
+    "olive": {
+      "hue": [
+        85,
+        135
+      ],
+      "minChroma": 0.03,
+      "allow": {
+        "minL": 0.85,
+        "minRel": 0.8,
+        "maxDeltaE": 0.02,
+        "from": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "swatch",
+          "vol"
+        ]
+      }
+    }
+  },
+  "themes": {
+    "prism": {
+      "mark": true,
+      "tags": true
+    },
+    "aurora": {
+      "mark": true,
+      "tags": true
+    }
+  }
+}

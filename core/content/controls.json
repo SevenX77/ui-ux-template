@@ -138,6 +138,15 @@
     },
     "s21": {
       "margin": "calc(4px*var(--y)) 0 calc(10px*var(--y))"
+    },
+    "s22": {
+      "marginTop": "calc(12px*var(--y))"
+    },
+    "s23": {
+      "gap": "14px"
+    },
+    "s24": {
+      "marginTop": "calc(10px*var(--y))"
     }
   },
   "attrs": {
@@ -180,5 +189,127 @@
   "segments": [
     0,
     0
-  ]
+  ],
+  "badges": {
+    "label": "徽标",
+    "bell": 3,
+    "inbox": 128,
+    "cap": 99,
+    "review": 4,
+    "avatar": "林",
+    "labels": {
+      "bell": "通知铃",
+      "chat": "消息",
+      "inbox": "收件箱",
+      "avatar": "在线成员",
+      "add": "收到一条",
+      "hint": "点铃铛清零",
+      "review": "待审"
+    },
+    "icons": {
+      "bell": "M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11L4 11ZM6.5 14a1.5 1.5 0 0 0 3 0",
+      "chat": "M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2Z",
+      "inbox": "M2.5 9.5 4.5 3h7l2 6.5V13h-11ZM2.5 9.5H6l.5 1.5h3l.5-1.5h3.5"
+    }
+  },
+  "tags": {
+    "label": "标签 · 筛选与移除",
+    "pickLabel": "可筛选 · 点击切换",
+    "removeLabel": "可移除",
+    "picks": [
+      "4K",
+      "HDR",
+      "带字幕",
+      "竖屏"
+    ],
+    "picked": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "removable": [
+      "科幻",
+      "悬疑",
+      "短片"
+    ],
+    "add": "＋ 添加",
+    "remove": "移除标签",
+    "x": "×",
+    "note": "徽标贴在别的东西上报告数量；标签说明对象本身。",
+    "gradient": {"title": "渐变标签", "softTitle": "浅色渐变标签", "labels": ["剧情","角色","场景","配乐","字幕","特效"]}
+  },
+  "loading": {
+    "label": "加载动画",
+    "name": "加载中",
+    "use": "用在控件里",
+    "items": [
+      {
+        "kind": "ring",
+        "title": "圆环",
+        "tech": "CSS",
+        "job": "等一个控件或一个条目"
+      },
+      {
+        "kind": "dots",
+        "title": "三点",
+        "tech": "CSS",
+        "job": "回复马上就到"
+      },
+      {
+        "kind": "bars",
+        "title": "声条",
+        "tech": "CSS",
+        "job": "在处理声音或数据流"
+      },
+      {
+        "kind": "line",
+        "title": "细线",
+        "tech": "CSS",
+        "job": "下面的内容在刷新，位置不动"
+      },
+      {
+        "kind": "draw",
+        "title": "描线",
+        "tech": "SVG",
+        "job": "正在做出一样东西"
+      },
+      {
+        "kind": "field",
+        "title": "点球",
+        "tech": "Canvas",
+        "job": "整块区域在等结果"
+      }
+    ],
+    "shapes": {
+      "viewBox": "0 0 28 28",
+      "ring": {
+        "cx": 14,
+        "cy": 14,
+        "r": 12.5
+      },
+      "draw": "M14 14C16.5 10 18 8.5 20.5 8.5a5.5 5.5 0 0 1 0 11C18 19.5 16.5 18 14 14C11.5 10 10 8.5 7.5 8.5a5.5 5.5 0 0 0 0 11C10 19.5 11.5 18 14 14Z",
+      "parts": {
+        "dots": 3,
+        "bars": 5,
+        "line": 1
+      }
+    },
+    "field": {
+      "count": 96,
+      "radius": 0.82,
+      "turns": 1,
+      "swell": 0.1,
+      "waves": 2,
+      "pitch": 0.6,
+      "dotMin": 0.009,
+      "dotMax": 0.026,
+      "alphaMin": 0.16
+    },
+    "button": "生成中",
+    "reply": "助手正在回复",
+    "panel": "素材列表",
+    "refresh": "刷新中，内容不动",
+    "note": "只含位移、缩放和透明度的动画用 CSS；自己画出来的形状用 SVG；很多零件各自运动的画面用 Canvas。"
+  }
 }

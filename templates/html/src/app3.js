@@ -41,3 +41,12 @@ const sl=$('#slice');sl.innerHTML=sliceCells(data).map(cell=>`<i data-c="${cell.
 function blur(){const paragraph=$('#blurin'),parts=blurParts(tr(data.labels.blur));paragraph.setAttribute('data-noi18n','');paragraph.classList.remove('blur-on');paragraph.innerHTML=parts.map((part,i)=>`<span style="--n:${i}">${part}</span>`).join('');paragraph.offsetWidth;paragraph.classList.add('blur-on')}
 $('#blurGo').onclick=blur;new IntersectionObserver((entries,observer)=>{if(entries[0].isIntersecting){blur();observer.disconnect()}}).observe($('#blurin'));document.addEventListener('langchange',blur);$('#iconw').innerHTML=Array.from({length:data.counts.waveIcons},(_,i)=>`<i style="--n:${waveIconIndex(i)}"></i>`).join('');
 })();
+/* ========== 助手头像（decision 0022） ========== */
+(function(){
+const A=CONTENT.more.assistant,address=(data,type)=>{const s=atob(data),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type}))};
+const load=()=>import(address(RIVE.module,'text/javascript')).then(m=>({runtime:m.default,wasm:address(RIVE.wasm,'application/wasm'),riv:address(RIVE.riv,'application/octet-stream')}));
+const host=$('#asst'),face=Assistant.mount(host,{data:ASSISTANT,load,mode:A.modes[0].mode});
+$('#avSeg').innerHTML=A.modes.map((m,i)=>`<button class="${i?'':'on'}" data-av="${i}">${m.label}</button>`).join('');
+$('#avSeg').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const m=A.modes[+b.dataset.av];$$('[data-av]').forEach(x=>x.classList.toggle('on',x===b));face.set(m.mode);$('#avT').textContent=m.label;$('#avN').textContent=m.note;host.setAttribute('aria-label',m.aria)});
+$('#avStills').innerHTML=A.modes.map(m=>`<div class="av-row"><div class="asst av-s" aria-hidden="true"><div class="av-still">${ASSISTANT.stills[m.mode]}</div></div><div><b class="sm">${m.label}</b><p class="xs mute">${m.note}</p></div></div>`).join('');
+})();

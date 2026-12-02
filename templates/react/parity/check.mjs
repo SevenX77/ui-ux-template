@@ -181,12 +181,15 @@ async function settle(page, selector, scroll=true) {
     while(performance.now()<deadline){
       await frame();
       const nodes=[root,...root.querySelectorAll('*')];
-      // The phone tap repeats a transform forever. Its painted bounds cannot
-      // settle, but its actual layout can. Keep every node in snapshots and
-      // screenshots; use the natural layout box only for this repeating marker.
+      // An element under an endless animation never settles in painted bounds (the phone tap, a loading
+      // indicator); its layout does. Keep every node in snapshots and screenshots; use the natural layout
+      // box only for such an element, and only when the animation is on it or on an ancestor in this section.
+      const endless=root.getAnimations({subtree:true}).filter(a=>a.playState==='running'&&a.effect?.getComputedTiming().endTime===Infinity&&!a.effect.pseudoElement).map(a=>a.effect.target);
       const geometry=nodes.map(e=>{
-        const repeatingTap=e.matches('#agents .ph-tap')&&e.getAnimations().some(a=>a.playState==='running'&&a.effect?.getComputedTiming().endTime===Infinity);
-        if(repeatingTap)return [e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight,e.textContent?.length].join(',');
+        if(endless.some(target=>target.contains(e))){
+          const box=e instanceof HTMLElement?e:e.closest('svg')?.parentElement;
+          return [box?.offsetLeft,box?.offsetTop,box?.offsetWidth,box?.offsetHeight,e.textContent?.length].join(',');
+        }
         const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height,e.textContent?.length].join(',');
       }).join('|');
       const animations=[...root.getAnimations({subtree:true})];
@@ -727,6 +730,8 @@ async function remainingCheck(page,section){
       const command=page.locator('#cmdI');await command.fill('zzzz-no-match');await page.waitForFunction(()=>document.querySelectorAll('#cmdL .cmd-r').length===0);add('command-empty',await page.locator('#cmdL .cmd-empty').count()===1,await text('#cmdL'));
       await command.fill('');await command.press('ArrowUp');await page.waitForFunction(()=>document.querySelector('#cmdL .cmd-r.on')?.dataset.i==='2');add('command-keyboard-wrap',true,{selected:await text('#cmdL .cmd-r.on')});await command.press('Escape');
       await click('#vB');await page.waitForFunction(()=>document.querySelector('#vT').textContent!=='00:00');await click('#vB');add('voice-start-stop',!await page.locator('#voice.on').count()&&await text('#vB')===c.labels.voiceOff,await text('#vS'));
+      const avatar=[];for(const i of [1,2,3,0]){await click(`[data-av="${i}"]`);avatar.push(await page.evaluate(()=>{const e=document.querySelector('#asst');return {mode:e.dataset.mode,label:e.getAttribute('aria-label'),tag:document.querySelector('#avT').textContent}}));}
+      add('assistant-states',avatar.map(a=>a.mode).join()==='listening,thinking,working,idle'&&avatar.every(a=>a.label.includes(a.tag)||a.label.toLowerCase().includes(a.tag.toLowerCase())),avatar);
       const hold=page.locator('#hold');await hold.scrollIntoViewIfNeeded();const hr=await hold.boundingBox();await page.mouse.move(hr.x+hr.width/2,hr.y+hr.height/2);await page.mouse.down();try{await page.waitForFunction(()=>document.querySelector('#pack').classList.contains('open'));}finally{await page.mouse.up();}add('hold-opens',await page.locator('#pack.open').count()===1&&!await page.locator('#radar.holding').count(),await text('#hold'));
       await click('#cnB');add('card-reveal',await text('#cn')===c.labels.cardShown,await text('#cn'));await click('#cnB');add('card-hide',await text('#cn')===c.labels.cardHidden,await text('#cn'));
       await click('#slice');await click('#slice');const slices=await page.locator('#slice i').evaluateAll(nodes=>({count:nodes.length,round:nodes.every(node=>node.style.borderRadius==='50%'),small:nodes.every(node=>node.style.transform==='scale(0.24)')}));add('slice-two-modes',slices.count===c.counts.slices&&slices.round&&slices.small,slices);await click('#slice');

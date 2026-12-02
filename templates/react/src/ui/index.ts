@@ -6,3 +6,7 @@ export type {Theme, Language} from './providers';
 export {Scope, Component, Tool, Segmented, useSortable, useIntent, useIndicators, refreshIndicators} from './behavior';
 export type {SortableOrder, SortableOptions} from './behavior';
 export {toast, openModal, closeModal, ModalHost, ToastHost} from './overlays';
+export {Loading} from './loading';
+export type {LoadingKind} from './loading';
+export {AssistantAvatar, AssistantStill} from './assistant';
+export type {AssistantMode} from './assistant';
