@@ -88,7 +88,7 @@ class AssistantTests(unittest.TestCase):
         board = objects[next(i for i, (kind, _) in enumerate(objects) if kind == rive.TYPES["Artboard"]):]
         end = next(i for i, (kind, _) in enumerate(board) if kind == rive.TYPES["LinearAnimation"])
         components = [kind for kind, _ in board[:end] if kind != rive.TYPES["DataBindContext"]]
-        movable = {rive.TYPES[n] for n in ("Node", "Shape", "TrimPath")}
+        movable = {rive.TYPES[n] for n in ("Node", "Shape", "Rectangle", "TrimPath")}
         for kind, props in board:
             if kind == rive.TYPES["KeyedObject"]:
                 self.assertIn(components[props[51]], movable)
