@@ -13,14 +13,19 @@ core/
   tokens/themes.json              theme definitions and tokens
   styles/
     base.css scenes.css more.css sf.css data.css
-  behavior/ux.js                  shared behaviour engine
+  behavior/ux.js                  shared behaviour engine (incl. canvas & Escape stack)
+  behavior/motion.js              measured smoothness & binary Auto/Lite motion switch
+  behavior/loading.js assistant.js  Canvas loading indicator and assistant avatar
   i18n/i18n.js i18n.json           language mechanism and dictionary
   content/                        shared reference-sample JSON
     assets/gallery/ and sf/       reference-sample images and source data
+    assets/assistant/scene.json   source of the assistant avatar's Rive file
   rules/UI-RULES.md TERMS.md      design rules and vocabulary
   build.py                        stack-neutral generation
+  rive.py                         writer of the Rive file and its still poses
+  vendor/rive/                    Rive's web runtime, unmodified, with its licence and hashes
   dist/
-    tokens.css dictionary.json gallery.json
+    tokens.css dictionary.json gallery.json assistant.riv assistant.json
 templates/
   html/
     src/                          handbook pages, scripts and HTML build
@@ -72,6 +77,9 @@ The engine declarations are:
 | `data-keep` | A press remains inside the component's focus scope. |
 | `data-nofocus` | The component responds to hover but does not take focus. |
 | `data-passive` | The component receives peer dimming without taking hover or focus. |
+| `data-pan` | A large canvas component (such as a zone frame) whose drag pans the canvas and whose non-dragged release clicks it. |
+
+`UX.canvas(stage, opts)` also accepts `{min, initial: 'fit' | 'top', focusTarget, wheelZoom, steady, bounds}` and returns `{fit, scale, view, destroy}` (decision 0023). `UX.dismiss(layer, close)` and `UX.LAYER` manage the single Escape-key dismissal stack. `core/behavior/motion.js` owns `[data-motion=lite]` measured smoothness and the binary Auto/Lite switch. React projects bind these through `templates/react/src/ui/` (`usePresence`, `useDismiss`, `useMotion`, `MotionSwitch`, `InlineEdit`, `Skeleton`, `MediaBox`, `StageWait`, `StatusPill`, `DialogHost`, `Menu`, `MenuItem`, `SubMenu`, `Picker`, `Loading`, `AssistantAvatar`).
 
 Constructed HTML example, after loading core styles and the module:
 
@@ -156,7 +164,7 @@ A parity check fixes theme, language and viewport on both renderings. It checks 
 
 The templates are HTML and React 18 + TypeScript + Vite. The current React handbook renders page chrome and all 16 sections, in the HTML order. Navigation and phone embedding stay in React; no HTML fallback remains. Decision 0017 extends the historical seven-section version-1 boundary in decision 0009. Its dated record separates implementation from the actual full384 parity, HTML-preservation results and remaining limits. A real-phone check remains outside acceptance.
 
-Pure sample policies, arithmetic, geometry and stack-neutral drawing live in `core/behavior/` (`story-forge.js`, `canvas.js`, `maps.js`, `agents.js`, `more.js`, `daily.js`). Both stacks read these and `core/content/`. Adapters own DOM/input, React state or HTML rendering, measurements, canvas/RAF/interval lifetimes and cleanup, using timings from core. The React locale bootstrap preserves the source-language first layout before committing the requested locale; it does not normalize native quirks.
+Pure sample policies, arithmetic, geometry and stack-neutral drawing live in `core/behavior/` (`story-forge.js`, `canvas.js`, `maps.js`, `agents.js`, `more.js`, `daily.js`). `loading.js` and `assistant.js` also own their own loop, clock and lifetime, because both stacks mount the same element ([decision 0022](decisions/0022-loading-and-assistant-avatar.md)). Both stacks read these and `core/content/`. Adapters own DOM/input, React state or HTML rendering, measurements, canvas/RAF/interval lifetimes and cleanup, using timings from core. The React locale bootstrap preserves the source-language first layout before committing the requested locale; it does not normalize native quirks.
 
 ## Build and check commands
 

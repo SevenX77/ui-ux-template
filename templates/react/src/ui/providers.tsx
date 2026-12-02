@@ -6,8 +6,11 @@ import chrome from '@core/content/chrome.json';
 import {LANG, tr, useDictionary} from '@core/i18n/i18n.js';
 import {transitionLanguage} from '@core/behavior/ux.js';
 import {UX} from './core';
+import {Motion} from '@core/behavior/motion.js';
 
 useDictionary(dictionary);
+// The motion level of rule 37 is set on <html> before the first render, as the HTML template does on load.
+Motion.init();
 export type Language = 'zh' | 'en';
 export type Theme = typeof themesData.themes[number];
 type ThemeEvent = {clientX: number; clientY: number};

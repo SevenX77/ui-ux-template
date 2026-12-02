@@ -1,0 +1,82 @@
+{
+  "note": "Source of core/dist/assistant.riv and core/dist/assistant-stills.json (decision 0022). Times are seconds, lengths are artboard pixels, rotations are turns. A key is [time, value] or [time, value, ease], where ease shapes the way to the next key; without one the way is linear.",
+  "name": "Assistant",
+  "size": 200,
+  "fps": 60,
+  "stateMachine": "assistant",
+  "input": "mode",
+  "mix": 0.35,
+  "colors": {"body": "#ff6f7cdb", "shade": "#ff3c4a9c", "ink": "#ffffffff", "glow": "#805b6fd8", "clear": "#005b6fd8"},
+  "eases": {"soft": [0.45, 0, 0.55, 1], "out": [0.16, 1, 0.3, 1]},
+  "nodes": [
+    {"id": "center", "x": 100, "y": 100},
+    {"id": "glow", "parent": "center", "ellipse": 172, "gradient": ["glow", "clear"], "opacity": 0.55},
+    {"id": "ringA", "parent": "center", "ellipse": 116, "stroke": "body", "width": 3, "opacity": 0},
+    {"id": "ringB", "parent": "center", "ellipse": 116, "stroke": "body", "width": 3, "opacity": 0},
+    {"id": "orbit", "parent": "center"},
+    {"id": "arc", "parent": "orbit", "ellipse": 138, "stroke": "body", "width": 6, "trim": [0, 0.2], "opacity": 0},
+    {"id": "dotA", "parent": "orbit", "x": 0, "y": -71, "ellipse": 13, "fill": "body", "opacity": 0},
+    {"id": "dotB", "parent": "orbit", "x": 61.5, "y": 35.5, "ellipse": 10, "fill": "body", "opacity": 0},
+    {"id": "dotC", "parent": "orbit", "x": -61.5, "y": 35.5, "ellipse": 7, "fill": "body", "opacity": 0},
+    {"id": "orb", "parent": "center"},
+    {"id": "body", "parent": "orb", "ellipse": 108, "gradient": ["body", "shade"], "focus": [-20, -26], "reach": 92},
+    {"id": "face", "parent": "orb"},
+    {"id": "lids", "parent": "face"},
+    {"id": "eyeL", "parent": "lids", "x": -17, "y": 0, "rect": [13, 32, 7.5], "fill": "ink"},
+    {"id": "eyeR", "parent": "lids", "x": 17, "y": 0, "rect": [13, 32, 7.5], "fill": "ink"}
+  ],
+  "states": {
+    "idle": {"duration": 6, "pose": 0, "keys": {
+      "orb.scaleX": [[0, 1, "soft"], [1.5, 1.035, "soft"], [3, 1, "soft"], [4.5, 1.035, "soft"], [6, 1]],
+      "orb.scaleY": [[0, 1, "soft"], [1.5, 1.035, "soft"], [3, 1, "soft"], [4.5, 1.035, "soft"], [6, 1]],
+      "orb.y": [[0, 0, "soft"], [3, -4, "soft"], [6, 0]],
+      "face.x": [[0, 0], [0.9, 0, "soft"], [1.5, -9], [2.7, -9, "soft"], [3.4, 10], [4.8, 10, "soft"], [5.5, 0], [6, 0]],
+      "face.y": [[0, -2], [0.9, -2, "soft"], [1.5, -5], [2.7, -5, "soft"], [3.4, 2], [4.8, 2, "soft"], [5.5, -2], [6, -2]],
+      "glow.opacity": [[0, 0.45, "soft"], [3, 0.7, "soft"], [6, 0.45]]
+    }},
+    "listening": {"duration": 2.4, "pose": 0.6, "keys": {
+      "ringA.opacity": [[0, 0], [0.12, 0.85], [0.6, 0.55], [1.8, 0], [2.4, 0]],
+      "ringA.scaleX": [[0, 0.95], [0.6, 1.2], [1.8, 1.6], [2.4, 1.6]],
+      "ringA.scaleY": [[0, 0.95], [0.6, 1.2], [1.8, 1.6], [2.4, 1.6]],
+      "ringB.opacity": [[0, 0.5], [0.6, 0.2], [1.1, 0], [1.2, 0], [1.32, 0.85], [2.4, 0.5]],
+      "ringB.scaleX": [[0, 1.4], [0.6, 1.5], [1.1, 1.6], [1.2, 0.95], [1.8, 1.2], [2.4, 1.4]],
+      "ringB.scaleY": [[0, 1.4], [0.6, 1.5], [1.1, 1.6], [1.2, 0.95], [1.8, 1.2], [2.4, 1.4]],
+      "orb.scaleX": [[0, 1.02, "soft"], [0.6, 1.07, "soft"], [1.2, 1.02, "soft"], [1.8, 1.07, "soft"], [2.4, 1.02]],
+      "orb.scaleY": [[0, 1.02, "soft"], [0.6, 1.07, "soft"], [1.2, 1.02, "soft"], [1.8, 1.07, "soft"], [2.4, 1.02]],
+      "face.rotation": [[0, -0.02, "soft"], [0.6, -0.028, "soft"], [1.2, -0.02, "soft"], [1.8, -0.012, "soft"], [2.4, -0.02]],
+      "face.y": [[0, -5]],
+      "eyeL.path.width": [[0, 15]], "eyeR.path.width": [[0, 15]],
+      "eyeL.path.height": [[0, 37]], "eyeR.path.height": [[0, 37]],
+      "glow.opacity": [[0, 0.6, "soft"], [1.2, 0.85, "soft"], [2.4, 0.6]]
+    }},
+    "thinking": {"duration": 3.6, "pose": 0, "keys": {
+      "orbit.rotation": [[0, 0], [3.6, 1]],
+      "dotA.opacity": [[0, 1]], "dotB.opacity": [[0, 0.75]], "dotC.opacity": [[0, 0.5]],
+      "dotA.scaleX": [[0, 1, "soft"], [0.9, 0.7, "soft"], [1.8, 1, "soft"], [2.7, 0.7, "soft"], [3.6, 1]],
+      "dotA.scaleY": [[0, 1, "soft"], [0.9, 0.7, "soft"], [1.8, 1, "soft"], [2.7, 0.7, "soft"], [3.6, 1]],
+      "orb.rotation": [[0, -0.012, "soft"], [1.8, 0.012, "soft"], [3.6, -0.012]],
+      "face.x": [[0, 11], [0.9, 11, "soft"], [1.5, 0, "soft"], [2, -11], [2.9, -11, "soft"], [3.6, 11]],
+      "face.y": [[0, -15], [0.9, -15, "soft"], [1.5, -18, "soft"], [2, -15], [2.9, -15, "soft"], [3.6, -15]],
+      "eyeL.path.height": [[0, 24]], "eyeR.path.height": [[0, 24]],
+      "eyeL.path.width": [[0, 14]], "eyeR.path.width": [[0, 14]],
+      "glow.opacity": [[0, 0.5, "soft"], [1.8, 0.35, "soft"], [3.6, 0.5]]
+    }},
+    "working": {"duration": 1.8, "pose": 0.9, "keys": {
+      "orbit.rotation": [[0, 0], [0.9, 0.5], [1.8, 1]],
+      "arc.opacity": [[0, 1]],
+      "arc.trim.end": [[0, 0.16, "soft"], [0.9, 0.46, "soft"], [1.8, 0.16]],
+      "orb.y": [[0, 0, "soft"], [0.45, -4, "soft"], [0.9, 0, "soft"], [1.35, -4, "soft"], [1.8, 0]],
+      "orb.scaleX": [[0, 0.97]], "orb.scaleY": [[0, 0.97]],
+      "face.x": [[0, -10, "soft"], [0.9, 10, "soft"], [1.8, -10]],
+      "face.y": [[0, 9]],
+      "eyeL.path.height": [[0, 9]], "eyeR.path.height": [[0, 9]],
+      "eyeL.path.width": [[0, 21]], "eyeR.path.width": [[0, 21]],
+      "glow.opacity": [[0, 0.75, "soft"], [0.9, 1, "soft"], [1.8, 0.75]]
+    }}
+  },
+  "overlays": {
+    "blink": {"duration": 4.4, "keys": {
+      "lids.scaleY": [[0, 1], [2.6, 1], [2.68, 0.08], [2.8, 1], [3.5, 1], [3.58, 0.08], [3.7, 1], [4.4, 1]]
+    }}
+  }
+}

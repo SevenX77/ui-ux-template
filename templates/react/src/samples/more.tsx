@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject, type PointerEvent as ReactPointerEvent} from 'react';
 import c from '@core/content/more.json';
 import {streamFrame, clampEffort, effortAt, effortTransform, filterCommands, commandIndex, clampCommandIndex, formatClock, scrubIndex, scrubState, odometerParts, randomOdometer, heatCells, sliceCells, sliceState, blurParts, silverPosition, nextMode, waveIconIndex, createMorphState, morphFrame, createRingsState, ringsFrame, ringsHover, dotsFrame} from '@core/behavior/more.js';
-import {Component, Tool, Segmented, UX, useLanguage, useTheme, toast} from '../ui';
+import {Component, Tool, Segmented, UX, useLanguage, useTheme, toast, AssistantAvatar, AssistantStill, type AssistantMode} from '../ui';
 
 type Colors = Record<string, string>;
 type CanvasDraw = (context: CanvasRenderingContext2D, width: number, height: number, time: number, colors: Colors) => void;
@@ -26,6 +26,14 @@ function useCanvasFrame(ref: RefObject<HTMLCanvasElement>, draw: CanvasDraw) {
 }
 type Reply = [string, string, string, string[]];
 type Command = typeof c.commands[number];
+function AssistantSample() {
+ const {t} = useLanguage(), a = c.assistant, [at, setAt] = useState(0), mode = a.modes[at];
+ return <><div className="sub">{t(a.sub)}<small>{t(a.hint)}</small></div>
+  <div className="bento" data-scope="assistant">
+   <Component className="card s7 av-card"><div className="between"><b>{t(a.title)}</b><span className="tag on" id="avT">{t(mode.label)}</span></div><AssistantAvatar id="asst" mode={mode.mode as AssistantMode} label={t(mode.aria)} /><Segmented id="avSeg">{a.modes.map((m, i) => <button key={m.mode} className={i === at ? 'on' : ''} data-av={i} onClick={() => setAt(i)}>{t(m.label)}</button>)}</Segmented><p className="xs mute" id="avN">{t(mode.note)}</p></Component>
+   <Component className="card s5"><span className="lab">{t(a.stillTitle)}</span><div id="avStills">{a.modes.map(m => <div className="av-row" key={m.mode}><AssistantStill mode={m.mode as AssistantMode} /><div><b className="sm">{t(m.label)}</b><p className="xs mute">{t(m.note)}</p></div></div>)}</div><p className="note">{t(a.stillNote)}</p></Component>
+  </div></>;
+}
 export function More() {
  const {lang, t} = useLanguage(), {setScheme} = useTheme(), translate = useRef(t); translate.current = t;
  const replies = c.replies as unknown as Reply[];
@@ -109,6 +117,7 @@ export function More() {
     <Component className="card s3" style={c.styles.s12 as CSSProperties}><div className="xs mute">{t(c.text.t36)}</div><div className="secret"><span className="mono" id="cn">{cardShown ? c.labels.cardShown : c.labels.cardHidden}</span><button className="btn ghost ico sm" id="cnB" aria-label={t(cardShown ? c.labels.cardHide : c.labels.cardShow)} onClick={() => setCardShown(value => !value)}>{c.labels.revealIcon}</button></div><div className="secret"><span className="sm" id="cp">{t(linkCopied ? c.labels.copied : c.labels.copyLink)}</span><Tool className="btn ghost ico sm" id="cpB" aria-label={t(c.labels.copy)} onClick={copyLink}>{linkCopied ? c.labels.copySuccess : c.labels.copyIcon}</Tool></div></Component>
     <Component className="card s2" style={c.styles.s13 as CSSProperties} live onPointerMove={moveDots} onPointerLeave={leaveDots}><canvas id="dots" style={c.styles.s14 as CSSProperties} ref={dotsRef} /><span className="tag on" style={c.styles.s15 as CSSProperties}>{t(c.text.t41)}</span></Component>
   </div>
+  <AssistantSample />
   <div className="sub">{t(c.text.t42)}<small>{t(c.text.t43)}</small></div>
   <div className="bento" id="ideas" data-scope="ideas">
     <Component className="vol blinds s4" style={c.styles.s16 as CSSProperties} id="odoCard" onClick={() => setOdometer(randomOdometer(Math.random(), c))} live nofocus><i className="tick a"></i><i className="tick b"></i><i className="tick c"></i><i className="tick d"></i><div className="between" style={c.styles.s17 as CSSProperties}><span className="mono xs" style={c.styles.s18 as CSSProperties}>{t(c.text.t44)}</span><span className="xs" style={c.styles.s10 as CSSProperties} data-tool="">{t(c.text.t45)}</span></div><div className="huge" style={c.styles.s19 as CSSProperties}>{t(c.text.t46)}<span id="odo">{odometerParts(odometer).map((part: {char: string; digit: boolean; transform: string}, index: number) => part.digit ? <span className="odo" key={index}><i style={{transform: part.transform}}>{[...c.odometer.digits].map(digit => <span key={digit}>{digit}</span>)}</i></span> : <span key={index}>{part.char}</span>)}</span></div></Component>
