@@ -2,7 +2,7 @@
 
 Purpose: waiting in the owner's interfaces is shown by motion that stays smooth and belongs to the design system, and an assistant shows by its motion whether it is idle, listening, thinking or working, in every stack.
 
-Status: derived content, reported to the owner on 2026-11-28. Application state: in progress; see the record.
+Status: derived content, reported to the owner on 2026-11-28. Application state: applied; see the record.
 
 ## Owner record
 
@@ -71,3 +71,12 @@ Median of five replicates, range in brackets; a still picture costs 0.7 ms of ma
 - C5: each indicator and the avatar take the theme's colours in Prism, Aurora and one other theme.
 
 ## Record
+
+- 2026-11-28: applied in commit `7598097`: six loading indicators (rule 30) and the Rive assistant avatar in core, the HTML handbook and the React template.
+- 2026-12-02: `.ld,.asst{content-visibility:auto}` in `core/styles/base.css`, so the browser skips an indicator or avatar out of view, its endless animations included. `templates/react/parity/check.mjs` gains the `assistant-states` check in the `more` section: each avatar control sets `data-mode` and an accessible name that contains the state's tag. `core/tests/test_assistant.py` counts a Rectangle as a keyed component, because the scene keys a rectangle path's width and height (`PARTS` in `core/rive.py`); the test had failed since `7598097`.
+- 2026-12-02 verification of commit `13ab92d`.
+  - C1: `python3 core/build.py --check` current; 16 unit tests pass; the HTML build and `npm run build` pass.
+  - C2: parity run `2026-12-02T21-19-53-359Z` (sections terms, controls, more, values, workspace; full interactions) on Mac Intel: 120/120 section cases, 0 style, 0 structure and 0 meaningful DOM differences, 0 case errors; 48/48 interaction cases with 744/744 own checks, `assistant-states` passing in all 48; 864/864 workspace motion checks. Pixels: terms, controls and values equal; workspace differs in 6 of 24 cases by at most 0.0036% of pixels and a channel difference of 1, as in the base report (0.0045%, 1); more differs in 24 of 24 cases by at most 1.30% of pixels, all inside the avatar's box (about 190 × 216 px at 1440 px wide), which is the live Rive animation captured at different times. Three runs on Mac M2 under a load average of 6 to 11 stopped at `hover-dash` on timer lateness (`hoverSampleLateness` 35 ms); a long-task probe there showed the same lateness with WebAssembly blocked, so the stops came from machine load, not from the avatar.
+  - C3: in both stacks the nine `.ld` elements of `#controls` (the six indicators and three in use) run their animations and the canvas field changes between frames; with reduced motion every animation is `none`, the field stays still, each box is non-zero, and each is a `progressbar` named 加载中 or Loading.
+  - C4: in both stacks the four controls set `data-mode` idle, listening, thinking and working and the names 助手：空闲, 聆听, 思考 and 工作; the live canvas paints non-empty frames that change 350 ms apart in each state; with reduced motion, and with WebAssembly blocked, each state shows its own 200 × 200 still SVG, with no page errors.
+  - C5: in Prism, Aurora and Pure each of the six indicators of `#ldSet` takes the theme's `--signal`; the two 16 px indicators inside controls take the control's text colour, as rule 30 states; on a scheme change the avatar's colours (`--av-body`, `--av-glow`, ...) follow the theme and its frame changes, with no page errors.
