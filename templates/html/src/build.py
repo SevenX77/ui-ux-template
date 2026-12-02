@@ -99,6 +99,7 @@ const RIVE={rive_data};
 {core_js("i18n/i18n.js")}
 useDictionary(I18N);
 {core_js("behavior/ux.js")}
+{core_js("behavior/motion.js")}
 {core_js("behavior/loading.js")}
 {core_js("behavior/assistant.js")}
 {read("app1.js")}

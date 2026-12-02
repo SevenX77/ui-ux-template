@@ -311,5 +311,50 @@
     "panel": "素材列表",
     "refresh": "刷新中，内容不动",
     "note": "只含位移、缩放和透明度的动画用 CSS；自己画出来的形状用 SVG；很多零件各自运动的画面用 Canvas。"
+  },
+  "waiting": {
+    "label": "等待占位、零抖动状态与原地编辑",
+    "pill": {
+      "name": "RPC",
+      "unit": "ms",
+      "readings": [
+        12,
+        148,
+        3,
+        1024
+      ],
+      "probe": "重新探测"
+    },
+    "media": "图片到之前先占住 16:9",
+    "editLabel": "名称",
+    "edit": "城市夜景",
+    "note": "读数每变一次，胶囊的位置和宽度都不动；图片到之前先占住比例；原地编辑点开前后字号和位置都不变，回车保存，Esc 取消。",
+    "motion": {
+      "label": "性能与退场",
+      "name": "动画级别",
+      "auto": "自动流畅",
+      "lite": "性能优先",
+      "note": "性能优先时磨砂玻璃换成不透明底色，无尽的装饰动画停住；切回自动流畅立即恢复。叠起来的菜单、弹窗、抽屉由 UX.dismiss 管理，Esc 一次只关最前面的一层。"
+    },
+    "styles": {
+      "row": {
+        "gap": "8px"
+      },
+      "split": {
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0,1fr) minmax(0,1fr)",
+        "gap": "12px",
+        "alignItems": "start",
+        "marginTop": "calc(12px*var(--y))"
+      },
+      "media": {
+        "aspectRatio": "16 / 9"
+      },
+      "edit": {
+        "marginTop": "calc(4px*var(--y))",
+        "fontSize": "13px",
+        "fontWeight": "600"
+      }
+    }
   }
 }

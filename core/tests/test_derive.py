@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build
-from derive import DerivationError, delta_e, derive_tags, muddy_kind, oklch, require_keys
+from derive import DerivationError, contrast, delta_e, derive_tags, muddy_kind, oklch, require_keys
 
 
 def theme(tid, data=None):
@@ -117,6 +117,41 @@ class ThemeDerivationTests(unittest.TestCase):
         del p["tags"]["soft"]["textL"]
         with self.assertRaisesRegex(DerivationError, r"missing required key derive\.tags\.soft\.textL"):
             require_keys(p, schema)
+
+
+class InkAndOnlineTests(unittest.TestCase):
+    """Decision 0023: the online dot colour and the three-tier ink contrast of rule 32."""
+
+    # Measured --ink2 ratios below the 4.0:1 target of rule 32 on 2026-12-02. They are recorded rather than corrected:
+    # raising these light-scheme --ink2 values changes every label of the handbook and is left to its own decision.
+    # A change to any of these tokens fails here, so the gap can neither widen nor close unnoticed.
+    INK2_GAPS = {("pure", "card"): 3.82, ("prism", "app"): 3.99, ("prism", "card"): 3.69, ("paper", "card"): 3.92}
+
+    def tokens(self):
+        return {t["id"]: (t["mode"], t["tokens"]) for t in build.themes()["themes"]}
+
+    def test_online_token(self):
+        for tid, (mode, tok) in self.tokens().items():
+            with self.subTest(theme=tid):
+                self.assertEqual(tok["online"], "#1f9d55" if mode == "light" else "#34c77b")
+
+    def test_ink_reaches_ten_to_one(self):
+        for tid, (_, tok) in self.tokens().items():
+            for surface in ("app", "card"):
+                with self.subTest(theme=tid, surface=surface):
+                    self.assertGreaterEqual(contrast(tok["ink"], tok[surface]), 10.0)
+
+    def test_ink2_reaches_four_to_one_except_recorded_gaps(self):
+        for tid, (_, tok) in self.tokens().items():
+            for surface in ("app", "card"):
+                ratio = contrast(tok["ink2"], tok[surface])
+                with self.subTest(theme=tid, surface=surface, ratio=round(ratio, 2)):
+                    gap = self.INK2_GAPS.get((tid, surface))
+                    if gap is None:
+                        self.assertGreaterEqual(ratio, 4.0)
+                    else:
+                        self.assertAlmostEqual(ratio, gap, places=2)
+                        self.assertGreaterEqual(ratio, 3.6)
 
 
 if __name__ == "__main__":

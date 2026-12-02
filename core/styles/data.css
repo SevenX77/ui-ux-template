@@ -94,3 +94,6 @@ th:hover>.dt-rz::after,.dt-rz.on::after{opacity:1}
 .mg-lbar{flex-wrap:wrap}
 @media (hover:none),(max-width:900px){.mg-like{opacity:1;visibility:visible;translate:0 0}}
 @media (hover:none),(max-width:900px){.mg-cap{display:none}}
+/* 固定布局的数据表：列宽不随内容跳，数字等宽，滚动条留位（规则 34） */
+.dt.dt-fixed,.dt.dt-fixed .dt-t,table.dt-fixed{table-layout:fixed;font-variant-numeric:tabular-nums}
+.dt-scroll{overflow-x:auto;scrollbar-gutter:stable}

@@ -15,6 +15,11 @@ Status: established by default consent unless the owner objects (2026-10-30). Th
 | 标签 | Tag | A short label that states a property of the object it sits in; pickable and removable labels are tags too. | "Published", "4K". |
 | 渐变标签 | Gradient tag | A tag filled from its theme's swatch gradient. A dark gradient tag has a fill dark enough for white text; a light gradient tag has a pale fill with a dark text of the same hue. In a theme without a gradient swatch both render as a plain tag. | The gradient tag row in Controls. |
 | 加载指示 | Loading indicator | A small moving mark that says something is being waited for, not for how long. A known amount uses the progress bar, a known layout uses the skeleton. | The ring in the Generating button. |
+| 骨架与静默重刷 | Skeleton & stale refresh | Layout-holding shimmer placeholder (`.skel`, `.media-box`, `.stage-wait`) for initial loads, and keeping prior content on screen (`aria-busy` / `.ld-line`) during re-reads to prevent bounce. | A table staying at full height while a filter refreshes. |
+| 在线灯 | Online dot | A 7px status dot (`.dotc.on`) in `--online` emerald green showing an active live connection, paired with `tabular-nums` in a fixed-width `.status-pill`. | The green dot beside an online RPC or SSE status pill. |
+| 原地编辑 | In-place edit | Direct text editing (`.ie`) built on `.input` tokens that keeps surrounding type metrics and position fixed until clicked, saving on Enter/blur and cancelling on Esc. | Editing a field value directly inside a detail panel. |
+| 退场栈 | Dismissal stack | One shared Escape-key stack (`UX.dismiss` with `UX.LAYER`) that closes only the topmost active layer (menu, modal, panel, drawer) per keypress. | Pressing Esc closes an open menu without closing the modal beneath it. |
+| 轻量动画 | Lite motion | Measured or user-chosen performance mode (`[data-motion=lite]` via `Motion`) that swaps blurred glass for opaque `--raise` and pauses endless decorative motion. | Toggling the binary Motion switch off on a slow display. |
 | 助手头像 | Assistant avatar | The assistant's face; its motion tells whether it is idle, listening, thinking or working. | The orb in the AI section. |
 | 触发核 | Core | The minimal part a component keeps at rest; touching it expands the component. | The chat at rest is one line of grey text. |
 

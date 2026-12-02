@@ -13,7 +13,8 @@ core/
   tokens/themes.json              theme definitions and tokens
   styles/
     base.css scenes.css more.css sf.css data.css
-  behavior/ux.js                  shared behaviour engine
+  behavior/ux.js                  shared behaviour engine (incl. canvas & Escape stack)
+  behavior/motion.js              measured smoothness & binary Auto/Lite motion switch
   behavior/loading.js assistant.js  Canvas loading indicator and assistant avatar
   i18n/i18n.js i18n.json           language mechanism and dictionary
   content/                        shared reference-sample JSON
@@ -76,6 +77,9 @@ The engine declarations are:
 | `data-keep` | A press remains inside the component's focus scope. |
 | `data-nofocus` | The component responds to hover but does not take focus. |
 | `data-passive` | The component receives peer dimming without taking hover or focus. |
+| `data-pan` | A large canvas component (such as a zone frame) whose drag pans the canvas and whose non-dragged release clicks it. |
+
+`UX.canvas(stage, opts)` also accepts `{min, initial: 'fit' | 'top', focusTarget, wheelZoom, steady, bounds}` and returns `{fit, scale, view, destroy}` (decision 0023). `UX.dismiss(layer, close)` and `UX.LAYER` manage the single Escape-key dismissal stack. `core/behavior/motion.js` owns `[data-motion=lite]` measured smoothness and the binary Auto/Lite switch. React projects bind these through `templates/react/src/ui/` (`usePresence`, `useDismiss`, `useMotion`, `MotionSwitch`, `InlineEdit`, `Skeleton`, `MediaBox`, `StageWait`, `StatusPill`, `DialogHost`, `Menu`, `MenuItem`, `SubMenu`, `Picker`, `Loading`, `AssistantAvatar`).
 
 Constructed HTML example, after loading core styles and the module:
 

@@ -11,9 +11,13 @@
    data-tool             组件的工具：静息隐藏，悬停或聚焦时出现
    data-keep             点到这里不算离开聚焦范围
    data-canvas           无限画布的舞台：拖空白处平移，点空白处才算离开。用 UX.canvas 接管视图
+   data-pan              画布里占大片地方的组件：从它身上拖也是平移，没拖动才算点它
    UX.canvas(stage, {world,panel,root})  组件坐标只属于 world；视图可以让开，坐标不变（规则 26）
+   UX.canvas 可选：min 最小缩放；initial:'top' 以 100% 停在左上角打开，离边 --cv-in-l / --cv-in-t；focusTarget 叠层只为被点的组件平移让开，不缩小；bounds 给出整张图的范围。返回值带 destroy
+   UX.canvas 全屏画布可选：wheelZoom 滚轮直接缩放，不用按 Ctrl（外面没有页面要滚）；steady 叠层打开、换内容、关闭和窗口变大小都不动视图
    UX.dimOthers()/UX.dimOthers(on)  读写全局开关：关掉后别的组件不变暗，被关注的组件照常浮起（规则 27）
    UX.hitRegion(c, {enter,exit,bounds,enabled})  可见实体组成的命中范围；enter/exit 返回元素；bounds 使用包围框。返回清理函数
+   UX.dismiss(layer, close)  加入退场栈：一次 Esc 只关 layer 最大的那一层（UX.LAYER：drawer 10, panel 20, modal 30, menu 40, chat 50）。返回注销函数
    没有 data-hold 的组件点不点都一样：鼠标在它上面时别人变暗，移走就恢复。
    纯展示组件（没有控件，也没有 data-live）只出阴影，别人不变暗，也没有聚焦。
    事件：ux:hover ux:rest ux:focus ux:blur，会冒泡 */
@@ -107,7 +111,7 @@ const UX=(()=>{
     if(c&&!c.hasAttribute('data-nofocus')&&lively(c))focus(c);
   };
   /* 画布空白处可能是平移的开始，要等 click 才算点到空白 */
-  const blank=e=>!!e.target.closest?.('[data-canvas]')&&!e.target.closest('[data-cmp],[data-keep],button');
+  const blank=e=>!!e.target.closest?.('[data-canvas]')&&!e.target.closest('[data-cmp]:not([data-pan]),[data-keep],button');
   document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&!blank(e))focusFromTap(e)},true);
   document.addEventListener('click',e=>{if(blank(e)||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||e.detail===0)focusFromTap(e)},true);
   /* 切走窗口再回来时浏览器会把焦点还给输入框，这不算用户聚焦 */
@@ -233,34 +237,60 @@ const UX=(()=>{
     });
   },true);
   /* 无限画布：平移缩放只改世界层的一个变换，从不改组件坐标。叠层打开时放不下才缩小视图，关闭后回到原视图 */
-  const CANVAS={min:.4,max:2,fitMax:1.25,step:1.25,wheel:.002,margin:24,gap:12,pan:4,ms:520};
-  function canvas(stage,{world,panel,root}){
+  const CANVAS={min:.4,max:2,fitMax:1.25,step:1.25,wheel:.002,margin:24,gap:12,pan:4,dots:7,ms:520};
+  function canvas(stage,{world,panel,root,min=CANVAS.min,initial='fit',focusTarget=false,wheelZoom=false,steady=false,bounds:given=null}){
+    const gone=new AbortController(),on=(el,t,f,o={})=>el.addEventListener(t,f,{...o,signal:gone.signal});
     const v={x:0,y:0,z:1},grid=parseFloat(getComputedStyle(stage).backgroundSize)||0,label=root.querySelector('[data-cv=z]');
-    let auto=true,moved=false,saved=null,timer=0,held=false,pending=false;
+    let auto=true,moved=false,saved=null,timer=0,held=false,pending=false,target=null;
     const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,open=()=>root.classList.contains('ux-active');
-    const apply=anim=>{clearTimeout(timer);const on=!!anim&&!calm();stage.classList.toggle('cv-anim',on);if(on)timer=setTimeout(()=>stage.classList.remove('cv-anim'),CANVAS.ms);world.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`;if(grid){stage.style.backgroundSize=`${grid*v.z}px ${grid*v.z}px`;stage.style.backgroundPosition=`${v.x}px ${v.y}px`}if(label)label.textContent=Math.round(v.z*100)+'%'};
-    const bounds=()=>{const c=[...world.querySelectorAll('[data-cmp]')];return{l:Math.min(...c.map(e=>e.offsetLeft)),t:Math.min(...c.map(e=>e.offsetTop)),r:Math.max(...c.map(e=>e.offsetLeft+e.offsetWidth)),b:Math.max(...c.map(e=>e.offsetTop+e.offsetHeight))}};
+    const apply=anim=>{clearTimeout(timer);const on=!!anim&&!calm();stage.classList.toggle('cv-anim',on);if(on)timer=setTimeout(()=>stage.classList.remove('cv-anim'),CANVAS.ms);world.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`;if(grid){let g=grid*v.z;while(g<CANVAS.dots)g*=2;stage.style.backgroundSize=`${g}px ${g}px`;stage.style.backgroundPosition=`${v.x}px ${v.y}px`}if(label)label.textContent=Math.round(v.z*100)+'%'};
+    const bounds=given||(()=>{const c=[...world.querySelectorAll('[data-cmp]')];return{l:Math.min(...c.map(e=>e.offsetLeft)),t:Math.min(...c.map(e=>e.offsetTop)),r:Math.max(...c.map(e=>e.offsetLeft+e.offsetWidth)),b:Math.max(...c.map(e=>e.offsetTop+e.offsetHeight))}});
     /* 叠层没盖住的区域。宽到占满舞台的是底部抽屉，否则在右侧 */
-    const area=()=>{const w=stage.clientWidth,h=stage.clientHeight,sheet=panel.offsetWidth>=w-2*CANVAS.margin,on=open();return{w:w-(on&&!sheet?panel.offsetWidth+CANVAS.gap:0),h:h-(on&&sheet?panel.offsetHeight+CANVAS.gap:0),pad:parseFloat(getComputedStyle(root).getPropertyValue('--cv-pad-b'))||0}};
-    const frame=(a,b,cap)=>{const m=CANVAS.margin,bw=b.r-b.l,bh=b.b-b.t,z=clamp(Math.min((a.w-2*m)/bw,(a.h-2*m-a.pad)/bh),CANVAS.min,cap);v.z=z;v.x=(a.w-bw*z)/2-b.l*z;v.y=(a.h-a.pad-bh*z)/2-b.t*z};
+    const area=()=>{const w=stage.clientWidth,h=stage.clientHeight,sheet=!!panel&&panel.offsetWidth>=w-2*CANVAS.margin,on=!!panel&&open(),css=getComputedStyle(root),own=(n,d)=>{const x=parseFloat(css.getPropertyValue(n));return isNaN(x)?d:x};return{w:w-(on&&!sheet?panel.offsetWidth+CANVAS.gap:0),h:h-(on&&sheet?panel.offsetHeight+CANVAS.gap:0),pad:own('--cv-pad-b',0),l:own('--cv-in-l',CANVAS.margin),t:own('--cv-in-t',CANVAS.margin)}};
+    const frame=(a,b,cap)=>{const m=CANVAS.margin,bw=b.r-b.l,bh=b.b-b.t,z=clamp(Math.min((a.w-a.l-m)/bw,(a.h-a.t-m-a.pad)/bh),min,cap);v.z=z;v.x=(a.w+a.l-m-bw*z)/2-b.l*z;v.y=(a.h-a.pad+a.t-m-bh*z)/2-b.t*z};
     const fit=anim=>{if(!stage.clientWidth)return;frame(area(),bounds(),CANVAS.fitMax);apply(anim)};
-    const zoom=(k,px,py)=>{const z=clamp(v.z*k,CANVAS.min,CANVAS.max);v.x=px-(px-v.x)*z/v.z;v.y=py-(py-v.y)*z/v.z;v.z=z;auto=false;moved=true;apply()};
+    const zoom=(k,px,py)=>{const z=clamp(v.z*k,min,CANVAS.max);v.x=px-(px-v.x)*z/v.z;v.y=py-(py-v.y)*z/v.z;v.z=z;auto=false;moved=true;apply()};
+    /* focusTarget：被点的组件会被叠层盖住时，只平移到刚好露出；比露出的地方还大，就露出它的起点 */
+    const aside=()=>{if(!target?.isConnected)return;const a=area(),m=CANVAS.margin,w=world.getBoundingClientRect(),t=target.getBoundingClientRect(),k=w.width/world.offsetWidth||v.z,l=v.x+(t.left-w.left)/k*v.z,y=v.y+(t.top-w.top)/k*v.z,by=(from,to,end)=>Math.min(0,Math.max(end-m-to,Math.min(0,m-from)));
+      const dx=a.w<stage.clientWidth?by(l,l+t.width/k*v.z,a.w):0,dy=a.h<stage.clientHeight?by(y,y+t.height/k*v.z,a.h):0;if(!dx&&!dy)return;v.x+=dx;v.y+=dy;apply(true)};
     /* 视图让开放到指针抬起后：按住节点拖动时，视图不能在指针下面变 */
-    const settle=()=>{if(!open()){if(saved&&!moved){Object.assign(v,saved);apply(true)}saved=null;return}if(!saved){saved={...v};moved=false}const a=area(),b=bounds(),m=CANVAS.margin,fits=v.x+b.l*v.z>=m&&v.x+b.r*v.z<=a.w-m&&v.y+b.t*v.z>=m&&v.y+b.b*v.z<=a.h-m;if(fits)return;frame(a,b,v.z);apply(true)};
-    const sync=e=>{if(!stage.contains(e.target))return;if(held)pending=true;else settle()};
-    root.addEventListener('ux:focus',sync);root.addEventListener('ux:blur',sync);
-    addEventListener('pointerdown',()=>{held=true},true);
-    ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{held=false;if(pending){pending=false;settle()}},true));
-    stage.addEventListener('pointerdown',e=>{delete stage.dataset.dragged;if(e.button||e.target.closest('[data-cmp],[data-keep],button'))return;const sx=e.clientX,sy=e.clientY,ox=v.x,oy=v.y;let far=false;stage.setPointerCapture(e.pointerId);stage.classList.add('cv-grabbing');
-      const mv=ev=>{if(!far&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<CANVAS.pan)return;far=true;auto=false;moved=true;v.x=ox+ev.clientX-sx;v.y=oy+ev.clientY-sy;apply()};
+    const settle=()=>{if(steady)return;if(!open()){if(saved&&!moved){Object.assign(v,saved);apply(true)}saved=null;return}if(!saved){saved={...v};moved=false}if(focusTarget){aside();return}const a=area(),b=bounds(),m=CANVAS.margin,fits=v.x+b.l*v.z>=m&&v.x+b.r*v.z<=a.w-m&&v.y+b.t*v.z>=m&&v.y+b.b*v.z<=a.h-m;if(fits)return;frame(a,b,v.z);apply(true)};
+    const sync=e=>{if(!stage.contains(e.target))return;if(e.type==='ux:focus')target=e.target;if(held)pending=true;else settle()};
+    on(root,'ux:focus',sync);on(root,'ux:blur',sync);
+    on(window,'pointerdown',()=>{held=true},{capture:true});
+    ['pointerup','pointercancel'].forEach(t=>on(window,t,()=>{held=false;if(pending){pending=false;settle()}},{capture:true}));
+    on(stage,'pointerdown',e=>{delete stage.dataset.dragged;const body=e.target.closest('[data-pan]');if(e.button||e.target.closest('[data-cmp]:not([data-pan]),[data-keep],button'))return;const sx=e.clientX,sy=e.clientY,ox=v.x,oy=v.y;let far=false;if(!body)stage.setPointerCapture(e.pointerId);stage.classList.add('cv-grabbing');
+      const mv=ev=>{if(body&&!ev.buttons){end();return}if(!far&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<CANVAS.pan)return;if(!far&&body)stage.setPointerCapture(e.pointerId);far=true;auto=false;moved=true;v.x=ox+ev.clientX-sx;v.y=oy+ev.clientY-sy;apply()};
       const end=()=>{stage.classList.remove('cv-grabbing');stage.removeEventListener('pointermove',mv);stage.removeEventListener('pointerup',end);stage.removeEventListener('pointercancel',end);if(far)stage.dataset.dragged='true'};
       stage.addEventListener('pointermove',mv);stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end)});
-    stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*CANVAS.wheel),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-    root.querySelectorAll('[data-cv]').forEach(b=>{if(b.dataset.cv==='z')return;b.addEventListener('click',()=>{const a=area();if(b.dataset.cv==='fit'){auto=!open();moved=true;fit(true)}else zoom(b.dataset.cv==='in'?CANVAS.step:1/CANVAS.step,a.w/2,a.h/2)})});
-    new ResizeObserver(()=>{if(auto&&!open())fit()}).observe(stage);fit();
-    return{fit,scale:()=>v.z,view:()=>({...v})};
+    on(stage,'wheel',e=>{if(!wheelZoom&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*CANVAS.wheel),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    root.querySelectorAll('[data-cv]').forEach(b=>{if(b.dataset.cv==='z')return;on(b,'click',()=>{const a=area();if(b.dataset.cv==='fit'){auto=!open();moved=true;fit(true)}else zoom(b.dataset.cv==='in'?CANVAS.step:1/CANVAS.step,a.w/2,a.h/2)})});
+    /* 键盘走到画布外的组件时，浏览器会滚动舞台；滚动量算进视图 */
+    if(focusTarget||steady)on(stage,'scroll',()=>{if(!stage.scrollLeft&&!stage.scrollTop)return;v.x-=stage.scrollLeft;v.y-=stage.scrollTop;auto=false;moved=true;stage.scrollTo(0,0);apply()});
+    const sized=new ResizeObserver(()=>{if(steady)return;if(auto&&!open())fit();else if(focusTarget&&saved&&!moved&&!held&&open())aside()});sized.observe(stage);
+    /* 抽屉的高度随内容变，内容晚一步到，到了再让一次 */
+    if(focusTarget&&panel)sized.observe(panel);
+    if(initial==='top'){const a=area(),b=bounds();v.x=a.l-b.l;v.y=a.t-b.t;auto=false;apply()}else fit();
+    return{fit,scale:()=>v.z,view:()=>({...v}),destroy:()=>{gone.abort();sized.disconnect();clearTimeout(timer)}};
   }
-  return {intent,flip,sortable,blur:s=>blur(s),focus,paint,transition,hitRegion,canvas,dimOthers};
+  /* 退场栈（规则 35）：一次 Esc 只关最前面的一层。layer 越大越靠前；同层后开的先关。
+     输入法组字中、提及菜单开着时不处理。返回注销函数 */
+  const LAYER=Object.freeze({drawer:10,panel:20,modal:30,menu:40,chat:50});
+  const layers=[];
+  const onEsc=e=>{
+    if(e.key!=='Escape'||e.isComposing)return;
+    if(document.querySelector('.mention-menu:not([hidden])'))return;
+    const top=layers.reduce((best,x)=>!best||x.layer>=best.layer?x:best,null);
+    if(!top)return;
+    e.stopPropagation();e.preventDefault();top.close();
+  };
+  function dismiss(layer,close){
+    const entry={layer,close};layers.push(entry);
+    if(layers.length===1)addEventListener('keydown',onEsc,true);
+    let gone=false;
+    return()=>{if(gone)return;gone=true;const i=layers.indexOf(entry);if(i>=0)layers.splice(i,1);if(!layers.length)removeEventListener('keydown',onEsc,true)};
+  }
+  return {intent,flip,sortable,blur:s=>blur(s),focus,paint,transition,hitRegion,canvas,dimOthers,LAYER,dismiss};
 })();
 
 /* ========== 选择器：同一块底滑过去，不闪现。按钮自己在变宽时也跟得上 ========== */

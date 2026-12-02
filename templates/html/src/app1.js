@@ -1,14 +1,16 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement;
+Motion.init();
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;$('#toasts').append(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),CONTENT.chrome.toast.exitDuration)},CONTENT.chrome.toast.duration)}
 let scrimReturn=null;
 const scrimStops=()=>$$('button:not([disabled]),a[href],input:not([disabled]),textarea,[tabindex]:not([tabindex="-1"])',$('#scrimIn')).filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
-function scrim(html){const s=$('#scrim'),d=$('#scrimIn');if(!s.classList.contains('show'))scrimReturn=document.activeElement;d.innerHTML=html;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',tr('预览'));d.tabIndex=-1;s.classList.add('show');(scrimStops()[0]||d).focus()}
-function closeScrim(){const s=$('#scrim');if(!s.classList.contains('show'))return;s.classList.remove('show');const back=scrimReturn?.isConnected&&!scrimReturn.disabled?scrimReturn:scrimReturn?.closest('[data-cmp]')?.querySelector('button:not([disabled]),input')||$('#barIn button');back?.focus();scrimReturn=null}
+let scrimOff=null;
+function scrim(html){const s=$('#scrim'),d=$('#scrimIn');if(!s.classList.contains('show')){scrimReturn=document.activeElement;scrimOff=UX.dismiss(UX.LAYER.modal,closeScrim)}d.innerHTML=html;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',tr('预览'));d.tabIndex=-1;s.classList.add('show');(scrimStops()[0]||d).focus()}
+function closeScrim(){const s=$('#scrim');if(!s.classList.contains('show'))return;scrimOff&&scrimOff();scrimOff=null;s.classList.remove('show');const back=scrimReturn?.isConnected&&!scrimReturn.disabled?scrimReturn:scrimReturn?.closest('[data-cmp]')?.querySelector('button:not([disabled]),input')||$('#barIn button');back?.focus();scrimReturn=null}
 $('#scrim').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const a=scrimStops(),first=a[0]||$('#scrimIn'),last=a.at(-1)||first;if(e.shiftKey&&(document.activeElement===first||!a.includes(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!a.includes(document.activeElement))){e.preventDefault();first.focus()}});
 document.addEventListener('focusin',e=>{if($('#scrim').classList.contains('show')&&!$('#scrim').contains(e.target))(scrimStops()[0]||$('#scrimIn')).focus()});
 $('#scrim').addEventListener('mousedown',e=>{if(e.target.id==='scrim')closeScrim()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeScrim()});
+/* Esc 由 core 的退场栈处理（UX.dismiss，规则 35） */
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-seg] button');
   if(s){$$('button',s.parentNode).forEach(b=>b.classList.toggle('on',b===s))}
@@ -74,6 +76,17 @@ const ld=(kind,sm)=>`<span class="ld ld-${kind}${sm?' sm':''}" role="progressbar
 $('#ldSet').innerHTML=L.items.map(m=>`<div class="ld-cell"><div class="ld-stage">${ld(m.kind)}</div><div class="between"><b class="sm">${m.title}</b><span class="tag">${m.tech}</span></div><p class="xs mute">${m.job}</p></div>`).join('');
 $$('.ld-slot').forEach(s=>{s.outerHTML=ld(s.dataset.ld,!('full' in s.dataset))});
 loadingField($('#ldSet canvas'),L.field)}
+
+/* Waiting boxes, zero-shift status, in-place edit and the motion switch (decision 0023): readings and text are application state; geometry, motion and the dismissal stack are core. */
+{const W=CONTENT.controls.waiting,R=W.pill.readings;let at=0;
+const ms=$('.status-pill>b',$('#wtProbe').parentNode);$('#wtProbe').onclick=()=>{at=(at+1)%R.length;ms.textContent=R[at]};
+const ed=$('#wtEdit');let before=null,off=null;
+const end=save=>{if(before===null)return;const v=ed.textContent.trim();if(!save||!v)ed.textContent=before;ed.classList.remove('on');ed.removeAttribute('contenteditable');before=null;off&&off();off=null};
+const begin=()=>{if(before!==null)return;before=ed.textContent;ed.contentEditable='true';ed.classList.add('on');ed.focus();off=UX.dismiss(UX.LAYER.panel,()=>end(false))};
+ed.addEventListener('click',begin);ed.addEventListener('blur',()=>end(true));
+ed.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();if(before===null)begin();else end(true)}});
+const sw=$('#mtSwitch'),show=m=>{sw.setAttribute('aria-checked',m.setting==='auto');$('#mtName').textContent=m.setting==='auto'?W.motion.auto:W.motion.lite};
+show(Motion.get());Motion.subscribe(show);sw.onclick=()=>Motion.set(Motion.get().setting==='auto'?'lite':'auto')}
 
 /* ========== 动效卡 ========== */
 const MO=CONTENT.workspace.motion;
