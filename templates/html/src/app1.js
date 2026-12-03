@@ -74,7 +74,7 @@ edit.onclick=()=>{if(box.dataset.state!=='idle')return;fields=rows.map((r,i)=>{c
 cancel.onclick=close;box.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.dataset.state!=='idle'&&box.dataset.state!=='saving'){e.stopPropagation();close()}});
 save.onclick=()=>{if(box.dataset.state==='saving')return;box.dataset.state='saving';save.setAttribute('aria-busy','true');fields.forEach(x=>x.disabled=true);rows.forEach(r=>r.querySelector('.fe-msg').hidden=true);setTimeout(()=>{save.removeAttribute('aria-busy');fields.forEach(x=>x.disabled=false);let bad=-1;g.fields.forEach((f,i)=>{const n=Number(fields[i].value.trim());if(bad<0&&f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max))bad=i});
 if(bad>=0){const m=rows[bad].querySelector('.fe-msg');m.textContent=tr(E.refused);m.hidden=false;box.dataset.state='refused';fields[bad].focus();return}
-rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next;r.querySelector('.fe-src').hidden=false}});close()},E.delay)}})}
+rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next}});close()},E.delay)}})}
 
 /* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
 {const L=CONTENT.controls.loading,S=L.shapes;

@@ -140,21 +140,37 @@ p{text-wrap:pretty}
 .input.err{box-shadow:inset 0 0 0 1.5px var(--bad)}
 /* In-place edit (decision 0024, rule 38): the value is its own trigger; the field covers the value's box, so nothing moves */
 .fe{--fe-label:6.5em;container-type:inline-size;display:flex;flex-direction:column;gap:calc(10px*var(--y));min-width:0}
+.fe.cfg{gap:0;margin:0}
+.fe.cfg .in{display:flex;flex-direction:column;gap:calc(12px*var(--y));padding:2px 14px 14px}
+.fe.cfg>.cfg-h{padding:8px 8px 8px 14px}
 .fe-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.fe-h>.cfg-toggle{gap:8px;min-width:0}
+.fe-h>.cfg-toggle>.cfg-chev{font-size:12px;line-height:1}
 .fe-t{font-size:13px;font-weight:600;color:var(--ink)}
-.fe-edit svg{width:12px;height:12px}
+.fe-edit{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r-ctl);color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.fe-edit:hover{background:var(--sunk);color:var(--ink)}
+.fe-edit:focus-visible{outline:2px solid var(--signal-ink);outline-offset:1px}
+.fe-edit svg{width:14px;height:14px}
 .fe-edit svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .fe-edit[aria-disabled=true]{opacity:.35;cursor:not-allowed}
 .fe-edit[aria-disabled=true]:hover{background:transparent;color:var(--ink2)}
 .fe[data-state=editing] .fe-edit,.fe[data-state=saving] .fe-edit,.fe[data-state=refused] .fe-edit{visibility:hidden}
-.fe-rows{display:flex;flex-direction:column;gap:calc(8px*var(--y));min-width:0}
+.fe-rows{display:flex;flex-direction:column;gap:calc(12px*var(--y));min-width:0}
 .fe-row{display:grid;grid-template-columns:var(--fe-label) minmax(0,1fr);gap:4px 12px;align-items:baseline;min-width:0}
+.fe:is([data-state=editing],[data-state=saving],[data-state=refused]) .fe-row{grid-template-columns:minmax(0,1fr);gap:6px}
 .fe-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;word-break:keep-all;font-size:12px;line-height:1.5;color:var(--ink2)}
 .fe-v{display:flex;flex-direction:column;gap:calc(4px*var(--y));min-width:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
-.fe-note{font-size:12px;line-height:1.5;color:var(--ink2)}
+.fe-note{font-size:12px;line-height:1.55;color:var(--ink2)}
 .fe-note-k{margin-right:6px;color:var(--ink2);font-weight:600}
-.fe-v>.input{white-space:normal}
-.fe-v>textarea.input{min-height:72px;resize:vertical;line-height:1.55}
+.fe-notes{display:flex;flex-direction:column;gap:4px;min-width:0;white-space:normal}
+.fe-notes-t{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:1px 0;font-size:11.5px;line-height:1.4;color:var(--ink2);cursor:pointer;transition:color .15s}
+.fe-notes-t:hover{color:var(--ink)}
+.fe-notes-t:focus-visible{outline:2px solid var(--signal-ink);outline-offset:1px;border-radius:4px}
+.fe-notes-chev{font-size:11px;line-height:1;transition:transform .2s var(--ease)}
+.fe-notes.open .fe-notes-chev{transform:rotate(180deg)}
+.fe-notes-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fe-v>.input,.fe-note>.input{white-space:normal}
+.fe-v textarea.input{min-height:72px;resize:vertical;line-height:1.55}
 .fe[data-state=saving] .fe-v{color:var(--ink2)}
 .fe-msg[hidden],.fe-foot[hidden]{display:none}
 .fe-msg{display:block;font-size:11.5px;color:var(--bad)}
@@ -1602,7 +1618,7 @@ th:hover>.dt-rz::after,.dt-rz.on::after{opacity:1}
 <div class="card s7" data-cmp=""><div class="lab">标签 · 筛选与移除</div><div class="xs mute">可筛选 · 点击切换</div><div class="row" id="tagPicks" style="margin-top:calc(6px*var(--y))"><button class="tag pick" data-pick="0">4K</button><button class="tag pick" data-pick="1">HDR</button><button class="tag pick" data-pick="2">带字幕</button><button class="tag pick" data-pick="3">竖屏</button></div><div class="xs mute" style="margin-top:calc(12px*var(--y))">可移除</div><div class="row" id="tagRems" style="margin-top:calc(6px*var(--y))"><span class="tag" data-rem="0">科幻<button class="tag-x" aria-label="移除标签">×</button></span><span class="tag" data-rem="1">悬疑<button class="tag-x" aria-label="移除标签">×</button></span><span class="tag" data-rem="2">短片<button class="tag-x" aria-label="移除标签">×</button></span><button class="tag pick" id="tagAdd" disabled>＋ 添加</button></div><p class="xs mute" style="margin-top:calc(10px*var(--y))">徽标贴在别的东西上报告数量；标签说明对象本身。</p><div class="xs mute" style="margin-top:calc(12px*var(--y))">渐变标签</div><div class="row" style="margin-top:calc(6px*var(--y))"><span class="tag g1">剧情</span><span class="tag g2">角色</span><span class="tag g3">场景</span><span class="tag g4">配乐</span><span class="tag g5">字幕</span><span class="tag g6">特效</span></div><div class="xs mute" style="margin-top:calc(12px*var(--y))">浅色渐变标签</div><div class="row" style="margin-top:calc(6px*var(--y))"><span class="tag soft g1">剧情</span><span class="tag soft g2">角色</span><span class="tag soft g3">场景</span><span class="tag soft g4">配乐</span><span class="tag soft g5">字幕</span><span class="tag soft g6">特效</span></div></div>
 <div class="card s7" data-cmp=""><div class="lab">加载动画</div><div class="ld-set" id="ldSet"></div></div>
 <div class="card s5" data-cmp=""><div class="lab">用在控件里</div><div class="row"><button class="btn"><span class="ld-slot" data-ld="ring"></span>生成中</button></div><div class="row sm" style="margin-top:calc(12px*var(--y))"><span class="ld-slot" data-ld="dots"></span>助手正在回复</div><div class="ld-panel" style="margin-top:calc(12px*var(--y))"><span class="ld-slot" data-ld="line" data-full=""></span><div class="b sm">素材列表</div><div class="xs mute">刷新中，内容不动</div></div><p class="note">只含位移、缩放和透明度的动画用 CSS；自己画出来的形状用 SVG；很多零件各自运动的画面用 Canvas。</p></div>
-<div class="card s7" data-cmp=""><div class="lab">编辑表单</div><div class="grid g2" id="feSet"><div class="fe" data-state="idle"><div class="fe-h"><span class="fe-t">基本信息</span><button type="button" class="btn ghost sm fe-edit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z"></path></svg>编辑</button></div><div class="fe-rows"><div class="fe-row"><span class="fe-l">角色名<span class="tag fe-src" hidden>人工</span></span><div class="fe-v"><span class="fe-val">林晚</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">骨相<span class="tag fe-src" hidden>人工</span></span><div class="fe-v"><span class="fe-val num-t">-2</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">小传<span class="tag fe-src" hidden>人工</span></span><div class="fe-v"><span class="fe-val">小镇调香师，回城追查母亲失踪的真相。</span><span class="fe-msg" role="status" hidden></span></div></div></div><div class="fe-foot" hidden><button type="button" class="btn ghost sm fe-cancel">取消</button><button type="button" class="btn sm fe-save">保存</button></div></div><div class="fe" data-state="offline"><div class="fe-h"><span class="fe-t">外形</span><button type="button" class="btn ghost sm fe-edit" aria-disabled="true" title="需要连接后端才能编辑"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z"></path></svg>编辑</button></div><div class="fe-rows"><div class="fe-row"><span class="fe-l">年龄<span class="tag fe-src" hidden>人工</span></span><div class="fe-v"><span class="fe-val num-t">28</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">身高<span class="tag fe-src" hidden>人工</span></span><div class="fe-v"><span class="fe-val">偏高</span><span class="fe-msg" role="status" hidden></span></div></div></div><div class="fe-foot" hidden><button type="button" class="btn ghost sm fe-cancel">取消</button><button type="button" class="btn sm fe-save">保存</button></div></div></div><p class="note">点「编辑」后整组字段变为输入框，「保存」或「取消」（Esc）回到阅读。保存时按钮显示进行中，成功后改过的值标为人工；被拒则停在编辑，并在该字段下方说明。</p></div>
+<div class="card s7" data-cmp=""><div class="lab">编辑表单</div><div class="grid g2" id="feSet"><div class="fe" data-state="idle"><div class="fe-h"><span class="fe-t">基本信息</span><button type="button" class="fe-edit" aria-label="编辑" title="编辑"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z"></path></svg></button></div><div class="fe-rows"><div class="fe-row"><span class="fe-l">角色名</span><div class="fe-v"><span class="fe-val">林晚</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">骨相</span><div class="fe-v"><span class="fe-val num-t">-2</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">小传</span><div class="fe-v"><span class="fe-val">小镇调香师，回城追查母亲失踪的真相。</span><span class="fe-msg" role="status" hidden></span></div></div></div><div class="fe-foot" hidden><button type="button" class="btn ghost sm fe-cancel">取消</button><button type="button" class="btn sm fe-save">保存</button></div></div><div class="fe" data-state="offline"><div class="fe-h"><span class="fe-t">外形</span><button type="button" class="fe-edit" aria-label="编辑" title="需要连接后端才能编辑" aria-disabled="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z"></path></svg></button></div><div class="fe-rows"><div class="fe-row"><span class="fe-l">年龄</span><div class="fe-v"><span class="fe-val num-t">28</span><span class="fe-msg" role="status" hidden></span></div></div><div class="fe-row"><span class="fe-l">身高</span><div class="fe-v"><span class="fe-val">偏高</span><span class="fe-msg" role="status" hidden></span></div></div></div><div class="fe-foot" hidden><button type="button" class="btn ghost sm fe-cancel">取消</button><button type="button" class="btn sm fe-save">保存</button></div></div></div><p class="note">点「编辑」后整组字段变为输入框，「保存」或「取消」（Esc）回到阅读。保存时按钮显示进行中，成功后改过的值标为人工；被拒则停在编辑，并在该字段下方说明。</p></div>
 </div>
 </section>
 
@@ -2452,7 +2468,7 @@ edit.onclick=()=>{if(box.dataset.state!=='idle')return;fields=rows.map((r,i)=>{c
 cancel.onclick=close;box.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.dataset.state!=='idle'&&box.dataset.state!=='saving'){e.stopPropagation();close()}});
 save.onclick=()=>{if(box.dataset.state==='saving')return;box.dataset.state='saving';save.setAttribute('aria-busy','true');fields.forEach(x=>x.disabled=true);rows.forEach(r=>r.querySelector('.fe-msg').hidden=true);setTimeout(()=>{save.removeAttribute('aria-busy');fields.forEach(x=>x.disabled=false);let bad=-1;g.fields.forEach((f,i)=>{const n=Number(fields[i].value.trim());if(bad<0&&f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max))bad=i});
 if(bad>=0){const m=rows[bad].querySelector('.fe-msg');m.textContent=tr(E.refused);m.hidden=false;box.dataset.state='refused';fields[bad].focus();return}
-rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next;r.querySelector('.fe-src').hidden=false}});close()},E.delay)}})}
+rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next}});close()},E.delay)}})}
 
 /* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
 {const L=CONTENT.controls.loading,S=L.shapes;
