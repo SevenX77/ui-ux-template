@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import schemes from '@core/content/schemes.json';
 import shape from '@core/content/shape.json';
 import controls from '@core/content/controls.json';
-import {useLanguage, useTheme, useIndicators, toast, Loading, InlineEdit, type LoadingKind} from '../ui';
+import {useLanguage, useTheme, useIndicators, toast, Loading, EditForm, EditRow, type LoadingKind, type EditFormState} from '../ui';
 
 export function Dial() {return <>{schemes.dial.map((dot, index) => <circle key={index} {...dot} />)}</>;}
 
@@ -73,13 +73,22 @@ const menuRef = useRef<HTMLDivElement>(null), [menuOpen, setMenuOpen] = useState
 // Badges and tags (decision 0019): counts and picked/removed state are application state; shapes and motion are core.
 const b = c.badges, g = c.tags, [bell, setBell] = useState(b.bell), [bumps, setBumps] = useState(0), [picked, setPicked] = useState(g.picked), [gone, setGone] = useState<number[]>([]);
 const count = (value: number) => value > b.cap ? b.cap + '+' : String(value);
-// In-place edit (decision 0024): the values are application state; the field's look, geometry and states are core.
-const e = c.inlineEdit, [edits, setEdits] = useState(() => e.fields.map(field => field.value)), [manual, setManual] = useState(() => e.fields.map(() => false));
-const saveEdit = (index: number, next: string) => new Promise<void>((resolve, reject) => setTimeout(() => {
- const field: {kind: string; min?: number; max?: number} = e.fields[index], n = Number(next);
- if (field.kind === 'number' && (!Number.isFinite(n) || n < (field.min ?? -Infinity) || n > (field.max ?? Infinity))) {reject(new Error(t(e.refused))); return;}
- setEdits(values => values.map((value, i) => i === index ? next : value)); setManual(values => values.map((value, i) => i === index || value)); resolve();
-}, e.delay));
+// Edit form (decision 0025): the values, drafts and the save are application state; the rows' look, geometry and states are core.
+const e = c.editForm, [values, setValues] = useState(() => e.groups.map(group => group.fields.map(field => field.value)));
+const [manual, setManual] = useState(() => e.groups.map(group => group.fields.map(() => false)));
+const [drafts, setDrafts] = useState<string[][]>(() => e.groups.map(() => [])), [formState, setFormState] = useState<EditFormState[]>(() => e.groups.map(() => 'idle'));
+const [refusedAt, setRefusedAt] = useState<number[]>(() => e.groups.map(() => -1));
+const shownValue = (gi: number, fi: number) => values[gi][fi] === e.groups[gi].fields[fi].value ? t(values[gi][fi]) : values[gi][fi];
+const setGroup = <T,>(list: T[], gi: number, value: T) => list.map((item, i) => i === gi ? value : item);
+const openForm = (gi: number) => {setDrafts(all => setGroup(all, gi, e.groups[gi].fields.map((_, fi) => shownValue(gi, fi)))); setRefusedAt(all => setGroup(all, gi, -1)); setFormState(all => setGroup(all, gi, 'editing'));};
+const closeForm = (gi: number) => {setRefusedAt(all => setGroup(all, gi, -1)); setFormState(all => setGroup(all, gi, 'idle'));};
+const saveForm = (gi: number) => {setRefusedAt(all => setGroup(all, gi, -1)); setFormState(all => setGroup(all, gi, 'saving')); setTimeout(() => {
+ const fields: Array<{kind: string; min?: number; max?: number}> = e.groups[gi].fields, draft = drafts[gi].map(text => text.trim());
+ const bad = fields.findIndex((field, fi) => {const n = Number(draft[fi]); return field.kind === 'number' && (!Number.isFinite(n) || n < (field.min ?? -Infinity) || n > (field.max ?? Infinity));});
+ if (bad >= 0) {setRefusedAt(all => setGroup(all, gi, bad)); setFormState(all => setGroup(all, gi, 'refused')); return;}
+ const changed = draft.map((text, fi) => text !== '' && text !== shownValue(gi, fi));
+ setValues(all => setGroup(all, gi, all[gi].map((value, fi) => changed[fi] ? draft[fi] : value))); setManual(all => setGroup(all, gi, all[gi].map((value, fi) => value || changed[fi]))); closeForm(gi);
+}, e.delay);};
 const icon = (name: 'bell' | 'chat' | 'inbox', onClick?: () => void) => <button className="btn sec2 ico" id={'bd-' + name} aria-label={t(b.labels[name])} onClick={onClick}><svg className="ico-s" viewBox="0 0 16 16" aria-hidden="true"><path d={b.icons[name]}></path></svg></button>;
 const focusMenu = (index: number) => requestAnimationFrame(() => menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]')[index]?.focus());
 useIndicators(ref, [selected, lang]);
@@ -107,7 +116,7 @@ return (<section className="wrap sec" id="controls" ref={ref}>
 <div className="card s7" data-cmp=""><div className="lab">{t(g.label)}</div><div className="xs mute">{t(g.pickLabel)}</div><div className="row" id="tagPicks" style={c.styles.s6 as CSSProperties}>{g.picks.map((label, index) => <button key={index} className={'tag pick' + (picked[index] ? ' on' : '')} data-pick={index} aria-pressed={picked[index]} onClick={() => setPicked(values => values.map((value, i) => i === index ? !value : value))}>{t(label)}</button>)}</div><div className="xs mute" style={c.styles.s22 as CSSProperties}>{t(g.removeLabel)}</div><div className="row" id="tagRems" style={c.styles.s6 as CSSProperties}>{g.removable.map((label, index) => <span key={index} className="tag" data-rem={index} hidden={gone.includes(index)}>{t(label)}<button className="tag-x" aria-label={t(g.remove)} onClick={() => setGone(values => [...values, index])}>{g.x}</button></span>)}<button className="tag pick" id="tagAdd" disabled={!gone.length} onClick={() => setGone(values => values.slice(0, -1))}>{t(g.add)}</button></div><p className="xs mute" style={c.styles.s24 as CSSProperties}>{t(g.note)}</p><div className="xs mute" style={c.styles.s22 as CSSProperties}>{t(g.gradient.title)}</div><div className="row" style={c.styles.s6 as CSSProperties}>{g.gradient.labels.map((label, index) => <span key={label} className={`tag g${index + 1}`}>{t(label)}</span>)}</div><div className="xs mute" style={c.styles.s22 as CSSProperties}>{t(g.gradient.softTitle)}</div><div className="row" style={c.styles.s6 as CSSProperties}>{g.gradient.labels.map((label, index) => <span key={label} className={`tag soft g${index + 1}`}>{t(label)}</span>)}</div></div>
 <div className="card s7" data-cmp=""><div className="lab">{t(c.loading.label)}</div><div className="ld-set" id="ldSet">{c.loading.items.map(item => <div className="ld-cell" key={item.kind}><div className="ld-stage"><Loading kind={item.kind as LoadingKind} /></div><div className="between"><b className="sm">{t(item.title)}</b><span className="tag">{item.tech}</span></div><p className="xs mute">{t(item.job)}</p></div>)}</div></div>
 <div className="card s5" data-cmp=""><div className="lab">{t(c.loading.use)}</div><div className="row"><button className="btn"><Loading kind="ring" small />{t(c.loading.button)}</button></div><div className="row sm" style={c.styles.s22 as CSSProperties}><Loading kind="dots" small />{t(c.loading.reply)}</div><div className="ld-panel" style={c.styles.s22 as CSSProperties}><Loading kind="line" /><div className="b sm">{t(c.loading.panel)}</div><div className="xs mute">{t(c.loading.refresh)}</div></div><p className="note">{t(c.loading.note)}</p></div>
-<div className="card s7" data-cmp=""><div className="lab">{t(e.label)}</div><div className="grid g3 ie-set" id="ieSet">{e.fields.map((field, index) => <div className="ie-cell" key={index}><div className="row xs mute">{t(field.label)}<span className="tag ie-src" hidden={!manual[index]}>{t(e.manual)}</span></div><InlineEdit value={index === 0 && edits[0] === field.value ? t(field.value) : edits[index]} label={t(field.label)} numeric pen={e.pen} disabled={'offline' in field && field.offline ? t(e.offline) : undefined} onSave={next => saveEdit(index, next)} /></div>)}</div><p className="note">{t(e.note)}</p></div>
+<div className="card s7" data-cmp=""><div className="lab">{t(e.label)}</div><div className="grid g2" id="feSet">{e.groups.map((group, gi) => {const editing = formState[gi] !== 'idle'; return <EditForm key={gi} title={t(group.title)} state={formState[gi]} words={{edit: t(e.edit), save: t(e.save), cancel: t(e.cancel)}} pen={e.pen} offline={'offline' in group && group.offline ? t(e.offline) : undefined} onEdit={() => openForm(gi)} onCancel={() => closeForm(gi)} onSave={() => saveForm(gi)}>{group.fields.map((field, fi) => <EditRow key={fi} label={t(field.label)} message={refusedAt[gi] === fi ? t(e.refused) : undefined}><span className={'fe-val' + (field.kind === 'number' ? ' num-t' : '')} hidden={editing}>{shownValue(gi, fi)}</span>{editing && (field.kind === 'prose' ? <textarea className="input" aria-label={t(field.label)} value={drafts[gi][fi] ?? ''} disabled={formState[gi] === 'saving'} onChange={event => {const next = event.target.value; setDrafts(all => setGroup(all, gi, all[gi].map((text, i) => i === fi ? next : text)));}} /> : <input className={'input' + (field.kind === 'number' ? ' num-t' : '')} aria-label={t(field.label)} value={drafts[gi][fi] ?? ''} disabled={formState[gi] === 'saving'} onChange={event => {const next = event.target.value; setDrafts(all => setGroup(all, gi, all[gi].map((text, i) => i === fi ? next : text)));}} />)}</EditRow>)}</EditForm>;})}</div><p className="note">{t(e.note)}</p></div>
 </div>
 </section>);
 }

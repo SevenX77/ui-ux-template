@@ -13,7 +13,7 @@ Status: established by default consent unless the owner objects (2026-10-30). Th
 | 控件 | Control | The smallest operable part inside a component. | Send button, segmented switch. |
 | 徽标 | Badge | A small mark on the corner of another object that reports how many new things it holds, or only whether it holds any. | The 3 on the bell's top-right corner. |
 | 标签 | Tag | A short label that states a property of the object it sits in; pickable and removable labels are tags too. | "Published", "4K". |
-| 原地编辑 | In-place edit | Changing a value in the place it is read: the value opens its own editor, and the save's outcome shows on the value itself. | Clicking 骨相 −2 in a profile and typing 1. |
+| 编辑表单 | Edit form | A group of values read as label · value rows whose Edit button turns every editable value into its field; Save stores the group at once and Cancel discards. Replaces 原地编辑 (In-place edit), decision 0025. | In a role profile's 基本信息 (Basics), pressing 编辑, changing 骨相 −2 to 1 and pressing 保存. |
 | 渐变标签 | Gradient tag | A tag filled from its theme's swatch gradient. A dark gradient tag has a fill dark enough for white text; a light gradient tag has a pale fill with a dark text of the same hue. In a theme without a gradient swatch both render as a plain tag. | The gradient tag row in Controls. |
 | 加载指示 | Loading indicator | A small moving mark that says something is being waited for, not for how long. A known amount uses the progress bar, a known layout uses the skeleton. | The ring in the Generating button. |
 | 助手头像 | Assistant avatar | The assistant's face; its motion tells whether it is idle, listening, thinking or working. | The orb in the AI section. |

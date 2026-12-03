@@ -122,25 +122,43 @@ p{text-wrap:pretty}
 .input:focus{box-shadow:inset 0 0 0 1.5px var(--signal-ink)}
 .input.err{box-shadow:inset 0 0 0 1.5px var(--bad)}
 /* In-place edit (decision 0024, rule 38): the value is its own trigger; the field covers the value's box, so nothing moves */
-.ie{position:relative;display:block;min-width:0}
-.ie-v{all:unset;box-sizing:border-box;display:block;min-height:22px;padding:2px 22px 2px 6px;margin:-2px -6px;width:calc(100% + 12px);border-radius:var(--r-ctl);color:var(--ink);cursor:text;white-space:pre-wrap;overflow-wrap:anywhere;transition:background .15s,color .15s}
-.ie-v:hover{background:var(--sunk)}
-.ie-v:focus-visible{outline:1.5px solid var(--signal-ink);outline-offset:0}
-.ie-pen{position:absolute;right:5px;top:5px;width:12px;height:12px;color:var(--ink2);opacity:0;transition:opacity .15s;pointer-events:none}
-.ie-v:hover .ie-pen,.ie-v:focus-visible .ie-pen{opacity:1}
-.ie-in{position:absolute;inset:-2px -6px;width:auto;height:auto;padding:2px 6px;font:inherit;line-height:inherit;color:var(--ink);resize:none;overflow:auto}
-.ie[data-state=editing]:not(.ie-choose) .ie-v{visibility:hidden}
-.ie-pop{position:absolute;left:-6px;top:calc(100% + 4px);z-index:30;min-width:240px;max-width:min(360px,80vw);padding:12px;border-radius:var(--r-card);background:var(--raise);box-shadow:var(--e3)}
-.ie[data-state=saving] .ie-v{color:var(--ink2);cursor:progress}
-.ie[data-state=saving] .ie-v:hover{background:transparent}
-.ie-v[aria-disabled=true]{cursor:default}
-.ie-v[aria-disabled=true]:hover{background:transparent}
-.ie-v[aria-disabled=true]:hover .ie-pen,.ie-v[aria-disabled=true]:focus-visible .ie-pen{opacity:.4}
-.ie-pen path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.ie-cell{display:flex;flex-direction:column;gap:calc(4px*var(--y));min-width:0}
-.ie-cell .row{gap:6px;min-height:20px}
-.ie-msg[hidden]{display:none}
-.ie-msg{display:block;margin-top:calc(4px*var(--y));font-size:11.5px;color:var(--bad)}
+.fe{--fe-label:6.5em;container-type:inline-size;display:flex;flex-direction:column;gap:calc(10px*var(--y));min-width:0}
+.fe.cfg{gap:0;margin:0}
+.fe.cfg .in{display:flex;flex-direction:column;gap:calc(12px*var(--y));padding:2px 14px 14px}
+.fe.cfg>.cfg-h{padding:8px 8px 8px 14px}
+.fe-h{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.fe-h>.cfg-toggle{gap:8px;min-width:0}
+.fe-h>.cfg-toggle>.cfg-chev{font-size:12px;line-height:1}
+.fe-t{font-size:13px;font-weight:600;color:var(--ink)}
+.fe-edit{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r-ctl);color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.fe-edit:hover{background:var(--sunk);color:var(--ink)}
+.fe-edit:focus-visible{outline:2px solid var(--signal-ink);outline-offset:1px}
+.fe-edit svg{width:14px;height:14px}
+.fe-edit svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fe-edit[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.fe-edit[aria-disabled=true]:hover{background:transparent;color:var(--ink2)}
+.fe[data-state=editing] .fe-edit,.fe[data-state=saving] .fe-edit,.fe[data-state=refused] .fe-edit{visibility:hidden}
+.fe-rows{display:flex;flex-direction:column;gap:calc(12px*var(--y));min-width:0}
+.fe-row{display:grid;grid-template-columns:var(--fe-label) minmax(0,1fr);gap:4px 12px;align-items:baseline;min-width:0}
+.fe:is([data-state=editing],[data-state=saving],[data-state=refused]) .fe-row{grid-template-columns:minmax(0,1fr);gap:6px}
+.fe-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;word-break:keep-all;font-size:12px;line-height:1.5;color:var(--ink2)}
+.fe-v{display:flex;flex-direction:column;gap:calc(4px*var(--y));min-width:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.fe-note{font-size:12px;line-height:1.55;color:var(--ink2)}
+.fe-note-k{margin-right:6px;color:var(--ink2);font-weight:600}
+.fe-notes{display:flex;flex-direction:column;gap:4px;min-width:0;white-space:normal}
+.fe-notes-t{all:unset;box-sizing:border-box;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:1px 0;font-size:11.5px;line-height:1.4;color:var(--ink2);cursor:pointer;transition:color .15s}
+.fe-notes-t:hover{color:var(--ink)}
+.fe-notes-t:focus-visible{outline:2px solid var(--signal-ink);outline-offset:1px;border-radius:4px}
+.fe-notes-chev{font-size:11px;line-height:1;transition:transform .2s var(--ease)}
+.fe-notes.open .fe-notes-chev{transform:rotate(180deg)}
+.fe-notes-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fe-v>.input,.fe-note>.input{white-space:normal}
+.fe-v textarea.input{min-height:72px;resize:vertical;line-height:1.55}
+.fe[data-state=saving] .fe-v{color:var(--ink2)}
+.fe-msg[hidden],.fe-foot[hidden]{display:none}
+.fe-msg{display:block;font-size:11.5px;color:var(--bad)}
+.fe-foot{display:flex;justify-content:flex-end;gap:8px}
+@container (max-width:300px){.fe-row{grid-template-columns:minmax(0,1fr);gap:2px}}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:9px;background:var(--sel);color:var(--ink2)}
 .tag.on{background:var(--signal);color:var(--on-signal)}
 /* Badge and pickable or removable tag (decision 0019, rule 28) */

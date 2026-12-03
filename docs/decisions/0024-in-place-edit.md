@@ -2,7 +2,8 @@
 
 Purpose: an agent building any of the owner's interfaces lets a person correct a value where it is read, in one way that every stack renders the same, without the page moving and with every outcome of the save visible.
 
-Status: established on 2026-12-02 by default consent unless the owner objects. Application state: applied on branch `feat/inline-edit`; see the record.
+Status: ~~established on 2026-12-02 by default consent unless the owner objects. Application state: applied on branch `feat/inline-edit`; see the record.~~
+> **Superseded** by decision [0025](0025-edit-form.md) on 2026-12-03: values are edited through a group's Edit button; in-place edit is retired.
 
 ## Starting point
 

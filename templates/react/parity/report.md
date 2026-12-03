@@ -1,6 +1,6 @@
 # HTML / React parity report
 
-Run: 2026-12-03T04-57-25-830Z
+Run: 2026-12-03T11-53-18-335Z
 Script SHA-256: `1014875b94d34a776c3fbd139123d4dd2b78667dcd16ced6f2127029085eac7f`
 
 Automated style/DOM-meaning/interaction phase: **attained for the stated finite conditions**. Parent fidelity acceptance still requires review of the reported visual differences.
@@ -9,7 +9,7 @@ Strict verdict: allChecksPass=true. A screenshot pair passes when its pixels are
 
 ## Fixed method
 
-- 2 selected sections × six themes × two languages × two viewports = 48 section cases. Mode: section; static-only does not establish interactions.
+- 1 selected sections × six themes × two languages × two viewports = 24 section cases. Mode: section; static-only does not establish interactions.
 - Viewports: 1440×1080 and 390×844. CSS-pixel scale is 1. Normal motion stays enabled.
 - Every section element is paired by child-index DOM path. All listed computed properties match exactly, except width/height tolerate at most 1px. Background images compare presence, not stack-specific URLs.
 - Screenshots are unmasked. Every unequal RGBA pixel is counted (channel tolerance 0).
@@ -31,7 +31,6 @@ Strict verdict: allChecksPass=true. A screenshot pair passes when its pixels are
 | Section | Cases | Style mismatches | DOM/content differences | Max pixel ratio | Max channel delta | Interaction results | Errors |
 |---|---:|---:|---:|---:|---:|---|---:|
 | #controls | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #terms | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
 
 ## Chrome and interactions
 
@@ -64,9 +63,9 @@ Owned-resource cleanup: `{"browserClosed":true,"previewEnded":true,"staticServer
 
 ## Evidence
 
-- [Full results and all mismatches](out/2026-12-03T04-57-25-830Z/results.json)
-- [Run environment and exact artifact hashes](out/2026-12-03T04-57-25-830Z/results.json#artifacts)
-- [Preview output](out/2026-12-03T04-57-25-830Z/preview.log)
+- [Full results and all mismatches](out/2026-12-03T11-53-18-335Z/results.json)
+- [Run environment and exact artifact hashes](out/2026-12-03T11-53-18-335Z/results.json#artifacts)
+- [Preview output](out/2026-12-03T11-53-18-335Z/preview.log)
 - Per-case raw JSON and screenshot paths are listed in the full results.
 
 A complete command or generated report is not proof of parity. Any unresolved difference, failed interaction or incomplete case blocks an unconditional parity claim.
