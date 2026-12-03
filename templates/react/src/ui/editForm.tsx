@@ -35,7 +35,7 @@ export function EditForm({title, state, words, offline, pen = PEN, onEdit, onSav
   const shown = offline ? 'offline' : state;
   const open = shown === 'editing' || shown === 'saving' || shown === 'refused';
   useEffect(() => {
-    if (shown === 'editing') box.current?.querySelector<HTMLElement>('.fe-v .input')?.focus();
+    if (shown === 'editing') box.current?.querySelector<HTMLElement>('.fe-rows .input')?.focus();
   }, [shown]);
   return (
     <div
@@ -43,7 +43,10 @@ export function EditForm({title, state, words, offline, pen = PEN, onEdit, onSav
       className={['fe', className].filter(Boolean).join(' ')}
       data-state={shown}
       onKeyDown={(event) => {
-        if (event.key === 'Escape' && open && shown !== 'saving') onCancel();
+        if (event.key !== 'Escape' || !open || shown === 'saving') return;
+        // The form's Esc cancels the form only, not the drawer or dialog it stands in.
+        event.stopPropagation();
+        onCancel();
       }}
     >
       <div className="fe-h">

@@ -149,7 +149,7 @@ p{text-wrap:pretty}
 .fe[data-state=editing] .fe-edit,.fe[data-state=saving] .fe-edit,.fe[data-state=refused] .fe-edit{visibility:hidden}
 .fe-rows{display:flex;flex-direction:column;gap:calc(8px*var(--y));min-width:0}
 .fe-row{display:grid;grid-template-columns:var(--fe-label) minmax(0,1fr);gap:4px 12px;align-items:baseline;min-width:0}
-.fe-l{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.5;color:var(--ink2)}
+.fe-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;word-break:keep-all;font-size:12px;line-height:1.5;color:var(--ink2)}
 .fe-v{display:flex;flex-direction:column;gap:calc(4px*var(--y));min-width:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
 .fe-note{font-size:12px;line-height:1.5;color:var(--ink2)}
 .fe-note-k{margin-right:6px;color:var(--ink2);font-weight:600}
@@ -2449,7 +2449,7 @@ add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone
 if(g.offline)return;
 const close=()=>{rows.forEach((r,i)=>{r.querySelector('.fe-val').hidden=false;r.querySelector('.fe-msg').hidden=true;if(fields[i])r.querySelector('.fe-v').removeChild(fields[i])});fields=[];foot.hidden=true;box.dataset.state='idle';edit.focus()};
 edit.onclick=()=>{if(box.dataset.state!=='idle')return;fields=rows.map((r,i)=>{const f=g.fields[i],v=r.querySelector('.fe-val'),inp=document.createElement(f.kind==='prose'?'textarea':'input');inp.className='input'+(f.kind==='number'?' num-t':'');inp.value=now[i];inp.setAttribute('aria-label',tr(f.label));v.hidden=true;v.after(inp);return inp});foot.hidden=false;box.dataset.state='editing';fields[0].focus()};
-cancel.onclick=close;box.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.dataset.state!=='idle'&&box.dataset.state!=='saving')close()});
+cancel.onclick=close;box.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.dataset.state!=='idle'&&box.dataset.state!=='saving'){e.stopPropagation();close()}});
 save.onclick=()=>{if(box.dataset.state==='saving')return;box.dataset.state='saving';save.setAttribute('aria-busy','true');fields.forEach(x=>x.disabled=true);rows.forEach(r=>r.querySelector('.fe-msg').hidden=true);setTimeout(()=>{save.removeAttribute('aria-busy');fields.forEach(x=>x.disabled=false);let bad=-1;g.fields.forEach((f,i)=>{const n=Number(fields[i].value.trim());if(bad<0&&f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max))bad=i});
 if(bad>=0){const m=rows[bad].querySelector('.fe-msg');m.textContent=tr(E.refused);m.hidden=false;box.dataset.state='refused';fields[bad].focus();return}
 rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next;r.querySelector('.fe-src').hidden=false}});close()},E.delay)}})}

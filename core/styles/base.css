@@ -132,7 +132,7 @@ p{text-wrap:pretty}
 .fe[data-state=editing] .fe-edit,.fe[data-state=saving] .fe-edit,.fe[data-state=refused] .fe-edit{visibility:hidden}
 .fe-rows{display:flex;flex-direction:column;gap:calc(8px*var(--y));min-width:0}
 .fe-row{display:grid;grid-template-columns:var(--fe-label) minmax(0,1fr);gap:4px 12px;align-items:baseline;min-width:0}
-.fe-l{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.5;color:var(--ink2)}
+.fe-l{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-width:0;word-break:keep-all;font-size:12px;line-height:1.5;color:var(--ink2)}
 .fe-v{display:flex;flex-direction:column;gap:calc(4px*var(--y));min-width:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
 .fe-note{font-size:12px;line-height:1.5;color:var(--ink2)}
 .fe-note-k{margin-right:6px;color:var(--ink2);font-weight:600}
