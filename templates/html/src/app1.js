@@ -67,12 +67,14 @@ const gone=[],add=$('#tagAdd');$$('[data-rem]').forEach(tag=>{tag.querySelector(
 add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone.length}}
 
 /* In-place edit (decision 0024): the value is application state; the field's look, geometry and states are core. */
-{const E=CONTENT.controls.inlineEdit;$$('#ieSet .ie').forEach((box,i)=>{const f=E.fields[i],v=box.querySelector('.ie-v'),t=v.querySelector('.ie-t'),cell=box.parentElement,msg=box.querySelector('.ie-msg'),src=cell.querySelector('.ie-src');let now=t.textContent;v.setAttribute('aria-label',tr(f.label)+' '+tr(now));
-if(f.offline){box.dataset.state='offline';return}
-v.onclick=()=>{if(box.dataset.state==='saving'||box.dataset.state==='editing')return;const inp=document.createElement('input');inp.className='input ie-in num-t';inp.value=t.textContent;box.append(inp);box.dataset.state='editing';inp.focus();inp.select();let done=false;
-const end=save=>{if(done)return;done=true;const next=inp.value.trim();box.removeChild(inp);v.focus();if(!save||!next||next===now){box.dataset.state='idle';return}
-t.textContent=next;v.setAttribute('aria-label',tr(f.label)+' '+next);box.dataset.state='saving';setTimeout(()=>{const n=Number(next);if(f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max)){t.textContent=now;v.setAttribute('aria-label',tr(f.label)+' '+tr(now));box.dataset.state='refused';msg.textContent=tr(E.refused);msg.hidden=false}else{now=next;box.dataset.state='saved';src.hidden=false;msg.hidden=true}},E.delay)};
-inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};inp.onblur=()=>end(true)}})}
+{const E=CONTENT.controls.editForm;$$('#feSet .fe').forEach((box,gi)=>{const g=E.groups[gi],rows=[...box.querySelectorAll('.fe-row')],edit=box.querySelector('.fe-edit'),foot=box.querySelector('.fe-foot'),save=box.querySelector('.fe-save'),cancel=box.querySelector('.fe-cancel');let now=g.fields.map(f=>tr(f.value)),fields=[];
+if(g.offline)return;
+const close=()=>{rows.forEach((r,i)=>{r.querySelector('.fe-val').hidden=false;r.querySelector('.fe-msg').hidden=true;if(fields[i])r.querySelector('.fe-v').removeChild(fields[i])});fields=[];foot.hidden=true;box.dataset.state='idle';edit.focus()};
+edit.onclick=()=>{if(box.dataset.state!=='idle')return;fields=rows.map((r,i)=>{const f=g.fields[i],v=r.querySelector('.fe-val'),inp=document.createElement(f.kind==='prose'?'textarea':'input');inp.className='input'+(f.kind==='number'?' num-t':'');inp.value=now[i];inp.setAttribute('aria-label',tr(f.label));v.hidden=true;v.after(inp);return inp});foot.hidden=false;box.dataset.state='editing';fields[0].focus()};
+cancel.onclick=close;box.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.dataset.state!=='idle'&&box.dataset.state!=='saving')close()});
+save.onclick=()=>{if(box.dataset.state==='saving')return;box.dataset.state='saving';save.setAttribute('aria-busy','true');fields.forEach(x=>x.disabled=true);rows.forEach(r=>r.querySelector('.fe-msg').hidden=true);setTimeout(()=>{save.removeAttribute('aria-busy');fields.forEach(x=>x.disabled=false);let bad=-1;g.fields.forEach((f,i)=>{const n=Number(fields[i].value.trim());if(bad<0&&f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max))bad=i});
+if(bad>=0){const m=rows[bad].querySelector('.fe-msg');m.textContent=tr(E.refused);m.hidden=false;box.dataset.state='refused';fields[bad].focus();return}
+rows.forEach((r,i)=>{const next=fields[i].value.trim();if(next&&next!==now[i]){now[i]=next;r.querySelector('.fe-val').textContent=next;r.querySelector('.fe-src').hidden=false}});close()},E.delay)}})}
 
 /* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
 {const L=CONTENT.controls.loading,S=L.shapes;

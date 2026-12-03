@@ -7,8 +7,8 @@ export {Scope, Component, Tool, Segmented, useSortable, useIntent, useIndicators
 export type {SortableOrder, SortableOptions} from './behavior';
 export {toast, openModal, closeModal, ModalHost, ToastHost} from './overlays';
 export {Loading} from './loading';
-export {InlineEdit} from './inlineEdit';
-export type {InlineEditProps, InlineEditState, InlineEditChooser} from './inlineEdit';
+export {EditForm, EditRow} from './editForm';
+export type {EditFormProps, EditFormState, EditRowProps} from './editForm';
 export type {LoadingKind} from './loading';
 export {AssistantAvatar, AssistantStill} from './assistant';
 export type {AssistantMode} from './assistant';
