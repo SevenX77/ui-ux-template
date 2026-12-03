@@ -42,6 +42,18 @@ export function EditForm({title, state, words, offline, pen = PEN, fold, onEdit,
   useEffect(() => {
     if (shown === 'editing') box.current?.querySelector<HTMLElement>('.fe-rows .input')?.focus();
   }, [shown]);
+  useEffect(() => {
+    const node = box.current;
+    if (!node || !open || shown === 'saving') return;
+    // The form's Esc cancels the form only, not the drawer or dialog it stands in.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      onCancel();
+    };
+    node.addEventListener('keydown', onKey);
+    return () => node.removeEventListener('keydown', onKey);
+  }, [open, shown, onCancel]);
   const edit = onEdit && (
     <button
       type="button"
@@ -78,12 +90,6 @@ export function EditForm({title, state, words, offline, pen = PEN, fold, onEdit,
       ref={box}
       className={['fe', fold ? 'cfg' : '', fold && expanded ? 'open' : '', className].filter(Boolean).join(' ')}
       data-state={shown}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !open || shown === 'saving') return;
-        // The form's Esc cancels the form only, not the drawer or dialog it stands in.
-        event.stopPropagation();
-        onCancel();
-      }}
     >
       {fold ? (
         <>
