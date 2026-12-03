@@ -66,6 +66,14 @@ const picked=[...T.picked];$$('[data-pick]').forEach((b,i)=>{const set=()=>{b.cl
 const gone=[],add=$('#tagAdd');$$('[data-rem]').forEach(tag=>{tag.querySelector('.tag-x').onclick=()=>{tag.hidden=true;gone.push(tag);add.disabled=false}});
 add.onclick=()=>{const tag=gone.pop();if(tag)tag.hidden=false;add.disabled=!gone.length}}
 
+/* In-place edit (decision 0024): the value is application state; the field's look, geometry and states are core. */
+{const E=CONTENT.controls.inlineEdit;$$('#ieSet .ie').forEach((box,i)=>{const f=E.fields[i],v=box.querySelector('.ie-v'),t=v.querySelector('.ie-t'),cell=box.parentElement,msg=box.querySelector('.ie-msg'),src=cell.querySelector('.ie-src');let now=t.textContent;v.setAttribute('aria-label',tr(f.label)+' '+tr(now));
+if(f.offline){box.dataset.state='offline';return}
+v.onclick=()=>{if(box.dataset.state==='saving'||box.dataset.state==='editing')return;const inp=document.createElement('input');inp.className='input ie-in num-t';inp.value=t.textContent;box.append(inp);box.dataset.state='editing';inp.focus();inp.select();let done=false;
+const end=save=>{if(done)return;done=true;const next=inp.value.trim();box.removeChild(inp);v.focus();if(!save||!next||next===now){box.dataset.state='idle';return}
+t.textContent=next;v.setAttribute('aria-label',tr(f.label)+' '+next);box.dataset.state='saving';setTimeout(()=>{const n=Number(next);if(f.kind==='number'&&(!Number.isFinite(n)||n<f.min||n>f.max)){t.textContent=now;v.setAttribute('aria-label',tr(f.label)+' '+tr(now));box.dataset.state='refused';msg.textContent=tr(E.refused);msg.hidden=false}else{now=next;box.dataset.state='saved';src.hidden=false;msg.hidden=true}},E.delay)};
+inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};inp.onblur=()=>end(true)}})}
+
 /* Loading indicators (decision 0022): shapes from content, looks and motion from core. */
 {const L=CONTENT.controls.loading,S=L.shapes;
 const traced=(tag,shape)=>`<svg viewBox="${S.viewBox}" aria-hidden="true">${['ld-t','ld-a'].map(c=>`<${tag} class="${c}" ${shape} pathLength="1"></${tag}>`).join('')}</svg>`;

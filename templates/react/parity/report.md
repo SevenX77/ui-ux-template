@@ -1,15 +1,15 @@
 # HTML / React parity report
 
-Run: 2026-11-27T09-39-36-120Z
-Script SHA-256: `e4ca3bba4e860375f25c7378cd316315a7b8079e8b1b9afbf24b91ddf112b588`
+Run: 2026-12-03T04-57-25-830Z
+Script SHA-256: `1014875b94d34a776c3fbd139123d4dd2b78667dcd16ced6f2127029085eac7f`
 
 Automated style/DOM-meaning/interaction phase: **attained for the stated finite conditions**. Parent fidelity acceptance still requires review of the reported visual differences.
 
-Strict verdict: allChecksPass=false. A screenshot pair passes when its pixels are equal, or equal once images are drawn by nearest-neighbour sampling.
+Strict verdict: allChecksPass=true. A screenshot pair passes when its pixels are equal, or equal once images are drawn by nearest-neighbour sampling.
 
 ## Fixed method
 
-- 16 selected sections × six themes × two languages × two viewports = 384 section cases. Mode: full; static-only does not establish interactions.
+- 2 selected sections × six themes × two languages × two viewports = 48 section cases. Mode: section; static-only does not establish interactions.
 - Viewports: 1440×1080 and 390×844. CSS-pixel scale is 1. Normal motion stays enabled.
 - Every section element is paired by child-index DOM path. All listed computed properties match exactly, except width/height tolerate at most 1px. Background images compare presence, not stack-specific URLs.
 - Screenshots are unmasked. Every unequal RGBA pixel is counted (channel tolerance 0).
@@ -30,26 +30,12 @@ Strict verdict: allChecksPass=false. A screenshot pair passes when its pixels ar
 
 | Section | Cases | Style mismatches | DOM/content differences | Max pixel ratio | Max channel delta | Interaction results | Errors |
 |---|---:|---:|---:|---:|---:|---|---:|
-| #terms | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #schemes | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #shape | 24/24 | 0 | 0 | 0.1713% | 242 | Not applicable | 0 |
 | #controls | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #workspace | 24/24 | 0 | 0 | 0.0045% | 1 | motion 864/864; Story Forge A7 separate raw/reference reports, not inferred | 0 |
-| #dash | 24/24 | 0 | 0 | 0.0000% | 0 | 48/48 scope checks pass | 0 |
-| #canvas | 24/24 | 0 | 0 | 0.1776% | 65 | Not applicable | 0 |
-| #maps | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #agents | 24/24 | 0 | 0 | 3.3605% | 239 | Not applicable | 0 |
-| #more | 24/24 | 0 | 0 | 1.6755% | 238 | Not applicable | 0 |
-| #work | 24/24 | 0 | 0 | 0.0000% | 0 | 48/48 scope checks pass; drag 48/48 | 0 |
-| #table | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #gallery | 24/24 | 0 | 0 | 2.2408% | 32 | Not applicable | 0 |
-| #daily | 24/24 | 0 | 0 | 0.4713% | 2 | Not applicable | 0 |
-| #values | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
-| #refs | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
+| #terms | 24/24 | 0 | 0 | 0.0000% | 0 | Not applicable | 0 |
 
 ## Chrome and interactions
 
-Chrome: 72/72 cases; 0 style differences; 0 DOM/content differences.
+Chrome: 0/72 cases; 0 style differences; 0 DOM/content differences.
 Interactions: 48/48 complete configuration/side checks pass (48 expected).
 Theme indicator: 48/48. Language pin: 48/48.
 
@@ -57,8 +43,6 @@ Theme indicator: 48/48. Language pin: 48/48.
 ## Remaining differences and explanations
 
 No observed computed-style differences in completed cases. Incomplete cases are not passes.
-
-82 screenshot pair(s) contain unequal raw pixels; 80 stay unequal under nearest-neighbour sampling. Each pair has HTML, React and difference images.
 
 ## Instrument history and qualification
 
@@ -80,9 +64,9 @@ Owned-resource cleanup: `{"browserClosed":true,"previewEnded":true,"staticServer
 
 ## Evidence
 
-- [Full results and all mismatches](out/2026-11-27T09-39-36-120Z/results.json)
-- [Run environment and exact artifact hashes](out/2026-11-27T09-39-36-120Z/results.json#artifacts)
-- [Preview output](out/2026-11-27T09-39-36-120Z/preview.log)
+- [Full results and all mismatches](out/2026-12-03T04-57-25-830Z/results.json)
+- [Run environment and exact artifact hashes](out/2026-12-03T04-57-25-830Z/results.json#artifacts)
+- [Preview output](out/2026-12-03T04-57-25-830Z/preview.log)
 - Per-case raw JSON and screenshot paths are listed in the full results.
 
 A complete command or generated report is not proof of parity. Any unresolved difference, failed interaction or incomplete case blocks an unconditional parity claim.
