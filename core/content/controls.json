@@ -237,7 +237,18 @@
     "remove": "移除标签",
     "x": "×",
     "note": "徽标贴在别的东西上报告数量；标签说明对象本身。",
-    "gradient": {"title": "渐变标签", "softTitle": "浅色渐变标签", "labels": ["剧情","角色","场景","配乐","字幕","特效"]}
+    "gradient": {
+      "title": "渐变标签",
+      "softTitle": "浅色渐变标签",
+      "labels": [
+        "剧情",
+        "角色",
+        "场景",
+        "配乐",
+        "字幕",
+        "特效"
+      ]
+    }
   },
   "loading": {
     "label": "加载动画",
@@ -311,5 +322,36 @@
     "panel": "素材列表",
     "refresh": "刷新中，内容不动",
     "note": "只含位移、缩放和透明度的动画用 CSS；自己画出来的形状用 SVG；很多零件各自运动的画面用 Canvas。"
+  },
+  "inlineEdit": {
+    "label": "原地编辑",
+    "pen": "M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z",
+    "delay": 600,
+    "fields": [
+      {
+        "label": "角色名",
+        "value": "林晚",
+        "kind": "text"
+      },
+      {
+        "label": "骨相",
+        "value": "-2",
+        "kind": "number",
+        "min": -5,
+        "max": 5
+      },
+      {
+        "label": "年龄",
+        "value": "28",
+        "kind": "number",
+        "min": 0,
+        "max": 120,
+        "offline": true
+      }
+    ],
+    "manual": "人工",
+    "refused": "超出范围：-5 到 5",
+    "offline": "需要连接后端才能编辑",
+    "note": "点值或按 Enter 进入编辑；Enter 或移开保存，Esc 取消。保存时原位变淡，成功后来源变为人工，被拒则恢复原值并在下方说明。"
   }
 }
