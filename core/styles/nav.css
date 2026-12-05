@@ -1,0 +1,20 @@
+/* ========== 导航与反馈（决议 0028）==========
+   这个模块只管“在内容之间移动、看到进度”：标签页、折叠区、面包屑、分页、按钮组、工具条、操作条、滚动区、树、行内提示、进度与空状态。
+   核心 2.0.0 先放所有导航组件共用的钩子；标签页、面包屑、折叠区、工具条等组件在第 1B、2 波加入，各自带手册样例和规则。
+   已有的分段控件（.seg）、等待占位（.skel、.media-box、.stage-wait）和状态胶囊（.status-pill）仍由 base.css、scenes.css 提供。 */
+:root{--nav-h:32px;--nav-gap:4px}
+
+/* 工具条：一组安静的图标或文字按钮，底色凹下；分隔线只用于同色区域之间（规则 4） */
+.toolbar{display:inline-flex;align-items:center;gap:var(--nav-gap);padding:3px;border-radius:var(--r-ctl);background:var(--sunk)}
+.toolbar>.btn.ghost{min-height:calc(var(--nav-h) - 6px)}
+.toolbar-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
+
+/* 面包屑：路径一行，当前项用 --ink，上级项用 --ink2；窄屏时可横向滚动而不换行 */
+.crumbs{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--ink2);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs [aria-current=page]{color:var(--ink);font-weight:600}
+.crumbs>i{font-style:normal;color:var(--ink3)}
+
+/* 空状态：说明原因和下一步，占住与正常内容相同的盒子 */
+.empty-state{display:grid;place-items:center;gap:calc(6px*var(--y));text-align:center;padding:calc(20px*var(--y)) 14px;color:var(--ink2);font-size:12.5px}
+.empty-state>b{color:var(--ink);font-size:13px;font-weight:600}

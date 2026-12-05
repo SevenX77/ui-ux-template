@@ -17,7 +17,7 @@
    UX.canvas 全屏画布可选：wheelZoom 滚轮直接缩放，不用按 Ctrl（外面没有页面要滚）；steady 叠层打开、换内容、关闭和窗口变大小都不动视图
    UX.dimOthers()/UX.dimOthers(on)  读写全局开关：关掉后别的组件不变暗，被关注的组件照常浮起（规则 27）
    UX.hitRegion(c, {enter,exit,bounds,enabled})  可见实体组成的命中范围；enter/exit 返回元素；bounds 使用包围框。返回清理函数
-   UX.dismiss(layer, close)  加入退场栈：一次 Esc 只关 layer 最大的那一层（UX.LAYER：drawer 10, panel 20, modal 30, menu 40, chat 50）。返回注销函数
+   UX.dismiss(layer, close)  加入退场栈：一次 Esc 只关 layer 最大的那一层（UX.LAYER：drawer 10, panel 20, modal 30, popover 35, menu 40, chat 50）。返回注销函数
    没有 data-hold 的组件点不点都一样：鼠标在它上面时别人变暗，移走就恢复。
    纯展示组件（没有控件，也没有 data-live）只出阴影，别人不变暗，也没有聚焦。
    事件：ux:hover ux:rest ux:focus ux:blur，会冒泡 */
@@ -296,7 +296,7 @@ const UX=(()=>{
   }
   /* 退场栈（规则 35）：一次 Esc 只关最前面的一层。layer 越大越靠前；同层后开的先关。
      输入法组字中、提及菜单开着时不处理。返回注销函数 */
-  const LAYER=Object.freeze({drawer:10,panel:20,modal:30,menu:40,chat:50});
+  const LAYER=Object.freeze({drawer:10,panel:20,modal:30,popover:35,menu:40,chat:50});
   const layers=[];
   const onEsc=e=>{
     if(e.key!=='Escape'||e.isComposing)return;

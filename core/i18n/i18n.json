@@ -1013,7 +1013,7 @@
     "底部留出 --dock-clear（默认 20px）；宽弹窗最宽 1080px、高 760px": "Bottom clearance --dock-clear (default 20px); wide modal up to 1080px wide, 760px high",
     ".scrim.docked、.scrim-wide": ".scrim.docked, .scrim-wide",
     "退场栈层级": "Dismissal layers",
-    "抽屉 10、面板 20、弹窗 30、菜单 40、对话 50": "Drawer 10, panel 20, modal 30, menu 40, chat 50",
+    "抽屉 10、面板 20、弹窗 30、弹出层 35、菜单 40、对话 50": "Drawer 10, panel 20, modal 30, popover 35, menu 40, chat 50",
     "玻璃改为 --raise，关闭 backdrop-filter，无尽动画停住": "Glass becomes --raise, backdrop-filter off, endless motion stands still",
     "图例": "Legend",
     "代码": "Code",
