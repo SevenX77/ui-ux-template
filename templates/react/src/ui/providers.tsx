@@ -1,4 +1,4 @@
-import {createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {flushSync} from 'react-dom';
 import themesData from '@core/tokens/themes.json';
 import dictionary from '@core/dist/dictionary.json';
@@ -6,38 +6,56 @@ import chrome from '@core/content/chrome.json';
 import {LANG, tr, useDictionary} from '@core/i18n/i18n.js';
 import {transitionLanguage} from '@core/behavior/ux.js';
 import {UX} from './core';
+import {Motion} from '@core/behavior/motion.js';
 
 useDictionary(dictionary);
+// The motion level of rule 37 is set on <html> before the first render, as the HTML template does on load.
+Motion.init();
 export type Language = 'zh' | 'en';
 export type Theme = typeof themesData.themes[number];
 type ThemeEvent = {clientX: number; clientY: number};
 const read = (key: string) => {try {return new URLSearchParams(location.hash.slice(1)).get(key) || localStorage.getItem(key);} catch {return null;}};
 const save = (key: string, value: string) => {try {localStorage.setItem(key, value);} catch { /* Storage can be unavailable in embedded projects. */ }};
-type ThemeValue = {scheme: string; themes: Theme[]; pairs: Theme[][]; setScheme: (scheme: string, event?: ThemeEvent) => void; togglePair: () => void};
+type ThemeActions = {setScheme: (scheme: string, event?: ThemeEvent) => void; togglePair: () => void};
+type ThemeValue = ThemeActions & {scheme: string; themes: Theme[]; pairs: Theme[][]};
+const pairs = themesData.themes.filter(theme => theme.mode === 'light').map(theme => [theme, themesData.themes.find(pair => pair.id === theme.pair)!]);
 const ThemeContext = createContext<ThemeValue | null>(null);
+// Components that only change the theme read the stable actions, so a theme change does not re-render them.
+const ThemeActionsContext = createContext<ThemeActions | null>(null);
+const nextFrame = (fn: () => void) => requestAnimationFrame(() => fn());
 export function ThemeProvider({children}: {children: ReactNode}) {
   const [scheme, update] = useState(() => {const saved = read('scheme'); return themesData.themes.some(theme => theme.id === saved) ? saved! : themesData.default;});
-  const current = useRef(scheme); current.current = scheme;
-  const apply = useCallback((next: string) => {
-    if (!themesData.themes.some(theme => theme.id === next)) return;
-    document.documentElement.dataset.scheme = next;
-    current.current = next; flushSync(() => update(next)); save('scheme', next);
-    document.dispatchEvent(new Event('schemechange'));
+  // current is the scheme on the page; wanted is the latest request. A view transition applies wanted when its
+  // update runs, so the last click wins even when a later request is applied before an earlier transition's update.
+  const current = useRef(scheme), wanted = useRef(scheme);
+  const apply = useCallback(() => {
+    const next = wanted.current;
+    if (next === current.current) return;
+    // UX.retheme starts no colour transitions, so hundreds of them do not restyle every frame of the reveal;
+    // the sliding indicators and theme cards still move.
+    UX.retheme(() => {document.documentElement.dataset.scheme = next; current.current = next; flushSync(() => update(next));});
+    save('scheme', next);
+    // Canvas and Rive listeners repaint after the transition has captured its snapshot, not inside it.
+    nextFrame(() => document.dispatchEvent(new Event('schemechange')));
   }, []);
   const setScheme = useCallback((next: string, event?: ThemeEvent) => {
-    if (next === current.current) return;
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches || !event) {apply(next); return;}
+    if (next === wanted.current || !themesData.themes.some(theme => theme.id === next)) return;
+    wanted.current = next;
+    if (!event) {apply(); return;}
     const x = event.clientX, y = event.clientY;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const transition = UX.transition(() => apply(next));
-    transition.ready.then(() => document.documentElement.animate({clipPath: [chrome.themeTransition.start.replaceAll('{x}', String(x)).replaceAll('{y}', String(y)), `circle(${radius}px at ${x}px ${y}px)`]}, {...chrome.themeTransition, pseudoElement: '::view-transition-new(root)'})).catch(() => {});
+    // UX.transition applies at once, without a view transition, when one is running, motion is lite or reduced, or the API is missing.
+    UX.transition(apply).ready.then(() => document.documentElement.animate({clipPath: [chrome.themeTransition.start.replaceAll('{x}', String(x)).replaceAll('{y}', String(y)), `circle(${radius}px at ${x}px ${y}px)`]}, {...chrome.themeTransition, pseudoElement: '::view-transition-new(root)'})).catch(() => {});
   }, [apply]);
+  const togglePair = useCallback(() => {const theme = themesData.themes.find(theme => theme.id === wanted.current)!; setScheme(theme.pair);}, [setScheme]);
   useLayoutEffect(() => {document.documentElement.dataset.scheme = scheme;}, [scheme]);
   useLayoutEffect(() => {window.setScheme = setScheme; window.switchTheme = setScheme; return () => {delete window.setScheme; delete window.switchTheme;};}, [setScheme]);
-  const togglePair = () => {const theme = themesData.themes.find(theme => theme.id === current.current)!; setScheme(theme.pair);};
-  return <ThemeContext.Provider value={{scheme, themes: themesData.themes, pairs: themesData.themes.filter(theme => theme.mode === 'light').map(theme => [theme, themesData.themes.find(pair => pair.id === theme.pair)!]), setScheme, togglePair}}>{children}</ThemeContext.Provider>;
+  const actions = useMemo(() => ({setScheme, togglePair}), [setScheme, togglePair]);
+  const value = useMemo(() => ({scheme, themes: themesData.themes, pairs, ...actions}), [scheme, actions]);
+  return <ThemeActionsContext.Provider value={actions}><ThemeContext.Provider value={value}>{children}</ThemeContext.Provider></ThemeActionsContext.Provider>;
 }
 export function useTheme() {const value = useContext(ThemeContext); if (!value) throw new Error('Wrap the page in ThemeProvider.'); return value;}
+export function useThemeActions() {const value = useContext(ThemeActionsContext); if (!value) throw new Error('Wrap the page in ThemeProvider.'); return value;}
 type LanguageValue = {lang: Language; t: (text: string) => string; setLanguage: (language: Language, now?: boolean) => void};
 const LanguageContext = createContext<LanguageValue | null>(null);
 export function LanguageProvider({children}: {children: ReactNode}) {

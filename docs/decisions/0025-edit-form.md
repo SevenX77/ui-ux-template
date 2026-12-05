@@ -2,7 +2,8 @@
 
 Purpose: a person corrects the values of a page by a control everyone recognises, an Edit button that turns the values into fields, while the values at rest read as one calm, aligned list.
 
-Status: established on 2026-12-03 by the owner's instruction of that day (record 1). Module: `core/styles`. Supersedes decision [0024](0024-in-place-edit.md) as a whole and rule 38's text, which is struck through in place. Revision 1 (2026-12-03, record 2): the Edit control is an icon, a group may be a folding card, the fields of an open form are stacked form fields, a value's notes fold, and source tags leave the rows (decision 5; decisions 2 and 3 marked in place).
+Status: established on 2026-12-03 by the owner's instruction of that day (record 1). Module: `core/styles`. Supersedes decision [0024](0024-in-place-edit.md) as a whole and rule 38's text, which is struck through in place. Revision 1 (2026-12-03, record 2): the Edit control is an icon, a group may be a folding card, the fields of an open form are stacked form fields, a value's notes fold, and source tags leave the rows (decision 5; decisions 2 and 3 marked in place). ~~This decision governs all editable groups of values across products.~~
+> **Superseded** in part by [decision 0026](0026-studio-design-foundations-and-editing-architecture.md) (2026-12-05): the owner judged the batch-expanding `EditForm` unsatisfactory for studio inspectors (expanding folded `须有 / 忌` notes into stacked textareas and requiring Edit/Save for simple enum or slider adjustments). `FOUNDATIONS.md` F4 replaces this universal rule with the Three-Tier Reading & Editing Architecture (Tier I Direct Inspector Controls, Tier II Progressive Prose & Anchored Popover Refinement, Tier III Transactional Commit Form). `EditForm` remains exported as `@deprecated` only while downstream consumers migrate in Wave 3.
 
 ## Owner record
 

@@ -1,6 +1,6 @@
 {
   "name": "ui-ux-template-react",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,20 +9,24 @@
     "prebuild": "python3 ../../core/build.py --check || python ../../core/build.py --check",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "parity": "npm run build && node parity/check.mjs"
+    "prebuild:handbook": "python3 ../../core/build.py --check || python ../../core/build.py --check",
+    "build:handbook": "tsc --noEmit && vite build --config vite.handbook.config.ts",
+    "verify": "npm run build && npm run build:handbook && node verify/check.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
+    "react-aria-components": "^1.23.0",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "@types/node": "^22.0.0",
-    "typescript": "~5.8.3",
-    "vite": "^6.3.0",
     "@vitejs/plugin-react": "^4.4.0",
     "playwright-core": "^1.56.0",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vite-plugin-singlefile": "^2.3.4"
   }
 }

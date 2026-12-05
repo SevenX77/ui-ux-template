@@ -1,0 +1,38 @@
+/* ========== 浮层（F2 第四层，决议 0027、0028）==========
+   这个模块只管“浮在内容上面的东西”：弹出层、对话框、菜单、提示。
+   它们都画在页面最上层（portal），不会被 overflow:hidden 剪掉；都挂在同一个 UX.dismiss 退场栈上，Esc 一次只关最前面的一层。
+   react-aria-components 只提供键盘、焦点和输入法行为，不带任何视觉；这里的类和 data-* 属性就是全部外观：
+   .ov-pop 弹出层  .ov-dialog 弹出层或对话框里的内容  .ov-menu 菜单  .ov-tip 提示  .ov-modal/.ov-scrim 对话框与遮罩
+   [data-entering] / [data-exiting] 由 react-aria-components 写在元素上；非 React 页面由 float.js 写同样的属性。
+   性能优先（[data-motion=lite]）和系统减少动画时，磨砂换成不透明的 --raise，进出只剩透明度。 */
+:root{--ov-blur:blur(22px) saturate(160%);--ov-gap:6px;--ov-t:.18s;--ov-max:min(360px,calc(100vw - 24px))}
+
+.ov-pop,.ov-menu,.ov-tip{box-sizing:border-box;background:var(--glass);-webkit-backdrop-filter:var(--ov-blur);backdrop-filter:var(--ov-blur);box-shadow:var(--e4);color:var(--ink);outline:none;transform-origin:var(--trigger-anchor-point,top left)}
+.ov-pop{border-radius:var(--r-card);padding:calc(12px*var(--y)) 14px;width:var(--ov-max);max-width:var(--ov-max);max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain}
+.ov-menu{border-radius:var(--r-card);padding:5px;min-width:180px;font-size:12.5px}
+.ov-tip{border-radius:var(--r-ctl);padding:5px 9px;font-size:11px;line-height:1.35;max-width:260px;background:var(--ink);color:var(--app);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--e2)}
+.ov-dialog{outline:none;display:grid;gap:calc(8px*var(--y))}
+.ov-dialog-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ov-dialog-h>b{font-size:13px;font-weight:var(--h-w)}
+.ov-close{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:var(--r-ctl);color:var(--ink2);transition:background .15s,color .15s}
+.ov-close:hover{background:var(--sel);color:var(--ink)}
+
+/* 进出：位移只走 transform，透明度只走 opacity（规则 10、P3） */
+.ov-pop,.ov-menu,.ov-tip{transition:opacity var(--ov-t) var(--ease),transform var(--ov-t) var(--ease)}
+.ov-pop[data-entering],.ov-menu[data-entering],.ov-tip[data-entering]{opacity:0;transform:scale(.97)}
+.ov-pop[data-exiting],.ov-menu[data-exiting],.ov-tip[data-exiting]{opacity:0;transform:scale(.97)}
+.ov-pop[data-placement=top][data-entering]{transform:translateY(4px) scale(.97)}
+.ov-pop[data-placement=bottom][data-entering]{transform:translateY(-4px) scale(.97)}
+
+/* 对话框：遮罩与面板 */
+.ov-scrim{position:fixed;inset:0;z-index:940;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--scrim);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:opacity var(--ov-t) var(--ease)}
+.ov-scrim[data-entering],.ov-scrim[data-exiting]{opacity:0}
+.ov-modal{box-sizing:border-box;width:min(620px,100%);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-panel);padding:calc(16px*var(--y)) 18px;background:var(--raise);box-shadow:var(--e4);outline:none}
+
+/* 非 React 页面（float.js）：同样的类，由脚本定位，position:fixed 在页面最上层 */
+.ov-float{position:fixed;left:0;top:0;z-index:945}
+.ov-float[hidden]{display:none}
+
+:root[data-motion=lite] :is(.ov-pop,.ov-menu,.ov-scrim),[data-motion=lite] [data-scheme] :is(.ov-pop,.ov-menu,.ov-scrim){-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-motion=lite] :is(.ov-pop,.ov-menu){background:var(--raise)}
+@media (prefers-reduced-motion:reduce){.ov-pop,.ov-menu,.ov-tip,.ov-scrim{transition:opacity .01s}.ov-pop[data-entering],.ov-menu[data-entering],.ov-pop[data-placement][data-entering]{transform:none}}

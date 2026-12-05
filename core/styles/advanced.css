@@ -1,0 +1,70 @@
+/* ========== 专门的工作台组件与设计理念展示（决议 0026、0028）==========
+   这个模块只管“专门的、少数页面才用的”组件：日期时间、拖放上传、命令面板、取色器、数据表外壳（第 2 波加入），
+   以及手册 00 / FOUNDATIONS 一节的展示样式（.fnd-*）：四条公理、L0–L4 注意力阶梯、五层应用框架示意、F4 三层编辑对照、12 项否决门。
+   展示样式只排版说明性的样例，不定义新的设计值；颜色、圆角、阴影、时长都读 tokens.css 与 base.css 的变量。 */
+:root{--fnd-id:28px;--fnd-frame-h:236px;--fnd-rail:22px;--fnd-insp:34%;--fnd-foot:18px}
+
+.bento>.s8{grid-column:span 8}
+.bento>.s12{grid-column:span 12}
+
+/* —— 公理卡 —— */
+.fnd-axiom{display:grid;align-content:start;gap:calc(6px*var(--y))}
+.fnd-id{display:inline-grid;place-items:center;min-width:var(--fnd-id);height:20px;padding:0 6px;border-radius:var(--r-ctl);background:var(--sel);font:600 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums;justify-self:start}
+.fnd-axiom>b{font-size:14px;font-weight:var(--h-w);letter-spacing:var(--h-ls);line-height:var(--h-lh);color:var(--ink)}
+.fnd-axiom>p{font-size:12.5px;color:var(--ink2);margin:0}
+
+/* —— 注意力阶梯 L0–L4 —— 每一层一行：编号、名称与职责、真实样式的样例 */
+.fnd-ladder{display:grid;gap:calc(4px*var(--y))}
+.fnd-lv{display:grid;grid-template-columns:var(--fnd-id) minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:12px;padding:calc(6px*var(--y)) 8px;border-radius:var(--r-ctl)}
+.fnd-lv-t{display:grid;gap:2px;min-width:0}
+.fnd-lv-t>b{font-size:12.5px;font-weight:600;color:var(--ink)}
+.fnd-lv-t>span{font-size:11.5px;line-height:1.4;color:var(--ink2)}
+.fnd-spec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.fnd-media{height:52px;aspect-ratio:16/9;border-radius:var(--r-ctl);background:var(--sunk) center/cover no-repeat;flex:none}
+.fnd-value{font-size:15px;font-weight:var(--h-w);color:var(--ink)}
+.fnd-meta{font-size:11.5px;color:var(--ink2)}
+.fnd-ph{font-size:12px;color:var(--ink3)}
+.fnd-grip{width:10px;height:14px;flex:none;background:radial-gradient(circle,var(--ink3) 1.2px,transparent 1.6px) 0 0/5px 5px}
+.fnd-prov{font-size:11.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:5px}
+.fnd-prov>i{font-style:normal}
+
+/* —— 五层应用框架示意 —— 一张缩小的工作台：导航条、舞台、检查器、状态条，加上浮层和副驾驶 */
+.fnd-frame{position:relative;display:grid;grid-template-columns:var(--fnd-rail) minmax(0,1fr) var(--fnd-insp);grid-template-rows:minmax(0,1fr) var(--fnd-foot);gap:6px;height:var(--fnd-frame-h);padding:6px;border-radius:var(--r-card);background:var(--app);box-shadow:var(--e1)}
+.fnd-f{position:relative;border-radius:var(--r-ctl);display:flex;align-items:flex-start;justify-content:flex-start;padding:5px 6px;font:600 10px/1.2 var(--mono);color:var(--ink2);min-width:0}
+.fnd-f-rail{grid-row:1/3;background:var(--sunk);justify-content:center;padding:6px 0}
+.fnd-f-stage{background:var(--sunk) center/cover no-repeat;color:var(--vol-ink)}
+.fnd-f-stage>span{padding:2px 6px;border-radius:var(--r-ctl);background:var(--glass);color:var(--ink)}
+.fnd-f-insp{background:var(--card);flex-direction:column;gap:5px}
+.fnd-f-insp>i{display:block;width:100%;height:6px;border-radius:999px;background:var(--sunk)}
+.fnd-f-foot{grid-column:2/4;background:var(--sunk);align-items:center;padding:0 6px}
+.fnd-f-float{position:absolute;right:calc(var(--fnd-insp) + 18px);top:28px;padding:6px 9px;border-radius:var(--r-ctl);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--e3);font:600 10px/1.2 var(--mono);color:var(--ink)}
+.fnd-f-copilot{position:absolute;left:50%;bottom:32px;translate:-50% 0;width:min(56%,260px);padding:6px 12px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--e3);font:600 10px/1.2 var(--mono);color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fnd-legend{display:grid;gap:calc(4px*var(--y));margin:calc(10px*var(--y)) 0 0;padding:0;list-style:none;font-size:12px;color:var(--ink2)}
+.fnd-legend li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
+.fnd-legend b{font:600 10.5px/1.6 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* —— F4 三层编辑对照 —— */
+.fnd-tier{display:grid;align-content:start;gap:calc(10px*var(--y))}
+.fnd-tier-h{display:grid;gap:4px}
+.fnd-tier-h>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fnd-tier-h b{font-size:13.5px;font-weight:var(--h-w);color:var(--ink)}
+.fnd-tier-h p{margin:0;font-size:11.5px;line-height:1.45;color:var(--ink2)}
+
+/* —— 推导三步与否决门 —— */
+.fnd-steps{display:grid;gap:calc(8px*var(--y));margin:0;padding:0;list-style:none}
+.fnd-steps li{display:grid;grid-template-columns:var(--fnd-id) minmax(0,1fr);gap:10px;align-items:start}
+.fnd-steps li>div{display:grid;gap:2px}
+.fnd-steps b{font-size:12.5px;font-weight:600;color:var(--ink)}
+.fnd-steps span{font-size:11.5px;line-height:1.45;color:var(--ink2)}
+.fnd-gate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(6px*var(--y)) 16px;margin:0;padding:0;list-style:none;counter-reset:gate}
+.fnd-gate li{counter-increment:gate;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:12px;line-height:1.45;color:var(--ink)}
+.fnd-gate li::before{content:counter(gate,decimal-leading-zero);font:600 10.5px/1.75 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+
+@media (max-width:900px){
+  .bento>.fnd-axiom,.bento>.s8,.bento>.s12{grid-column:span 6}
+  .fnd-lv{grid-template-columns:var(--fnd-id) minmax(0,1fr)}
+  .fnd-lv>.fnd-spec{grid-column:2}
+  .fnd-gate{grid-template-columns:minmax(0,1fr)}
+  .fnd-frame{--fnd-insp:30%}
+  .fnd-f-float{right:calc(var(--fnd-insp) + 12px)}
+}

@@ -1,7 +1,7 @@
 import {useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject, type PointerEvent as ReactPointerEvent} from 'react';
 import c from '@core/content/more.json';
 import {streamFrame, clampEffort, effortAt, effortTransform, filterCommands, commandIndex, clampCommandIndex, formatClock, scrubIndex, scrubState, odometerParts, randomOdometer, heatCells, sliceCells, sliceState, blurParts, silverPosition, nextMode, waveIconIndex, createMorphState, morphFrame, createRingsState, ringsFrame, ringsHover, dotsFrame} from '@core/behavior/more.js';
-import {Component, Tool, Segmented, UX, useLanguage, useTheme, toast, AssistantAvatar, AssistantStill, type AssistantMode} from '../ui';
+import {Component, Tool, Segmented, UX, useLanguage, useThemeActions, toast, AssistantAvatar, AssistantStill, type AssistantMode} from '../ui';
 
 type Colors = Record<string, string>;
 type CanvasDraw = (context: CanvasRenderingContext2D, width: number, height: number, time: number, colors: Colors) => void;
@@ -35,7 +35,7 @@ function AssistantSample() {
   </div></>;
 }
 export function More() {
- const {lang, t} = useLanguage(), {setScheme} = useTheme(), translate = useRef(t); translate.current = t;
+ const {lang, t} = useLanguage(), {setScheme} = useThemeActions(), translate = useRef(t); translate.current = t;
  const replies = c.replies as unknown as Reply[];
  const [replyIndex, setReplyIndex] = useState(0), [streamText, setStreamText] = useState(''), [streamDone, setStreamDone] = useState(false);
  const streamRef = useRef<HTMLParagraphElement>(null), replyCursor = useRef(0), activeReply = useRef(0), streamTimer = useRef<ReturnType<typeof setInterval> | null>(null), streamFinished = useRef(false);

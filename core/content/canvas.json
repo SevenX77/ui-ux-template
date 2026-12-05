@@ -537,6 +537,11 @@
     },
     "steps": {
       "gap": "4px"
+    },
+    "legend": {
+      "gap": "14px",
+      "flexWrap": "wrap",
+      "marginTop": "calc(12px*var(--y))"
     }
   },
   "attrs": {
@@ -548,5 +553,12 @@
     "cam",
     "comp",
     "vid"
-  ]
+  ],
+  "legend": {
+    "label": "图例",
+    "code": "代码",
+    "agent": "模型推理",
+    "make": "模型生成",
+    "io": "数据节点"
+  }
 }

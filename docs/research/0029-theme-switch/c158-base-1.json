@@ -1,0 +1,58 @@
+{
+  "browser": "Google Chrome",
+  "version": "158.0.8127.108",
+  "gpu": true,
+  "target": "dist",
+  "rounds": 5,
+  "latency": {
+    "settledFrame": {
+      "n": 30,
+      "median": 388.9,
+      "p95": 486.4,
+      "max": 501.4
+    },
+    "inputToCommit": {
+      "n": 30,
+      "median": 319.4,
+      "p95": 357.8,
+      "max": 360.3
+    },
+    "commitToFrame2": {
+      "n": 30,
+      "median": 81,
+      "p95": 167.8,
+      "max": 169.4
+    },
+    "revealEnd": {
+      "n": 30,
+      "median": 1098.3,
+      "p95": 1201.4,
+      "max": 1217.9
+    },
+    "cssTransitions": {
+      "n": 30,
+      "median": 432,
+      "p95": 433,
+      "max": 435
+    },
+    "revealFps": {
+      "n": 30,
+      "median": 11.1,
+      "p95": 14,
+      "max": 14.8
+    },
+    "revealMaxFrameGap": {
+      "n": 30,
+      "median": 196.5,
+      "p95": 259.7,
+      "max": 261.8
+    }
+  },
+  "stress": [
+    {
+      "gap": 250,
+      "crash": true
+    }
+  ],
+  "errors": []
+}

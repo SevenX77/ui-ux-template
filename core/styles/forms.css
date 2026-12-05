@@ -1,0 +1,68 @@
+/* ========== 表单与检查器（F4 三层编辑，决议 0026、0028）==========
+   这个模块只管“读值与改值”：
+   第一层 直接检查器控件 .insp-*：控件本身就是读数，改了立刻提交，没有编辑模式，也没有保存按钮。
+   第二层 渐进的文字 .prose-edit 与折叠护栏 .guard-fold：只把点中的那一段变成同尺寸的输入框；须有/忌收成一行，点开是锚定的弹出层（样式在 overlays.css）。
+   第三层 事务提交表单 .frm/.fld：只给新建、导入、绑定密钥和需要联合校验的多字段提交用；错误位预留高度，出错不推动下面的内容。
+   所有数值都来自 tokens.css 与 base.css 的变量；模版里不写颜色、尺寸、时长。 */
+:root{--insp-k:96px;--insp-h:36px;--fld-msg:16px}
+
+/* —— 第一层：检查器行 —— */
+.insp-card{display:grid;gap:2px}
+.insp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin-bottom:calc(4px*var(--y))}
+.insp-head>b{font-size:13px;font-weight:var(--h-w);color:var(--ink)}
+.insp-row{display:grid;grid-template-columns:var(--insp-k) minmax(0,1fr) auto;align-items:center;gap:10px;min-height:var(--insp-h);padding:calc(3px*var(--y)) 0}
+.insp-k{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:1.3;color:var(--ink2)}
+.insp-k>span{min-width:0;overflow-wrap:anywhere}
+.insp-ctrl{display:flex;align-items:center;gap:8px;min-width:0}
+.insp-ctrl>.slider{flex:1;min-width:0}
+.insp-val{display:inline-block;min-width:var(--insp-val,4ch);font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.insp-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);padding:0 2px}
+/* 改过 AI 值的小圆点：始终占位，只切换可见，所以出现和消失都不移动任何东西 */
+.insp-override{width:6px;height:6px;border-radius:50%;flex:none;background:var(--signal-ink);visibility:hidden}
+.insp-row[data-override] .insp-override{visibility:visible}
+/* 恢复 AI：同样始终占位；只在改过的行被指向或键盘聚焦时出现（规则 13、24），触屏上改过就一直显示（规则 12） */
+.insp-restore{all:unset;box-sizing:border-box;cursor:pointer;font-size:11px;font-weight:600;line-height:1.3;padding:4px 8px;border-radius:var(--r-ctl);color:var(--ink2);white-space:nowrap;visibility:hidden;transition:background .15s,color .15s}
+.insp-restore:hover{background:var(--sel);color:var(--ink)}
+.insp-row[data-override]:is(:hover,:has(:focus-visible)) .insp-restore{visibility:visible}
+@media (hover:none){.insp-row[data-override] .insp-restore{visibility:visible}}
+
+/* 带单位的数字：步进按钮与等宽数字，宽度固定 */
+.num-field{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:var(--r-ctl);background:var(--sunk)}
+.num-field input{all:unset;box-sizing:border-box;width:5ch;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.num-field button{all:unset;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border-radius:calc(var(--r-ctl) - 2px);font-size:14px;line-height:1;color:var(--ink2);transition:background .15s,color .15s}
+.num-field button:hover{background:var(--sel);color:var(--ink)}
+.num-field button[disabled]{opacity:.35;cursor:not-allowed}
+.num-field[data-focus-within]{box-shadow:inset 0 0 0 1.5px var(--signal-ink)}
+html body .num-field input:focus-visible:focus-visible{outline:none}
+.num-unit{font-size:11px;color:var(--ink2);min-width:3ch}
+
+/* —— 第二层：渐进的文字 —— */
+/* 阅读态和编辑态用同一套字号、行高和内边距；外扩的底色画在文字框外，所以点开前后文字一个像素都不动 */
+.prose-edit{display:block;box-sizing:border-box;width:100%;margin:0;padding:6px 8px;border:0;border-radius:var(--r-ctl);font:inherit;font-size:13px;line-height:var(--lh);letter-spacing:var(--ls);color:var(--ink);background:transparent;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;transition:background .15s}
+div.prose-edit:hover{background:var(--sunk)}
+textarea.prose-edit{background:var(--sunk);resize:none;overflow:hidden;outline:none;box-shadow:inset 0 0 0 1.5px var(--signal-ink);field-sizing:content}
+html body textarea.prose-edit:focus-visible:focus-visible{outline:none}
+.prose-hint{font-size:11px;color:var(--ink2);min-height:var(--fld-msg);margin-top:calc(4px*var(--y))}
+
+/* —— 第二层：折叠的须有 / 忌 —— 一行安静的摘要，点开是锚定的弹出层 */
+.guard-fold{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:4px 8px;border-radius:var(--r-ctl);font-size:12px;line-height:1.3;color:var(--ink2);transition:background .15s,color .15s}
+.guard-fold:hover,.guard-fold[data-pressed]{background:var(--sunk);color:var(--ink)}
+.guard-fold>span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.guard-fold b{font-weight:600;color:var(--ink)}
+.guard-fold>i{flex:none;font-style:normal;color:var(--ink2)}
+.guard-sec{display:grid;gap:6px}
+.guard-sec+.guard-sec{margin-top:calc(10px*var(--y))}
+.guard-tags{display:flex;flex-wrap:wrap;gap:6px;min-height:20px}
+
+/* —— 第三层：事务提交表单 —— */
+.frm{display:grid;gap:calc(10px*var(--y))}
+.fld{display:grid;gap:calc(4px*var(--y))}
+.fld-lbl{font-size:12px;font-weight:600;line-height:1.3;color:var(--ink)}
+.fld-desc{font-size:11.5px;line-height:1.4;color:var(--ink2)}
+.fld-msg{min-height:var(--fld-msg)}
+.fld-err{display:block;font-size:11.5px;line-height:var(--fld-msg);color:var(--bad)}
+.fld .input[aria-invalid=true],.fld .input[data-invalid]{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.frm-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:calc(2px*var(--y))}
+.frm-status{margin-right:auto;min-width:0}
+
+@container (max-width:340px){.insp-row{grid-template-columns:minmax(0,1fr) auto}.insp-row>.insp-ctrl{grid-column:1/-1;grid-row:2}}

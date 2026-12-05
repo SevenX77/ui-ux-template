@@ -1,6 +1,8 @@
 # React template
 
-React 18, TypeScript and Vite render the original design core. This directory owns rendering and application state. Tokens, the five stylesheets, the interaction engine, dictionary, assets and sample content remain in `../../core`. Do not copy them into a project or add design values here.
+Purpose: React applications get the design core as ready components, and the one interactive handbook every stack is checked against is written once, here.
+
+React 18, TypeScript, Vite and `react-aria-components` render the design core. This directory is the single interactive source of truth ([decision 0027](../../docs/decisions/0027-single-source-react-handbook-and-react-aria-headless-core.md)): it owns rendering, application state and every handbook sample, and it also generates the offline single-file handbook `templates/html/ui-handbook.html`. Tokens, stylesheets, the interaction engine, dictionary, assets and sample content remain in `../../core`. `react-aria-components` supplies only keyboard, focus and IME behaviour; every visual value comes from `core/styles/`. Do not copy core files into a project or add design values here.
 
 ## Run
 
@@ -9,10 +11,12 @@ cd templates/react
 npm install
 npm run dev -- --port 5179 --strictPort --host 127.0.0.1
 npm run build
+npm run build:handbook
+npm run verify
 npm run preview
 ```
 
-Open `/` for the handbook and `/starter.html` for the smallest page. Both `dev` and `build` first check that `core/dist` is current. If it is stale, run `python3 core/build.py` from the repository root, then review the generated changes.
+Open `/` for the handbook and `/starter.html` for the smallest page. `build:handbook` writes `../html/ui-handbook.html` with `vite-plugin-singlefile` (`vite.handbook.config.ts`). `dev`, `build` and `build:handbook` first check that `core/dist` is current. If it is stale, run `python3 core/build.py` from the repository root, then review the generated changes.
 
 The starter has one light/dark theme-pair switch and one scope with two cards. `templates/html/starter.html` is the plain HTML equivalent.
 
@@ -29,11 +33,11 @@ Import the public binding from the referenced source, not copied files. For a pr
 
 ```tsx
 import {
-  UIProvider, Scope, Component, useTheme, useLanguage,
+  UIProvider, Scope, Component, useThemeActions, useLanguage,
 } from '../vendor/ui-ux-template/templates/react/src/ui';
 
 function Page() {
-  const {togglePair} = useTheme();
+  const {togglePair} = useThemeActions();
   const {t} = useLanguage();
   return <Scope name="project">
     <Component className="card">
@@ -49,31 +53,25 @@ export default function App() {
 
 Configure the consuming Vite project so `@core` resolves to `vendor/ui-ux-template/core`. Allow that repository path in `server.fs.allow`. Its TypeScript configuration must also map `@core/*` to that core path, enable JSON imports and allow the JavaScript core modules. Use this template's `vite.config.ts` and `tsconfig.json` as the reference. Run the referenced `core/build.py --check` before your own dev/build commands.
 
-Importing `src/ui` loads the generated tokens, all five original stylesheets and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, `ToastHost`, `Loading` (`kind`, `small`), `AssistantAvatar` (`mode`, `label`) and `AssistantStill`. Mount the two hosts if your project uses those overlays.
+Importing `src/ui` loads the generated tokens, every core stylesheet in the `STYLE_ORDER` of `core/build.py` and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. `useTheme()` returns the current scheme with the theme list and actions; a component that only changes the theme reads the stable `setScheme` and `togglePair` from `useThemeActions()`, so a theme change does not re-render it (decision 0029). The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, `ToastHost`, `Loading` (`kind`, `small`), `AssistantAvatar` (`mode`, `label`), `AssistantStill`, the waiting boxes (`Skeleton`, `MediaBox`, `StageWait`, `StatusPill`), `Motion`/`useMotion`/`MotionSwitch`, `LAYER`/`useDismiss`, and the F4 editing bindings of `src/ui/forms.tsx`: `InspectorRow`, `useAiValue`, `commitStatus` and `UnitNumber` (Tier I), `ProseEdit` and `GuardFold` (Tier II). Tier III forms use `react-aria-components` `Form`, `TextField`, `Label`, `Input`, `Text` and `FieldError` with the core `.frm`/`.fld` classes, as the `#foundations` sample shows. `EditForm` and `EditRow` are deprecated (decision 0026) and stay exported only until consumers migrate. Mount the hosts if your project uses those overlays.
 
 `Segmented` renders its own first `.seg-ind`. It accepts either `options`/`value`/`onChange`, or native div props with button children. The core engine, not React code, moves the indicator.
 
 `useSortable(ref, options, dependencies)` binds the one core sorter. With `commit(order)`, the engine restores React's original DOM before returning an array of `{zone, items}`. Convert the element identities to your model IDs and update state. `on()` can update live preview counts during a drag. The hook cleans up when its effect unmounts.
 
-Chinese source strings go through `useLanguage().t()`. Do not maintain a second English dictionary. New design or behavior belongs in core first and must keep the HTML reference working. Follow `core/rules/UI-RULES.md` and decision 0009.
+Chinese source strings go through `useLanguage().t()`. Do not maintain a second English dictionary. New design or behavior belongs in core first. Follow `core/rules/FOUNDATIONS.md`, `core/rules/UI-RULES.md` and decisions 0026 to 0028.
 
 ## Reference samples
 
-All 16 handbook sections render in React, in HTML order: `#terms`, `#schemes`, `#shape`, `#controls`, `#workspace` (Story Forge and motion cards), `#dash`, `#canvas`, `#maps`, `#agents`, `#more`, `#work`, `#table`, `#gallery`, `#daily`, `#values`, and `#refs`. Page chrome (`.bar`, `.rail`, `.pnav`) navigates within React. There is no HTML fallback; phone view embeds this React entry.
+The handbook opens with `#foundations` (00 / FOUNDATIONS: the axioms, the L0–L4 attention ladder, the app frame, an interactive comparison of the F4 three editing tiers and the veto gate), followed by `#terms`, `#schemes`, `#shape`, `#controls`, `#workspace`, `#dash`, `#canvas`, `#maps`, `#agents`, `#more`, `#work`, `#table`, `#gallery`, `#daily`, `#values` and `#refs`. Page chrome (`.bar`, `.rail`, `.pnav`) navigates within React; the phone view embeds this same page, in the dev server, in `dist/` and in the single-file handbook alike.
 
-React owns component/application state, input, DOM measurements and drawing lifetimes. Both stacks read the same `core/content/*.json` and pure policies/geometry/drawing in `core/behavior/`. Gallery items come from `core/dist/gallery.json`. The language provider first commits the source language, then the requested locale before paint, preserving the HTML first-layout behavior.
+## Verify
 
-Implementation is complete; final whole-handbook acceptance is recorded separately in [decision 0017](../../docs/decisions/0017-port-remaining-samples-to-react.md). Do not infer a full parity pass from this sample list.
-
-## Check parity
-
-Install the Chromium build that matches `playwright-core` once per machine; every parity script measures with that build, so runs on any machine compare (decision 0018).
+Install the Chromium build that matches `playwright-core` once per machine (decision 0018), then run the verification:
 
 ```sh
 npx playwright-core install chromium
-npm run parity
+npm run verify
 ```
 
-The command builds React, then starts a repository-root static server and Vite preview. It uses `playwright-core` with that pinned Chromium build, resolved by `parity/browser.mjs`; `CHROME_EXECUTABLE` overrides it for one run, and `results.json` records the browser used. It compares all 16 sections (384 cases) under six themes, Chinese/English, and desktop/phone viewports. It pairs every element by DOM path, compares the specified computed styles (size tolerance: one pixel), saves section screenshots, reports pixel differences, and checks hover/dim/outside-click, live kanban drag, selector movement and language scroll pinning.
-
-Read `parity/report.md` first. Zero style mismatches is the target. A reported exception is not an equivalent pass: read its explanation and effect. Screenshot differences and interaction failures are separate evidence. Raw results and screenshots are under `parity/out/` and are gitignored. A passing build alone does not establish parity. These checks do not cover a real phone. Section-own results, raw unequal pairs and remaining limits are recorded in decision 0017.
+`npm run verify` builds `dist/` and the single-file handbook, then `verify/check.mjs` loads both in real Chromium: `dist/` over a local HTTP server and `templates/html/ui-handbook.html` from `file://`. It checks zero console and page errors, the `ui-template-version` meta, that the single file makes no network request, no horizontal overflow and a visible `#foundations` across all six schemes, `zh`/`en` and 1440/390 widths, rendered `--ink2` contrast, the F4 tier interactions with 0px shifts, status-pill steadiness, the motion switch, the `UX.dismiss` Escape order and the phone preview. Screenshots go to `verify/out/`, which is gitignored. The cross-stack HTML-versus-React parity comparison is retired with the manual HTML handbook (decision 0027); the scripts under `parity/` remain as the pinned-browser helper and as records.

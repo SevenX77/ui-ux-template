@@ -1,12 +1,21 @@
 // Public binding for projects. All design and interaction facts remain in core.
-export {UX, whenSeen, countUp, revealAll} from './core';
+export {UX, whenSeen, countUp, revealAll, Forms, Float} from './core';
 export {transitionLanguage} from '@core/behavior/ux.js';
-export {ThemeProvider, LanguageProvider, UIProvider, useTheme, useLanguage} from './providers';
+export {ThemeProvider, LanguageProvider, UIProvider, useTheme, useThemeActions, useLanguage} from './providers';
 export type {Theme, Language} from './providers';
 export {Scope, Component, Tool, Segmented, useSortable, useIntent, useIndicators, refreshIndicators} from './behavior';
 export type {SortableOrder, SortableOptions} from './behavior';
-export {toast, openModal, closeModal, ModalHost, ToastHost} from './overlays';
+export {toast, openModal, closeModal, ModalHost, ToastHost, DialogHost, Menu, MenuItem, SubMenu, Picker} from './overlays';
+export type {MenuPoint, MenuSide} from './overlays';
+export {usePresence} from './presence';
+export {LAYER, useDismiss} from './dismiss';
+export type {Layer} from './dismiss';
+export {Motion, useMotion, MotionSwitch} from './motion';
+export type {MotionSetting, MotionState} from './motion';
+export {Skeleton, MediaBox, StageWait, StatusPill} from './waiting';
 export {Loading} from './loading';
+export {InspectorRow, UnitNumber, ProseEdit, GuardFold, useAiValue, commitStatus} from './forms';
+export type {CommitStatus, GuardWords} from './forms';
 export {EditForm, EditRow} from './editForm';
 export type {EditFormProps, EditFormState, EditRowProps} from './editForm';
 export type {LoadingKind} from './loading';
