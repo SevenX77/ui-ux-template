@@ -1,6 +1,11 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
 
 /**
+ * @deprecated Since Core 2.0.0. Decision 0026 replaces the one edit form for every group with the F4 three-tier editing
+ * architecture: Tier I direct inspector controls (`InspectorRow`, `useAiValue`, `UnitNumber`), Tier II progressive prose and
+ * popover guardrails (`ProseEdit`, `GuardFold`) and Tier III transactional commit forms. `EditForm` stays exported only until
+ * downstream consumers finish their Wave 3 migration; do not use it in new work.
+ *
  * Edit form (decision 0025, rule 38). A group of values reads as rows of label and value under a head with the group's title and a
  * small Edit icon; pressing it turns the group's editable values into form fields (label over its control) and shows Save and Cancel
  * at the foot; Esc cancels the form only. With `fold` the group is a card of its own (`.cfg`) whose head folds it away; an open form
@@ -33,6 +38,7 @@ export interface EditFormProps {
 
 const PEN = 'M10.5 3.5l2 2M3 13l.6-2.6L10.5 3.5l2 2-6.9 6.9z';
 
+/** @deprecated Since Core 2.0.0: use the F4 three-tier editing bindings of decision 0026 (see the note at the top of this file). */
 export function EditForm({title, state, words, offline, pen = PEN, fold, onEdit, onSave, onCancel, children, className = ''}: EditFormProps) {
   const box = useRef<HTMLDivElement>(null);
   const shown = offline ? 'offline' : state;
@@ -139,6 +145,7 @@ export interface EditRowProps {
   className?: string;
 }
 
+/** @deprecated Since Core 2.0.0: use the F4 three-tier editing bindings of decision 0026 (see the note at the top of this file). */
 export function EditRow({label, extra, tip, children, notes, notesLabel, notesShown, message, className = ''}: EditRowProps) {
   const [notesOpen, setNotesOpen] = useState(false);
   const hasNotes = Array.isArray(notes) ? notes.some(Boolean) : Boolean(notes);

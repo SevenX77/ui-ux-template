@@ -9,7 +9,9 @@
     "prebuild": "python3 ../../core/build.py --check || python ../../core/build.py --check",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "parity": "npm run build && node parity/check.mjs"
+    "prebuild:handbook": "python3 ../../core/build.py --check || python ../../core/build.py --check",
+    "build:handbook": "tsc --noEmit && vite build --config vite.handbook.config.ts",
+    "verify": "npm run build && npm run build:handbook && node verify/check.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

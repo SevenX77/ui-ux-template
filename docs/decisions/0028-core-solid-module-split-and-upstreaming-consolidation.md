@@ -56,3 +56,15 @@ Adjust `--ink2` slightly darker in the three light schemes of `core/tokens/theme
 - A2: `python3 -m unittest discover -s core/tests` passes completely (including `>= 4.5:1` `--ink2` contrast on all 6 schemes × both `--app` and `--card` with zero gap exemptions).
 - A3: `npm run build` and `npm run build:handbook` in `templates/react` pass; real Chromium verification passes `Motion` toggle, `StatusPill` 0px shift, `UX.dismiss` Escape stack, and the new `00 / FOUNDATIONS` section across themes, locales and viewports.
 - A4: Once this PR merges, stale PR #5 (`feat/upstreaming-v1-9`) is closed and its local worktree cleaned up.
+
+## Application record
+
+Wave 0 applied these decisions on `feat/foundations-v2` (2026-12-05). Where the implementation departs from the wording above or from the Wave 0 brief, the reason is recorded here:
+
+1. **Cascade order.** `STYLE_ORDER` in `core/build.py` is `base, forms, overlays, nav, scenes, more, sf, data, advanced`. The five existing stylesheets keep the relative order they have always cascaded in (`base, scenes, more, sf, data`), so the split changes no existing rendering; the new modules sit after the frame (`forms`, `overlays`, `nav`) and last (`advanced`). Existing menu, modal and picker rules stay in `base.css` for now; Waves 1–2 move them into their owning modules.
+2. **Popover layer.** `UX.LAYER` gains `popover: 35` between `modal` and `menu`, so F2's `menu > popover > modal > drawer` order exists in the engine.
+3. **Form helpers.** `core/behavior/forms.js` exports its own `Forms` object (`imeSafe`, `autoResize`, `commitLater`, `COMMIT_MS`) instead of adding methods to `UX`, so `ux.js` stays the single owner of the `UX` object.
+4. **Overlay surface.** `overlays.css` uses the existing `--glass` token (no `--glass-hi` token exists) with `blur(22px) saturate(160%)` and elevation `--e4`; it draws no 1px outline, because rule 4 allows no line for that job.
+5. **UI rules.** `core/rules/UI-RULES.md` gains rule 39 under `F3` and rule 40 under `F10`, restating Foundations F3 and F10, so every foundation `F1`–`F10` has a heading.
+6. **Verification browser.** `templates/react/verify/check.mjs` launches the pinned Chromium with `--disable-gpu`: on an Intel Mac its headless GPU path stalled the handbook's main thread with and without the new section; software compositing renders the same CSS.
+7. **InlineEdit omission.** The superseded parts of [decision 0023](0023-upstream-callback-and-casting-patterns-and-ui-rules-v013.md) are struck through in place.

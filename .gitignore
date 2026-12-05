@@ -5,3 +5,4 @@ templates/react/parity/out/
 .worktrees/
 .claude/verification-story-forge/
 __pycache__/
+templates/react/verify/out/

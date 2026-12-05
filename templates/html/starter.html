@@ -5,53 +5,81 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Core HTML starter</title>
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../core/dist/tokens.css">
-  <link rel="stylesheet" href="../../core/styles/base.css">
-  <link rel="stylesheet" href="../../core/styles/scenes.css">
-  <link rel="stylesheet" href="../../core/styles/more.css">
-  <link rel="stylesheet" href="../../core/styles/sf.css">
-  <link rel="stylesheet" href="../../core/styles/data.css">
+  <!-- One stylesheet carries every token and core style (decision 0027 D1); no React and no build step. -->
+  <link rel="stylesheet" href="../../core/dist/studio.css">
 </head>
 <body>
   <div class="bar">
     <div class="bar-in" data-scope="bar" data-dim="none" data-cmp data-nofocus>
-      <div class="seg" id="theme" role="group" aria-label="配色方案"></div>
+      <div class="seg" id="theme" role="group" aria-label="配色方案"><i class="seg-ind"></i></div>
+      <span class="sep"></span>
+      <div class="seg" id="lang" role="group" aria-label="语言"><i class="seg-ind"></i><button type="button" data-lang="zh" class="on">中</button><button type="button" data-lang="en">EN</button></div>
     </div>
   </div>
   <main id="page">
     <section class="wrap sec">
-      <div class="sec-h"><div><div class="k">CORE / STARTER</div><h1>按需出现。</h1></div><p>一个设计核心，所有技术栈共用。</p></div>
+      <div class="sec-h"><div><div class="k">CORE / STARTER</div><h1 data-t>按需出现。</h1></div><p data-t>一个设计核心，所有技术栈共用。</p></div>
       <div class="bento" data-scope="starter">
-        <article class="card s6" data-cmp>
-          <h2>任务</h2><p class="sm mute">移入后显示工具，并让同一表面的其他组件变暗。</p>
-          <button class="btn sec2 sm" data-tool>打开</button>
+        <article class="card s7" data-cmp id="inspector">
+          <div class="insp-card">
+            <div class="insp-head"><b data-t>镜头参数</b><span class="tag status-pill" id="saved"><i class="dotc wait"></i><b data-t>就绪</b></span></div>
+            <div class="insp-row" data-row="shot">
+              <span class="insp-k"><i class="insp-override"></i><span data-t>景别</span></span>
+              <div class="insp-ctrl"><div class="seg" data-seg role="group"><i class="seg-ind"></i><button type="button" data-v="近景" data-t>近景</button><button type="button" data-v="中景" class="on" data-t>中景</button><button type="button" data-v="全景" data-t>全景</button></div></div>
+              <button type="button" class="insp-restore" data-t>恢复 AI</button>
+            </div>
+            <div class="insp-row" data-row="warmth">
+              <span class="insp-k"><i class="insp-override"></i><span data-t>色温</span></span>
+              <div class="insp-ctrl"><input class="slider" type="range" min="-5" max="5" step="1" value="1" aria-label="色温"><output class="insp-val">1</output></div>
+              <button type="button" class="insp-restore" data-t>恢复 AI</button>
+            </div>
+            <div class="insp-row" data-row="subs">
+              <span class="insp-k"><i class="insp-override"></i><span data-t>字幕</span></span>
+              <div class="insp-ctrl"><button type="button" class="switch" role="switch" aria-checked="true" aria-label="字幕"></button></div>
+              <button type="button" class="insp-restore" data-t>恢复 AI</button>
+            </div>
+          </div>
+          <p class="note" data-t>改动立刻提交，没有编辑模式和保存按钮；改过 AI 值的行出现小圆点和「恢复 AI」。</p>
         </article>
-        <article class="card s6" data-cmp data-nofocus>
-          <h2>摘要</h2><p class="sm mute">展示组件只增加阴影，不占用注意力。</p>
+        <article class="card s5" data-cmp>
+          <div class="lab" data-t>按钮与动画级别</div>
+          <div class="row"><button type="button" class="btn sm" data-t>生成</button><button type="button" class="btn sec2 sm" data-t>预览</button><button type="button" class="btn ghost sm" data-t>取消</button></div>
+          <div class="insp-row"><span class="insp-k"><span data-t>动画级别</span></span><div class="insp-ctrl"><button type="button" class="switch" role="switch" aria-checked="true" aria-label="动画级别" id="mtSwitch"></button><span class="sm" data-t id="mtName">自动流畅</span></div></div>
+          <p class="note" data-t>性能优先时磨砂玻璃换成不透明底色，无尽的装饰动画停住；切回自动流畅立即恢复。</p>
         </article>
       </div>
     </section>
   </main>
   <script type="module">
-    import {UX} from '../../core/behavior/ux.js';
+    import {UX, transitionLanguage} from '../../core/behavior/ux.js';
+    import {Motion} from '../../core/behavior/motion.js';
+    import {Forms} from '../../core/behavior/forms.js';
+    import {LANG, tr, useDictionary} from '../../core/i18n/i18n.js';
 
     const root=document.documentElement;
-    const themes=await fetch('../../core/tokens/themes.json').then(response=>{
-      if(!response.ok)throw new Error('Cannot load core themes');
-      return response.json();
+    const load=path=>fetch(path).then(response=>{if(!response.ok)throw new Error('Cannot load '+path);return response.json()});
+    const [themes,dictionary]=await Promise.all([load('../../core/tokens/themes.json'),load('../../core/dist/dictionary.json')]);
+    useDictionary(dictionary);
+
+    /* Language: every [data-t] keeps its Chinese source text and shows its dictionary entry in English. */
+    const texts=[...document.querySelectorAll('[data-t]')].map(el=>[el,el.textContent]);
+    const labels=[...document.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')]);
+    const paint=()=>{texts.forEach(([el,zh])=>{el.textContent=tr(zh)});labels.forEach(([el,zh])=>el.setAttribute('aria-label',tr(zh)))};
+    const langs=document.getElementById('lang');
+    langs.addEventListener('click',e=>{
+      const button=e.target.closest('[data-lang]');if(!button||button.dataset.lang===LANG.cur)return;
+      transitionLanguage(()=>{LANG.cur=button.dataset.lang;root.lang=LANG.cur;langs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===button));paint()});
     });
+
+    /* Theme pair: the default scheme and its pair, switched with the shared view transition. */
     const initial=themes.themes.find(theme=>theme.id===themes.default);
     const pair=[initial,themes.themes.find(theme=>theme.id===initial.pair)];
     const group=document.getElementById('theme');
-    const select=id=>{
-      root.dataset.scheme=id;
-      group.querySelectorAll('button').forEach(button=>button.classList.toggle('on',button.dataset.scheme===id));
-    };
+    const select=id=>{root.dataset.scheme=id;group.querySelectorAll('button').forEach(button=>button.classList.toggle('on',button.dataset.scheme===id))};
     pair.forEach(theme=>{
       const button=document.createElement('button');
       button.type='button';button.dataset.scheme=theme.id;button.textContent=theme.name.zh;
+      texts.push([button,theme.name.zh]);
       button.addEventListener('click',()=>{
         if(root.dataset.scheme===theme.id)return;
         const apply=()=>select(theme.id);
@@ -61,6 +89,28 @@
       group.append(button);
     });
     select(initial.id);
+
+    /* F4 tier I: the control is the reading; a change commits after a short pause and marks the row as overridden. */
+    const ai={shot:'中景',warmth:'1',subs:'true'};
+    const pill=document.getElementById('saved'),pillDot=pill.querySelector('i'),pillText=pill.querySelector('b');
+    const setPill=(state,zh)=>{pillDot.className='dotc '+state;texts.find(([el])=>el===pillText)[1]=zh;pillText.textContent=tr(zh)};
+    const commit=Forms.commitLater(()=>setPill('on','已保存'));
+    const rows={
+      shot:{row:document.querySelector('[data-row=shot]'),get(){return this.row.querySelector('.seg .on').dataset.v},set(v){this.row.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}},
+      warmth:{row:document.querySelector('[data-row=warmth]'),get(){return this.row.querySelector('input').value},set(v){this.row.querySelector('input').value=v;this.row.querySelector('output').textContent=v}},
+      subs:{row:document.querySelector('[data-row=subs]'),get(){return this.row.querySelector('.switch').getAttribute('aria-checked')},set(v){this.row.querySelector('.switch').setAttribute('aria-checked',v)}},
+    };
+    const changed=key=>{const r=rows[key];r.row.toggleAttribute('data-override',r.get()!==ai[key]);setPill('wait','保存中');commit.push(key)};
+    rows.shot.row.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rows.shot.set(b.dataset.v);changed('shot')});
+    rows.warmth.row.querySelector('input').addEventListener('input',e=>{rows.warmth.set(e.target.value);changed('warmth')});
+    rows.subs.row.querySelector('.switch').addEventListener('click',()=>{rows.subs.set(rows.subs.get()==='true'?'false':'true');changed('subs')});
+    Object.entries(rows).forEach(([key,r])=>r.row.querySelector('.insp-restore').addEventListener('click',()=>{r.set(ai[key]);changed(key)}));
+
+    /* Motion level: Auto or Performance first (rule 36). */
+    const sw=document.getElementById('mtSwitch'),name=document.getElementById('mtName');
+    const show=m=>{sw.setAttribute('aria-checked',String(m.setting==='auto'));const zh=m.setting==='auto'?'自动流畅':'性能优先';texts.find(([el])=>el===name)[1]=zh;name.textContent=tr(zh)};
+    show(Motion.init());Motion.subscribe(show);
+    sw.addEventListener('click',()=>Motion.set(Motion.get().setting==='auto'?'lite':'auto'));
   </script>
 </body>
 </html>

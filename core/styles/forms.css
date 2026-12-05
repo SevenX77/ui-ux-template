@@ -62,6 +62,7 @@ html body textarea.prose-edit:focus-visible:focus-visible{outline:none}
 .fld-msg{min-height:var(--fld-msg)}
 .fld-err{display:block;font-size:11.5px;line-height:var(--fld-msg);color:var(--bad)}
 .fld .input[aria-invalid=true],.fld .input[data-invalid]{box-shadow:inset 0 0 0 1.5px var(--bad)}
-.frm-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:calc(2px*var(--y))}
+.frm-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:calc(2px*var(--y))}
+.frm-status{margin-right:auto;min-width:0}
 
 @container (max-width:340px){.insp-row{grid-template-columns:minmax(0,1fr) auto}.insp-row>.insp-ctrl{grid-column:1/-1;grid-row:2}}

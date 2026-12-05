@@ -4,6 +4,7 @@ import chrome from '@core/content/chrome.json';
 import {UIProvider, ModalHost, ToastHost, UX, revealAll, refreshIndicators} from './ui';
 import {PageChrome} from './chrome';
 import {Hero} from './hero';
+import {Foundations} from './samples/foundations';
 import {Schemes, Shape, Controls} from './samples/found';
 import {Dashboard, Work} from './samples/dash-work';
 import {Table, Gallery} from './samples/data';
@@ -31,7 +32,7 @@ function Handbook() {
     refreshIndicators();
     return () => {delete window.UX;};
   }, []);
-  return <><PageChrome /><main id="page"><Hero /><Terms /><Schemes /><Shape /><Controls /><Workspace /><Dashboard /><Canvas /><Maps /><Agents /><More /><Work /><Table /><Gallery /><Daily /><Values /><Refs /></main><ModalHost /><ToastHost /></>;
+  return <><PageChrome /><main id="page"><Hero /><Foundations /><Terms /><Schemes /><Shape /><Controls /><Workspace /><Dashboard /><Canvas /><Maps /><Agents /><More /><Work /><Table /><Gallery /><Daily /><Values /><Refs /></main><ModalHost /><ToastHost /></>;
 }
 // #nodeName is required for HTML parity; prevent its window named property from
 // masquerading as window.nodeName in React's delegated event path.

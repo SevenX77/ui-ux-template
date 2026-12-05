@@ -1,5 +1,5 @@
 // Public binding for projects. All design and interaction facts remain in core.
-export {UX, whenSeen, countUp, revealAll} from './core';
+export {UX, whenSeen, countUp, revealAll, Forms, Float} from './core';
 export {transitionLanguage} from '@core/behavior/ux.js';
 export {ThemeProvider, LanguageProvider, UIProvider, useTheme, useLanguage} from './providers';
 export type {Theme, Language} from './providers';
@@ -14,6 +14,8 @@ export {Motion, useMotion, MotionSwitch} from './motion';
 export type {MotionSetting, MotionState} from './motion';
 export {Skeleton, MediaBox, StageWait, StatusPill} from './waiting';
 export {Loading} from './loading';
+export {InspectorRow, UnitNumber, ProseEdit, GuardFold, useAiValue, commitStatus} from './forms';
+export type {CommitStatus, GuardWords} from './forms';
 export {EditForm, EditRow} from './editForm';
 export type {EditFormProps, EditFormState, EditRowProps} from './editForm';
 export type {LoadingKind} from './loading';

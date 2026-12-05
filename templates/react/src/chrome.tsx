@@ -3,6 +3,10 @@ import chrome from '@core/content/chrome.json';
 import {useLanguage, useTheme, useIndicators} from './ui';
 import {UX} from './ui/core';
 
+// The phone preview loads this same page: the dev server's index.html, dist/index.html or the single-file ui-handbook.html.
+// A page opened from a file has the opaque origin "null", which postMessage cannot name, so it addresses the frame by '*'.
+const frameOrigin = () => location.origin === 'null' ? '*' : location.origin;
+
 export function PageChrome() {
   const {t, lang, setLanguage} = useLanguage();
   const {scheme, themes, setScheme} = useTheme();
@@ -35,7 +39,7 @@ export function PageChrome() {
     const resize = () => {if (shell.current) shell.current.style.height = Math.min(chrome.phone.heightCap, innerHeight - chrome.phone.heightInset) + 'px';};
     resize(); addEventListener('resize', resize); return () => removeEventListener('resize', resize);
   }, [phone]);
-  useEffect(() => {frame.current?.contentWindow?.postMessage({scheme, lang, dim}, location.origin);}, [scheme, lang, phone, dim]);
+  useEffect(() => {frame.current?.contentWindow?.postMessage({scheme, lang, dim}, frameOrigin());}, [scheme, lang, phone, dim]);
   useEffect(() => {
     if (!embed) return;
     const receive = (event: MessageEvent) => {if (event.source !== parent || event.origin !== location.origin) return; const message = event.data || {}; if (message.scheme) setScheme(message.scheme); if (message.lang) setLanguage(message.lang, true); if (message.dim !== undefined && message.dim !== UX.dimOthers()) {UX.dimOthers(message.dim); setDim(message.dim);} if (message.go) goTo(message.go);};
@@ -50,6 +54,6 @@ export function PageChrome() {
     </div></div>
     <nav className="rail" id="rail" aria-label={t('目录')} data-scope="chrome" data-dim="none" data-cmp="" data-nofocus="">{links(true)}</nav>
     <div className={'pnav' + (open ? ' open' : '')} id="pnav"><div className="pnav-list" id="pnavL">{links(false)}</div><button className="pnav-b" id="pnavB" onClick={() => setOpen(!open)}><i /><span id="pnavT">{t(chrome.nav.find(([id]) => id === active)?.[1] || '目录')}</span></button></div>
-    <div className="device" id="device"><nav className="device-nav" id="devNav" aria-label={t('目录')}><div className="xs mute">390 × 844</div>{chrome.nav.map(([id, name]) => <a key={id} data-go={id} onClick={() => frame.current?.contentWindow?.postMessage({go: id}, location.origin)}>{t(name)}</a>)}</nav><div className="device-shell" id="devShell" ref={shell}>{phone && <iframe id="devFrame" ref={frame} title="Phone view" onLoad={() => frame.current?.contentWindow?.postMessage({scheme, lang, dim}, location.origin)} src={`./index.html#embed=1&scheme=${scheme}&lang=${lang}`} />}</div></div>
+    <div className="device" id="device"><nav className="device-nav" id="devNav" aria-label={t('目录')}><div className="xs mute">390 × 844</div>{chrome.nav.map(([id, name]) => <a key={id} data-go={id} onClick={() => frame.current?.contentWindow?.postMessage({go: id}, frameOrigin())}>{t(name)}</a>)}</nav><div className="device-shell" id="devShell" ref={shell}>{phone && <iframe id="devFrame" ref={frame} title="Phone view" onLoad={() => frame.current?.contentWindow?.postMessage({scheme, lang, dim}, frameOrigin())} src={`${location.pathname}#embed=1&scheme=${scheme}&lang=${lang}`} />}</div></div>
   </>;
 }
