@@ -2,7 +2,10 @@
  * Loads the built React handbook (dist/, over HTTP) and the generated single-file templates/html/ui-handbook.html (from file://),
  * then checks: zero console and page errors, the template version, no horizontal overflow and a visible #foundations across
  * every scheme, zh/en and 1440/390 widths, --ink2 contrast as rendered, the F4 three-tier interactions with 0px shifts,
- * status-pill steadiness, the motion switch and the layered Escape order of UX.dismiss. Screenshots go to verify/out/.
+ * status-pill steadiness, the motion switch, the layered Escape order of UX.dismiss, and rapid theme and language switching
+ * by real mouse clicks (decision 0029): no renderer crash, no error, and the last click wins. The rapid pass also runs in the
+ * installed stable Chrome (CHROME_STABLE, or the default macOS path) when one is present, because the Chrome 158 crash it guards
+ * against does not reproduce in the pinned build; a missing stable Chrome is reported as SKIP. Screenshots go to verify/out/.
  * The browser is Playwright's pinned Chromium build (decision 0018). Exit code 0 only when every check passes. */
 import {createServer} from 'node:http';
 import {readFile, mkdir, stat} from 'node:fs/promises';
@@ -28,6 +31,10 @@ const SPEC = Object.freeze({
   shiftTolerance: 1,
   ink2Contrast: 4.5,
   commitWait: 700,
+  rapidGaps: [250, 120, 50],
+  rapidClicks: 13,
+  paintTransitions: 12, // the six theme cards keep their transitions (decision 0029 D4); 432 ran before it
+  settleTimeout: 8000,
   shots: [['prism', 1440], ['aurora', 1440], ['pure', 1440], ['neon', 1440], ['prism', 390], ['aurora', 390]],
 });
 
@@ -202,6 +209,80 @@ async function engine(page, target) {
   pass(`${target} UX.dismiss closes one layer per Escape in order`, order.join('>') === 'menu>popover>modal>drawer', order.join('>'));
 }
 
+// Rapid switching (decision 0029): real-coordinate clicks on the bar, the last of which must win, with no crash and no error.
+const VT_RUNNING = "document.getAnimations().some(a => a.effect?.pseudoElement?.startsWith('::view-transition'))";
+async function rapid(page, target) {
+  await page.setViewportSize(SPEC.viewports[0]);
+  await page.evaluate(() => scrollTo(0, 0));
+  // The bar re-centres when the language changes its labels, so each click aims at the button where it is now.
+  const selector = key => SPEC.languages.includes(key) ? `.seg button[data-l=${key}]` : `#barT button[data-s=${key}]`;
+  const click = async key => {const box = await page.locator(selector(key)).boundingBox(); await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);};
+  let crashed = false;
+  page.once('crash', () => {crashed = true;});
+  // Settled means the expected state holds, and still holds after a pause, so a late replayed click cannot pass unseen.
+  const holds = (scheme, lang) => page.waitForFunction(`document.documentElement.dataset.scheme === ${JSON.stringify(scheme)} && document.documentElement.lang === ${JSON.stringify(lang)} && !(${VT_RUNNING})`, null, {timeout: SPEC.settleTimeout}).then(() => true, () => false);
+  const settle = async (scheme, lang) => await holds(scheme, lang) && (await page.waitForTimeout(SPEC.commitWait), await holds(scheme, lang));
+  const run = async (label, sequence, gap) => {
+    const before = errors.length;
+    let scheme = await page.evaluate(() => document.documentElement.dataset.scheme), lang = await page.evaluate(() => document.documentElement.lang);
+    for (const key of sequence) {
+      if (crashed) break;
+      await click(key).catch(() => {});
+      if (SPEC.languages.includes(key)) {
+        lang = key;
+        // A language change re-centres the bar by about 19px. Like a person, the next click aims at the bar as it is shown,
+        // so it waits until the language has applied; theme clicks between language clicks stay rapid.
+        await page.waitForFunction(`document.documentElement.lang === ${JSON.stringify(key)}`, null, {timeout: SPEC.settleTimeout}).catch(() => {});
+      } else scheme = key;
+      await page.waitForTimeout(gap);
+    }
+    const settled = !crashed && await settle(scheme, lang);
+    const final = crashed ? 'crashed' : await page.evaluate(() => `${document.documentElement.dataset.scheme}/${document.documentElement.lang}`);
+    pass(`${target} ${label}: no crash, no error, last click wins`, !crashed && settled && errors.length === before, `want ${scheme}/${lang}, got ${final}`);
+    return !crashed;
+  };
+  // One click: the theme change starts no colour transitions, and the bar's indicator still slides (rule 19).
+  // Sampled one frame after the scheme changes: the view transition first captures the old page, which takes a while here.
+  const changed = page.evaluate(`new Promise(done => new MutationObserver((_, o) => {o.disconnect(); requestAnimationFrame(() => {
+    const t = document.getAnimations().filter(a => a instanceof CSSTransition);
+    done({paint: t.filter(a => /color|background|shadow|border|outline|fill|stroke/.test(a.transitionProperty)).length,
+      slide: t.some(a => a.effect?.target?.matches('#barT>.seg-ind') && a.transitionProperty === 'transform')});
+  });}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-scheme']}))`);
+  await click('neon');
+  const motion = await changed;
+  pass(`${target} a theme click runs no colour transitions and keeps the indicator slide`, motion.paint <= SPEC.paintTransitions && motion.slide, JSON.stringify(motion));
+  await settle('neon', await page.evaluate(() => document.documentElement.lang));
+  const themes = Array.from({length: SPEC.rapidClicks}, (_, i) => SPEC.schemes[(i + 1) % SPEC.schemes.length]);
+  const mixed = Array.from({length: SPEC.rapidClicks}, (_, i) => i % 3 === 2 ? SPEC.languages[(i / 3 | 0) % 2 ? 0 : 1] : SPEC.schemes[(i + 2) % SPEC.schemes.length]);
+  for (const gap of SPEC.rapidGaps) if (!await run(`rapid theme clicks every ${gap}ms`, themes, gap)) return;
+  for (const gap of SPEC.rapidGaps) if (!await run(`rapid theme and language clicks every ${gap}ms`, mixed, gap)) return;
+  // Lite motion applies a theme at once, with no view transition.
+  await page.evaluate(() => {document.documentElement.dataset.motion = 'lite';});
+  await click('ember');
+  const lite = await page.evaluate(`({scheme: document.documentElement.dataset.scheme, transition: ${VT_RUNNING}})`);
+  await run('rapid theme clicks under lite motion every 50ms', themes, 50);
+  pass(`${target} lite motion switches the theme at once with no view transition`, lite.scheme === 'ember' && !lite.transition, JSON.stringify(lite));
+  await page.evaluate(() => {document.documentElement.dataset.motion = 'full';});
+  await click(SPEC.languages[0]);
+  await settle(await page.evaluate(() => document.documentElement.dataset.scheme), SPEC.languages[0]);
+}
+
+async function stable(targets) {
+  const file = process.env.CHROME_STABLE || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  try {await stat(file);} catch {console.log(`SKIP  rapid switching in stable Chrome: none at ${file}`); return;}
+  const real = await chromium.launch({executablePath: file});
+  try {
+    for (const [target, base] of targets) {
+      const context = await real.newContext({viewport: SPEC.viewports[0], reducedMotion: 'no-preference'});
+      const page = await context.newPage();
+      watch(page, `stable ${target}`);
+      await open(page, base);
+      await rapid(page, `Chrome ${real.version()} ${target}`);
+      await context.close().catch(() => {});
+    }
+  } finally {await real.close();}
+}
+
 async function phone(page, target) {
   await page.setViewportSize({width: 1440, height: 1080});
   await page.locator('[data-dev=phone]').click();
@@ -268,9 +349,12 @@ try {
     await tierThree(page, target);
     await engine(page, target);
     await phone(page, target);
+    await open(page, base, {scheme: 'prism', lang: 'zh'});
+    await rapid(page, target);
     await context.close();
   }
   await starter(`http://127.0.0.1:${repo.address().port}/templates/html/starter.html`);
+  await stable(targets);
 } catch (error) {
   pass('verification ran to completion', false, error.stack || String(error));
 } finally {

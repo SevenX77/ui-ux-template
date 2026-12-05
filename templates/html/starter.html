@@ -82,9 +82,8 @@
       texts.push([button,theme.name.zh]);
       button.addEventListener('click',()=>{
         if(root.dataset.scheme===theme.id)return;
-        const apply=()=>select(theme.id);
-        if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)UX.transition(apply);
-        else apply();
+        /* UX.transition applies at once when no view transition can run; UX.retheme starts no colour transitions. */
+        UX.transition(()=>UX.retheme(()=>select(theme.id)));
       });
       group.append(button);
     });

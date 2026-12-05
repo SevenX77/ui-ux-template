@@ -1,5 +1,5 @@
-"""Decisions 0023, 0026 and 0028 guards: version, Foundations and rules, the Core 2.0.0 module split, LF line endings,
-and the CSS facts rules 32 to 37 rely on."""
+"""Decisions 0023, 0026, 0028 and 0029 guards: version, Foundations and rules, the Core 2.0.0 module split, LF line endings,
+the CSS facts rules 32 to 37 rely on, and crash-safe theme switching."""
 import json
 import re
 from pathlib import Path
@@ -144,6 +144,30 @@ class CssTests(unittest.TestCase):
         base = self.css("base.css")
         self.assertIn(":root[data-motion=lite],[data-motion=lite] [data-scheme]{--glass:var(--raise)}", base)
         self.assertIn("backdrop-filter:none!important", base)
+
+
+
+class ThemeSwitchTests(unittest.TestCase):
+    """Decision 0029: Chrome 158 crashes the renderer when skipTransition() runs while the theme reveal animates."""
+
+    def sources(self):
+        yield from sorted((CORE / "behavior").glob("*.js"))
+        yield from sorted((ROOT / "templates" / "react" / "src").rglob("*.ts*"))
+        yield ROOT / "templates" / "html" / "starter.html"
+
+    def test_nothing_calls_skip_transition(self):
+        for path in self.sources():
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertIsNone(re.search(r"\.skipTransition\s*\(", path.read_text(encoding="utf-8")))
+
+    def test_transition_ends_by_finishing_its_animations(self):
+        ux = (CORE / "behavior" / "ux.js").read_text(encoding="utf-8")
+        self.assertIn("pseudoElement?.startsWith('::view-transition'))try{a.finish()}", ux)
+        self.assertRegex(ux, r"const instant=\(\)=>!document\.startViewTransition\|\|active\|\|")
+
+    def test_retheme_turns_transitions_off_except_selection_geometry(self):
+        base = (CORE / "styles" / "base.css").read_text(encoding="utf-8")
+        self.assertIn(".ux-retheme,.ux-retheme :not(.seg-ind,.th),.ux-retheme ::before,.ux-retheme ::after{transition:none!important}", base)
 
 
 if __name__ == "__main__":

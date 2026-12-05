@@ -1,0 +1,72 @@
+{
+  "browser": "Google Chrome",
+  "version": "158.0.8127.108",
+  "gpu": true,
+  "target": "dist",
+  "rounds": 5,
+  "latency": {
+    "settledFrame": {
+      "n": 30,
+      "median": 335.3,
+      "p95": 442.2,
+      "max": 454.9
+    },
+    "inputToCommit": {
+      "n": 30,
+      "median": 260,
+      "p95": 302.6,
+      "max": 305.9
+    },
+    "commitToFrame2": {
+      "n": 30,
+      "median": 77.7,
+      "p95": 167.5,
+      "max": 209.2
+    },
+    "revealEnd": {
+      "n": 30,
+      "median": 728.1,
+      "p95": 868.6,
+      "max": 999
+    },
+    "cssTransitions": {
+      "n": 30,
+      "median": 3,
+      "p95": 4,
+      "max": 5
+    },
+    "revealFps": {
+      "n": 30,
+      "median": 26.7,
+      "p95": 42.9,
+      "max": 43.7
+    },
+    "revealMaxFrameGap": {
+      "n": 30,
+      "median": 130.4,
+      "p95": 152.6,
+      "max": 194.4
+    }
+  },
+  "stress": [
+    {
+      "gap": 250,
+      "last": "aurora",
+      "final": "aurora",
+      "settled": true
+    },
+    {
+      "gap": 120,
+      "last": "aurora",
+      "final": "aurora",
+      "settled": true
+    },
+    {
+      "gap": 50,
+      "last": "aurora",
+      "final": "aurora",
+      "settled": true
+    }
+  ],
+  "errors": []
+}

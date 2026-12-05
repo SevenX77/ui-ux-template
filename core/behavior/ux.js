@@ -220,21 +220,50 @@ const UX=(()=>{
       host.querySelectorAll(o.item).forEach(el=>{const a=flips.get(el);if(a){a.cancel();flips.delete(el)}});
     };
   }
-  /* 整页转场期间，浏览器把所有点击都交给 <html>。按下时立刻结束转场，抬手时把点击补发给鼠标下的真实元素 */
+  /* 整页转场期间，浏览器把所有点击都交给 <html>。按下时让转场动画立刻播完（不调用 skipTransition：Chrome 158 在揭幕动画进行中调用它会让渲染进程崩溃），抬手时把点击补发给鼠标下的真实元素。
+     同一时刻只有一个转场：转场进行中、动效为 lite 或系统要求减少动效时，直接同步执行更新 */
   const html=document.documentElement;let active=null,eaten=false;
-  function transition(fn){const t=document.startViewTransition(fn);active=t;t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{if(active===t)active=null});return t}
-  document.addEventListener('pointerdown',e=>{if(!active)return;eaten=e.target===html;active.skipTransition()},true);
+  const finishTransitionAnimations=()=>document.getAnimations().forEach(a=>{if(a.effect?.pseudoElement?.startsWith('::view-transition'))try{a.finish()}catch{}});
+  const instant=()=>!document.startViewTransition||active||html.dataset.motion==='lite'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function transition(fn){
+    if(instant()){fn();const ready=Promise.reject(new Error('no view transition'));ready.catch(()=>{});return {ready,updateCallbackDone:Promise.resolve(),finished:Promise.resolve(),skipTransition(){}}}
+    const t=document.startViewTransition(fn);active=t;t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{if(active===t)active=null});return t;
+  }
+  /* 换主题：令牌一变，几百个元素的颜色、背景、阴影过渡会同时启动，揭幕期间每帧重算样式。更新时给 <html> 加 ux-retheme 关掉过渡，新颜色直接到位
+     （随选择移动的滑块和主题卡片除外，见 base.css）；等揭幕转场播完、再过两帧才移除，移除引起的那次重算落在画面静止之后，不和揭幕抢帧 */
+  const nextFrame=()=>new Promise(requestAnimationFrame);let rethemes=0;
+  function retheme(fn){
+    const n=++rethemes,t=active;html.classList.add('ux-retheme');
+    try{fn()}finally{(t?t.finished.catch(()=>{}):Promise.resolve()).then(nextFrame).then(nextFrame).then(()=>{if(n===rethemes)html.classList.remove('ux-retheme')})}
+  }
+  /* 补发的点击按顺序排队。转场一结束，就按此刻的画面给队里每个点击定下目标元素（用户瞄准的是转场里看到的画面，
+     不是前面的补发改过之后的布局），再按顺序补发；前一次补发若又开启转场，就让它的动画立刻播完再补发下一次。
+     队列没清空时新来的点击也进队，不插到前面，最后一次点击总是生效 */
+  const queue=[];let draining=false;
+  const idle=()=>nextFrame().then(()=>{if(!active)return;const t=active;t.ready.then(finishTransitionAnimations,()=>{});return t.finished.catch(()=>{}).then(idle)});
+  const replay=q=>{
+    const el=q.el;if(!el||el===html||!el.isConnected)return;
+    const o={bubbles:true,cancelable:true,clientX:q.x,clientY:q.y,pointerId:q.id,pointerType:q.type,isPrimary:true};
+    el.dispatchEvent(new PointerEvent('pointerdown',o));
+    if(el.matches('input,textarea,[contenteditable]'))el.focus();
+    el.dispatchEvent(new PointerEvent('pointerup',o));
+    el.dispatchEvent(new MouseEvent('click',o));
+  };
+  async function drain(){
+    draining=true;
+    while(queue.length){await idle();queue.forEach(q=>{if(!q.el)q.el=document.elementFromPoint(q.x,q.y)});replay(queue.shift())}
+    draining=false;
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!e.isTrusted||!active&&!draining)return;
+    if(active)finishTransitionAnimations();
+    eaten=e.target===html||draining;
+    if(eaten&&e.target!==html){e.stopPropagation();e.preventDefault()}
+  },true);
   document.addEventListener('click',e=>{
-    if(!eaten)return;eaten=false;e.stopPropagation();
-    const x=e.clientX,y=e.clientY;
-    (active?active.finished.catch(()=>{}):Promise.resolve()).then(()=>{
-      const el=document.elementFromPoint(x,y);if(!el||el===html)return;
-      const o={bubbles:true,cancelable:true,clientX:x,clientY:y,pointerId:e.pointerId||1,pointerType:e.pointerType||'mouse',isPrimary:true};
-      el.dispatchEvent(new PointerEvent('pointerdown',o));
-      if(el.matches('input,textarea,[contenteditable]'))el.focus();
-      el.dispatchEvent(new PointerEvent('pointerup',o));
-      el.dispatchEvent(new MouseEvent('click',o));
-    });
+    if(!e.isTrusted||!eaten)return;eaten=false;e.stopPropagation();
+    queue.push({x:e.clientX,y:e.clientY,id:e.pointerId||1,type:e.pointerType||'mouse',el:null});
+    if(!draining)drain();
   },true);
   /* 无限画布：平移缩放只改世界层的一个变换，从不改组件坐标。叠层打开时放不下才缩小视图，关闭后回到原视图 */
   const CANVAS={min:.4,max:2,fitMax:1.25,step:1.25,wheel:.002,margin:24,gap:12,pan:4,dots:7,ms:520};
@@ -311,7 +340,7 @@ const UX=(()=>{
     let gone=false;
     return()=>{if(gone)return;gone=true;const i=layers.indexOf(entry);if(i>=0)layers.splice(i,1);if(!layers.length)removeEventListener('keydown',onEsc,true)};
   }
-  return {intent,flip,sortable,blur:s=>blur(s),focus,paint,transition,hitRegion,canvas,dimOthers,LAYER,dismiss};
+  return {intent,flip,sortable,blur:s=>blur(s),focus,paint,transition,retheme,hitRegion,canvas,dimOthers,LAYER,dismiss};
 })();
 
 /* ========== 选择器：同一块底滑过去，不闪现。按钮自己在变宽时也跟得上 ========== */

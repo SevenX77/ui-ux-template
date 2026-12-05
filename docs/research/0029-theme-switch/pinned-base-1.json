@@ -1,0 +1,72 @@
+{
+  "browser": "playwright chromium-1248",
+  "version": "156.0.8078.4",
+  "gpu": false,
+  "target": "dist",
+  "rounds": 5,
+  "latency": {
+    "settledFrame": {
+      "n": 30,
+      "median": 385.7,
+      "p95": 456.1,
+      "max": 485.6
+    },
+    "inputToCommit": {
+      "n": 30,
+      "median": 321.4,
+      "p95": 363.9,
+      "max": 416.6
+    },
+    "commitToFrame2": {
+      "n": 30,
+      "median": 69,
+      "p95": 134.7,
+      "max": 156.8
+    },
+    "revealEnd": {
+      "n": 30,
+      "median": 1086.6,
+      "p95": 1184.2,
+      "max": 1226
+    },
+    "cssTransitions": {
+      "n": 30,
+      "median": 429,
+      "p95": 431,
+      "max": 432
+    },
+    "revealFps": {
+      "n": 30,
+      "median": 12.2,
+      "p95": 15.9,
+      "max": 18.7
+    },
+    "revealMaxFrameGap": {
+      "n": 30,
+      "median": 216.2,
+      "p95": 241.1,
+      "max": 256.6
+    }
+  },
+  "stress": [
+    {
+      "gap": 250,
+      "last": "aurora",
+      "final": "aurora",
+      "settled": true
+    },
+    {
+      "gap": 120,
+      "last": "aurora",
+      "final": "prism",
+      "settled": false
+    },
+    {
+      "gap": 50,
+      "last": "aurora",
+      "final": "ember",
+      "settled": false
+    }
+  ],
+  "errors": []
+}

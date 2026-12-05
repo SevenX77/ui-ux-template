@@ -33,11 +33,11 @@ Import the public binding from the referenced source, not copied files. For a pr
 
 ```tsx
 import {
-  UIProvider, Scope, Component, useTheme, useLanguage,
+  UIProvider, Scope, Component, useThemeActions, useLanguage,
 } from '../vendor/ui-ux-template/templates/react/src/ui';
 
 function Page() {
-  const {togglePair} = useTheme();
+  const {togglePair} = useThemeActions();
   const {t} = useLanguage();
   return <Scope name="project">
     <Component className="card">
@@ -53,7 +53,7 @@ export default function App() {
 
 Configure the consuming Vite project so `@core` resolves to `vendor/ui-ux-template/core`. Allow that repository path in `server.fs.allow`. Its TypeScript configuration must also map `@core/*` to that core path, enable JSON imports and allow the JavaScript core modules. Use this template's `vite.config.ts` and `tsconfig.json` as the reference. Run the referenced `core/build.py --check` before your own dev/build commands.
 
-Importing `src/ui` loads the generated tokens, every core stylesheet in the `STYLE_ORDER` of `core/build.py` and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, `ToastHost`, `Loading` (`kind`, `small`), `AssistantAvatar` (`mode`, `label`), `AssistantStill`, the waiting boxes (`Skeleton`, `MediaBox`, `StageWait`, `StatusPill`), `Motion`/`useMotion`/`MotionSwitch`, `LAYER`/`useDismiss`, and the F4 editing bindings of `src/ui/forms.tsx`: `InspectorRow`, `useAiValue`, `commitStatus` and `UnitNumber` (Tier I), `ProseEdit` and `GuardFold` (Tier II). Tier III forms use `react-aria-components` `Form`, `TextField`, `Label`, `Input`, `Text` and `FieldError` with the core `.frm`/`.fld` classes, as the `#foundations` sample shows. `EditForm` and `EditRow` are deprecated (decision 0026) and stay exported only until consumers migrate. Mount the hosts if your project uses those overlays.
+Importing `src/ui` loads the generated tokens, every core stylesheet in the `STYLE_ORDER` of `core/build.py` and the asset URL variables. `UIProvider` installs theme pairs and Chinese-source-string translation through the core dictionary. `useTheme()` returns the current scheme with the theme list and actions; a component that only changes the theme reads the stable `setScheme` and `togglePair` from `useThemeActions()`, so a theme change does not re-render it (decision 0029). The public entry also exports `Segmented`, `Tool`, `useSortable`, `useIntent`, `useIndicators`, `toast`, `openModal`, `closeModal`, `ModalHost`, `ToastHost`, `Loading` (`kind`, `small`), `AssistantAvatar` (`mode`, `label`), `AssistantStill`, the waiting boxes (`Skeleton`, `MediaBox`, `StageWait`, `StatusPill`), `Motion`/`useMotion`/`MotionSwitch`, `LAYER`/`useDismiss`, and the F4 editing bindings of `src/ui/forms.tsx`: `InspectorRow`, `useAiValue`, `commitStatus` and `UnitNumber` (Tier I), `ProseEdit` and `GuardFold` (Tier II). Tier III forms use `react-aria-components` `Form`, `TextField`, `Label`, `Input`, `Text` and `FieldError` with the core `.frm`/`.fld` classes, as the `#foundations` sample shows. `EditForm` and `EditRow` are deprecated (decision 0026) and stay exported only until consumers migrate. Mount the hosts if your project uses those overlays.
 
 `Segmented` renders its own first `.seg-ind`. It accepts either `options`/`value`/`onChange`, or native div props with button children. The core engine, not React code, moves the indicator.
 

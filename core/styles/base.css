@@ -18,6 +18,8 @@ html body :focus-visible:focus-visible{outline:2px solid var(--signal-ink);outli
 /* 输入框自己的内线就是焦点提示，外面不再加第二层 */
 html body .input:focus-visible:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;transition-delay:0s!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+/* 换主题期间不启动过渡（UX.retheme 加上，揭幕播完后移除），新颜色直接到位。随选择移动的滑块和伸缩的主题卡片照常过渡（规则 19） */
+.ux-retheme,.ux-retheme :not(.seg-ind,.th),.ux-retheme ::before,.ux-retheme ::after{transition:none!important}
 
 /* ============ 页面框架 ============ */
 .bar{position:sticky;top:10px;z-index:900;display:flex;justify-content:center;pointer-events:none;height:0}
